@@ -1,0 +1,181 @@
+import { Link, useForm, usePage } from '@inertiajs/react';
+import MainLayout from '@/Layouts/TenantLayout';
+import LoadingButton from '@/Components/Button/LoadingButton';
+import TextInput from '@/Components/Form/TextInput';
+import SelectInput from '@/Components/Form/SelectInput';
+import FieldGroup from '@/Components/Form/FieldGroup';
+import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
+
+interface Booking {
+    id: number;
+    registry: string;
+    customer: {
+        name: string;
+    };
+    agreed_amount: number;
+}
+
+interface Props {
+    bookings: Booking[];
+    [key: string]: any; // Add index signature to satisfy PageProps
+}
+
+const Create = () => {
+    const { bookings } = usePage<Props>().props;
+
+    const { data, setData, errors, post, processing } = useForm({
+        booking_id: '',
+        down_payment: '',
+        installments: '',
+        installment_amount: '',
+        payment_frequency: '',
+        due_date: '',
+    });
+
+    const submit = (e: React.FormEvent) => {
+        e.preventDefault();
+        post(route('payment-plans.store'));
+    };
+
+    return (
+        <div>
+            <div>
+                <h1 className="mb-6 text-2xl font-bold">Create Payments Plans</h1>
+            </div>
+
+            <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
+                <form onSubmit={submit}>
+                    <div className="grid gap-6 p-6 lg:grid-cols-2">
+                        <FieldGroup
+                            label="Booking *"
+                            name="booking_id"
+                            error={errors.booking_id}
+                        >
+                            <SelectInput
+                                name="booking_id"
+                                value={data.booking_id}
+                                onChange={e => setData('booking_id', e.target.value)}
+                                error={errors.booking_id}
+                                required
+                                options={[
+                                    { value: '', label: 'Select a Booking' },
+                                    ...bookings.map(booking => ({
+                                        value: booking.id.toString(),
+                                        label: `${booking.registry} - ${booking.customer.name} (Agreed Amount: Rs ${booking.agreed_amount})`
+                                    }))
+                                ]}
+                            />
+                        </FieldGroup>
+
+                        <FieldGroup
+                            label="Down Payment *"
+                            name="down_payment"
+                            error={errors.down_payment}
+                        >
+                            <TextInput
+                                name="down_payment"
+                                type="number"
+                                value={data.down_payment}
+                                onChange={e => setData('down_payment', e.target.value)}
+                                error={errors.down_payment}
+                                required
+                                step="0.01"
+                                min="0"
+                            />
+                        </FieldGroup>
+
+                        <FieldGroup
+                            label="Number of Installments *"
+                            name="installments"
+                            error={errors.installments}
+                        >
+                            <TextInput
+                                name="installments"
+                                type="number"
+                                value={data.installments}
+                                onChange={e => setData('installments', e.target.value)}
+                                error={errors.installments}
+                                required
+                                min="1"
+                            />
+                        </FieldGroup>
+
+                        <FieldGroup
+                            label="Installment Amount *"
+                            name="installment_amount"
+                            error={errors.installment_amount}
+                        >
+                            <TextInput
+                                name="installment_amount"
+                                type="number"
+                                value={data.installment_amount}
+                                onChange={e => setData('installment_amount', e.target.value)}
+                                error={errors.installment_amount}
+                                required
+                                step="0.01"
+                                min="0"
+                            />
+                        </FieldGroup>
+
+                        <FieldGroup
+                            label="Payment Frequency *"
+                            name="payment_frequency"
+                            error={errors.payment_frequency}
+                        >
+                            <SelectInput
+                                name="payment_frequency"
+                                value={data.payment_frequency}
+                                onChange={e => setData('payment_frequency', e.target.value)}
+                                error={errors.payment_frequency}
+                                required
+                                options={[
+                                    { value: '', label: 'Select Payment Frequency' },
+                                    { value: 'monthly', label: 'Monthly' },
+                                    { value: 'quarterly', label: 'Quarterly' },
+                                    { value: 'semi-annual', label: 'Semi-Annual' },
+                                    { value: 'annual', label: 'Annual' }
+                                ]}
+                            />
+                        </FieldGroup>
+
+                        <FieldGroup
+                            label="Due Date *"
+                            name="due_date"
+                            error={errors.due_date}
+                        >
+                            <TextInput
+                                name="due_date"
+                                type="date"
+                                value={data.due_date}
+                                onChange={e => setData('due_date', e.target.value)}
+                                error={errors.due_date}
+                                required
+                            />
+                        </FieldGroup>
+                    </div>
+
+                    <div className="flex items-center justify-end px-6 py-4 bg-gray-50 border-t border-gray-200">
+                        <LoadingButton
+                            loading={processing}
+                            type="submit"
+                            className="btn-indigo"
+                        >
+                            Create Payment Plan
+                        </LoadingButton>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+};
+
+/**
+ * Persistent Layout (Inertia.js)
+ *
+ * [Learn more](https://inertiajs.com/pages#persistent-layouts)
+ */
+Create.layout = (page: React.ReactNode) => (
+    <MainLayout title="Create Payment Plan" children={page} />
+);
+
+export default Create;
