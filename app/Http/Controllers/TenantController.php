@@ -9,11 +9,25 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
-use Database\Seeders\tenant\ModuleManagementSeeder;
 use Illuminate\Support\Facades\Cache;
 
 class TenantController extends Controller
 {
+    public function index()
+    {
+        $authUser = Auth::user();
+        if ($authUser) {
+            $tenants = Tenant::with('domains', 'modules')->get();
+
+            return Inertia::render('Tenant/Index', [
+                'tenants' => $tenants,
+                'routes' => [
+                    'tenants' => route('tenants'),
+                ],
+            ]);
+        }
+    }
+
     public function create()
     {
         $modules = Module::select('id', 'name')->get();
@@ -56,7 +70,7 @@ class TenantController extends Controller
                 '--class' => 'TenantDatabaseSeeder'
             ]);
 
-            return redirect()->route('tenants.create')->with('success', 'Tenant created successfully!');
+            return redirect()->route('tenants')->with('success', 'Tenant created successfully!');
 
         } catch (\Exception $e) {
             \Log::error('Tenant creation failed: ' . $e->getMessage());
@@ -90,26 +104,11 @@ class TenantController extends Controller
                 '--tenants' => [$tenant->getTenantKey()],
                 '--class' => 'Database\\Seeders\\Tenant\\ModuleManagementSeeder'
             ]);
-            return redirect()->route('tenants.edit', $tenant)->with('success', 'Tenant updated successfully!');
+            return redirect()->route('tenants', $tenant)->with('success', 'Tenant updated successfully!');
 
         } catch (\Exception $e) {
             \Log::error('Tenant update failed: ' . $e->getMessage());
             return back()->with('error', 'Failed to update tenant. Please try again.');
-        }
-    }
-
-    public function index()
-    {
-        $authUser = Auth::user();
-        if ($authUser) {
-            $tenants = Tenant::with('domains', 'modules')->get();
-
-            return Inertia::render('Tenant/Index', [
-                'tenants' => $tenants,
-                'routes' => [
-                    'tenants' => route('tenants'),
-                ],
-            ]);
         }
     }
 

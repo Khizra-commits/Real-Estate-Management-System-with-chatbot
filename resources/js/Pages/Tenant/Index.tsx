@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Link, router } from '@inertiajs/react'; // Import router for making delete requests
+import { Link, router } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import Table from '@/Components/Table/Table';
 import { Pencil, Trash2 } from 'lucide-react';
 
 interface Tenant {
-  id: string; // Change to string if your tenant IDs are UUIDs
+  id: string;
   name: string;
   domains: { id: number; domain: string }[];
   modules: { id: number; name: string }[];
@@ -54,7 +54,19 @@ const Index = ({ tenants }: IndexProps) => {
       name: 'domains',
       renderCell: (row: Tenant) => (
         <div>
-          {row.domains.map((domain) => domain.domain).join(', ')}
+          {row.domains.map((domain, index) => (
+            <span key={domain.id}>
+              <a
+                href={`http://${domain.domain}/tenant/login`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 hover:text-indigo-800"
+              >
+                {domain.domain}
+              </a>
+              {index < row.domains.length - 1 && ', '}
+            </span>
+          ))}
         </div>
       ),
     },
@@ -72,20 +84,20 @@ const Index = ({ tenants }: IndexProps) => {
       name: 'actions',
       renderCell: (row: Tenant) => (
         <div className="flex items-center space-x-3">
-                <Link
-                  href={route('tenants.edit', row.id)}
-                  className="text-indigo-600 hover:text-indigo-800"
-                  title="Edit"
-                >
-                  <Pencil size={18} />
-                </Link>
-                <button
-                  onClick={() => handleDelete(row.id)}
-                  className="text-red-600 hover:text-red-800"
-                  title="Delete"
-                >
-                  <Trash2 size={18} />
-                </button>
+          <Link
+            href={route('tenants.edit', row.id)}
+            className="text-indigo-600 hover:text-indigo-800"
+            title="Edit"
+          >
+            <Pencil size={18} />
+          </Link>
+          <button
+            onClick={() => handleDelete(row.id)}
+            className="text-red-600 hover:text-red-800"
+            title="Delete"
+          >
+            <Trash2 size={18} />
+          </button>
         </div>
       ),
     },

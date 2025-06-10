@@ -1,6 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
-import React from 'react';
+import React, {useState} from 'react';
 interface Module {
   id: number;
   name: string;
@@ -16,13 +16,15 @@ const Edit = ({ tenant, modules }: { tenant: Tenant; modules: Module[] }) => {
     name: tenant.name || '',
     modules: tenant.modules.map((m) => m.id.toString()) || [],
   });
+  const [clientErrors, setClientErrors] = useState<{ modules?: string }>({});
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (data.modules.length === 0) {
-      alert('Please select at least one module.');
-      return;
+    setClientErrors({});
+    // Clear client error when a module is selected or unselected
+    if (data.modules.length > 0) {
+      setClientErrors((prev) => ({ ...prev, modules: undefined }));
     }
 
     put(route('tenants.update', tenant.id), {
@@ -45,6 +47,10 @@ const Edit = ({ tenant, modules }: { tenant: Tenant; modules: Module[] }) => {
         'modules',
         data.modules.filter((module) => module !== value)
       );
+    }
+     if (data.modules.length === 0) {
+      setClientErrors({ modules: 'Please select at least one module.' });
+      return;
     }
   };
   return (

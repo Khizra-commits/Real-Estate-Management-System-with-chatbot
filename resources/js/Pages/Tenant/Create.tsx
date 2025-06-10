@@ -1,6 +1,7 @@
+import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
 import MainLayout from '@/Layouts/MainLayout';
-import { useForm } from '@inertiajs/react';
-import React from 'react';
+import { useForm, Link } from '@inertiajs/react';
+import React, {useState} from 'react';
 
 interface Module {
   id: number;
@@ -12,15 +13,17 @@ const Create = ({ modules }: { modules: Module[] }) => {
     name: '',
     modules: [] as string[],
   });
+  const [clientErrors, setClientErrors] = useState<{ modules?: string }>({});
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (data.modules.length === 0) {
-      alert('Please select at least one module.');
-      return;
-    }
+    setClientErrors({});
 
+    // Clear client error when a module is selected or unselected
+    if (data.modules.length > 0) {
+      setClientErrors((prev) => ({ ...prev, modules: undefined }));
+    }
     post(route('tenants.store'), {
       onSuccess: () => {
         // alert('Tenant created successfully!');
@@ -42,11 +45,25 @@ const Create = ({ modules }: { modules: Module[] }) => {
         data.modules.filter((module) => module !== value)
       );
     }
+    if (data.modules.length === 0) {
+      setClientErrors({ modules: 'Please select at least one module.' });
+      return;
+    }
   };
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Create Tenant</h1>
+      <div>
+          <h1 className="mb-6 text-2xl font-bold">
+              <Link
+                  href={route('tenants')}
+                  className="text-[#00648E] hover:text-[#0076A8]"
+              >
+                  Tenants
+              </Link>
+              <span className="font-medium text-indigo-600"> /</span> Create
+          </h1>
+      </div>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div>
