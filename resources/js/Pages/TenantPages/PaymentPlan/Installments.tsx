@@ -95,7 +95,7 @@ const Installments = ({ payment_plan }: Props) => {
                             <span className={`px-2 py-1 rounded-full text-xs ${
                                 row.status === 'Paid' ? 'bg-green-100 text-green-800' :
                                 row.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                                row.status === 'overdue' ? 'bg-red-100 text-red-800' :
+                                row.status === 'rejected' ? 'bg-red-100 text-red-800' :
                                 'bg-gray-100 text-gray-800'
                             }`}>
                                 {row.status}
