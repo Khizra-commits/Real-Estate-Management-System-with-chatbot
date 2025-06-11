@@ -2,8 +2,10 @@
 
 namespace App\Service;
 
+use App\Models\Tenant\Booking\PaymentInstallment;
 use App\Models\Tenant\Finance\Transaction;
 use App\Models\Tenant\Finance\Journal;
+use App\Models\Tenant\Finance\Payment;
 use Exception;
 use Illuminate\Support\Facades\DB;
 
@@ -61,9 +63,45 @@ class ApproveOrDenyVoucherService
                 throw new Exception('Only pending transactions can be rejected.');
             }
 
-            $transaction->status = 'denied';
+            $transaction->status = 'rejected';
             $transaction->updated_at = now();
             $transaction->save();
+
+            // dd($transaction->payment);
+
+            $journals = Journal::where('transaction_id', $transaction->id)->get();
+            foreach ($journals as $journal) {
+                $journal->delete();
+            }
+
+            if ($journals->isEmpty()) {
+                throw new Exception('No journal entries found for this transaction.');
+            }
+            $paymentId = $journals->first()->payment_id;
+
+            if (!$paymentId) {
+                throw new Exception('Payment ID not found in journal entries.');
+            }
+
+            $payment = Payment::find($paymentId);
+            if ($payment) {
+                $payment->status = 'rejected';
+                $payment->save();
+            } else {
+                throw new Exception('Payment not found for this transaction.');
+            }
+
+            $installmentId = $payment->installment_id;
+            if (!$installmentId) {
+                throw new Exception('Installment ID not found in payment.');
+            }
+            $installment = PaymentInstallment::find($installmentId);
+            if ($installment) {
+                $installment->status = 'rejected';
+                $installment->save();
+            } else {
+                throw new Exception('Installment not found for this payment.');
+            }
         });
     }
 }
