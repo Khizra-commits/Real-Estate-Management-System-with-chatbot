@@ -203,7 +203,6 @@ const Show = () => {
                 </div>
 
 
-
                 <div className="flex items-center justify-between px-6 py-4 bg-gray-50 border-t border-gray-200">
                     <Link
                         href={route('bookings')}
@@ -211,46 +210,25 @@ const Show = () => {
                     >
                         Back to Bookings
                     </Link>
-                    {booking.payment_type === 'installments' ? (
-                        booking.payment_plan ? (
-                            <a
-                                href={route('payment-plans.installments', booking.payment_plan.id)}
-                                className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                            >
-                                Show Installment Plan
-                            </a>
-                        ) : (
-                            <Link
-                                href={route('payment-plans.create')}
-                                className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
-                            >
-                                Create Installment Plan
-                            </Link>
-                        )
-                    ) : (
-                        booking.status === 'pending' && (
-                            <button
-                                onClick={handleMarkAsPaid}
-                                disabled={processing}
-                                className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 disabled:opacity-50"
-                            >
-                                Mark as Paid
-                            </button>
-                        )
-                    )}
+                    { booking.payment_plan ? (
+                        <a
+                            href={route('payment-plans.installments', booking.payment_plan.id)}
+                            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                        >
+                            Show Installment Plan
+                        </a>
+                      ) : (
+                        <Link
+                            href={route('payment-plans.create')}
+                            className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                        >
+                            Create Installment Plan
+                        </Link>
+                      )
+                    }
+
                 </div>
             </div>
-
-            {/* Confirmation Dialogs */}
-            <ConfirmationDialog
-                isOpen={markAsPaidDialog}
-                onClose={() => setMarkAsPaidDialog(false)}
-                onConfirm={confirmMarkAsPaid}
-                title="Mark Booking as Paid"
-                message="Are you sure you want to mark this booking as paid? This action cannot be undone."
-                confirmText="Mark as Paid"
-                type="warning"
-            />
 
             <ConfirmationDialog
                 isOpen={payInstallmentDialog.isOpen}

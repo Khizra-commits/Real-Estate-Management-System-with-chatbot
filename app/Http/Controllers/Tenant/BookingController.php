@@ -89,15 +89,6 @@ class BookingController extends Controller
             ->with('success', 'Booking deleted successfully.');
     }
 
-    public function markAsPaid(Booking $booking): \Illuminate\Http\RedirectResponse
-    {
-        $booking->update(['status' => 'confirmed']);
-        $booking->plot->update(['status' => true]); // Mark plot as sold
-
-        return Redirect::route('bookings')
-            ->with('success', 'Booking marked as paid successfully.');
-    }
-
     public function application_form($id)
     {
         $booking = Booking::with(['customer', 'plot'])->findOrFail($id);
