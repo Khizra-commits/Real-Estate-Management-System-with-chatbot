@@ -9,6 +9,7 @@ use Database\Seeders\tenant\PermissionSeeder;
 use Database\Seeders\tenant\PlotCategoriesSeeder;
 use Database\Seeders\tenant\PlotFeaturesSeeder;
 use Database\Seeders\tenant\RoleSeeder;
+use Database\Seeders\tenant\BlockTypeSeeder;
 use Illuminate\Database\Seeder;
 
 class TenantDatabaseSeeder extends Seeder
@@ -25,5 +26,6 @@ class TenantDatabaseSeeder extends Seeder
         $this->call(PlotCategoriesSeeder::class);
         $this->call(PlotFeaturesSeeder::class);
         $this->call(BanksSeeder::class);
+        $this->call(BlockTypeSeeder::class,);
     }
 }
