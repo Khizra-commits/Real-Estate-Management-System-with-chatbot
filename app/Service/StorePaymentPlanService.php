@@ -59,6 +59,8 @@ class StorePaymentPlanService
             'amount' => $validated['down_payment'],
             'due_date' => $dueDate, // Down payment due date is the initial due date
             'status' => 'pending',
+            'remarks' => 'down payment'
+
         ]);
 
         $noOfInstallments = $validated['installments'] + 1; // Exclude the down payment

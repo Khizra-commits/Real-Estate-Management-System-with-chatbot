@@ -109,7 +109,6 @@ Route::middleware([
         Route::get('bookings/{booking}/edit', [BookingController::class, 'edit'])->name('bookings.edit');
         Route::put('bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update');
         Route::delete('bookings/{booking}', [BookingController::class, 'destroy'])->name('bookings.destroy');
-        Route::post('bookings/{booking}/mark-as-paid', [BookingController::class, 'markAsPaid'])->name('bookings.mark-as-paid');
         Route::get('bookings/{id}/application-form', [BookingController::class, 'application_form'])->name('bookings.application-form');
 
         // Payment plan routes

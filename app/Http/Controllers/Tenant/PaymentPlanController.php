@@ -57,7 +57,6 @@ class PaymentPlanController extends Controller
         ]);
     }
 
-
     public function destroy(PaymentPlan $paymentPlan)
     {
         $paymentPlan->delete();

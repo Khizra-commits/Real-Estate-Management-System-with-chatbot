@@ -74,9 +74,7 @@ const Installments = ({ payment_plan }: Props) => {
                     {
                         label: 'Installment #',
                         name: 'installment_number',
-                        renderCell: row => row.installment_number === 1
-                            ? `${row.installment_number} (Down Payment)`
-                            : `${row.installment_number}`
+                        renderCell: row => `${row.installment_number}${row.remarks ? ` (${row.remarks})` : ''}`
                     },
                     {
                         label: 'Amount',
