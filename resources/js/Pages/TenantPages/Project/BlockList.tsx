@@ -14,6 +14,10 @@ interface Block {
     id: number;
     name: string;
   };
+  block_type: {
+    id: number;
+    name: string;
+  };
 }
 
 interface BlockListProps {
@@ -60,7 +64,7 @@ const BlockList = ({ blocks }: BlockListProps) => {
 
   const columns = [
     {
-      label: 'Block Name',
+      label: 'Name',
       name: 'name',
       renderCell: (row: Block) => <span className="font-medium">{row.name}</span>,
     },
@@ -68,6 +72,11 @@ const BlockList = ({ blocks }: BlockListProps) => {
       label: 'Project',
       name: 'project',
       renderCell: (row: Block) => row.project?.name ?? 'N/A',
+    },
+    {
+      label: 'Block Type',
+      name: 'block_type',
+      renderCell: (row: Block) => row.block_type?.name ?? 'N/A',
     },
     {
       label: 'Actions',

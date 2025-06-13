@@ -15,6 +15,10 @@ interface Block {
     created_at: string;
     updated_at: string;
     project: Project;
+    block_type: {
+      id: number;
+      name: string;
+    };
 }
 
 interface Props {
@@ -57,6 +61,10 @@ const SeeBlock = () => {
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Project Name</label>
                         <div className="mt-1 text-gray-900 font-medium">{block.project.name}</div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700">Block Type</label>
+                      <div className="mt-1 text-gray-900 font-medium">{block.block_type.name ?? 'N/A'}</div>
                     </div>
                 </div>
 
