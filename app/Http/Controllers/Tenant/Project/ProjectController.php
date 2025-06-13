@@ -7,6 +7,7 @@ use Inertia\Inertia;
 use Illuminate\Http\Request;
 use App\Service\ProjectService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Models\tenant\project_module\Plot;
 use App\Models\tenant\project_module\Block;
@@ -14,11 +15,12 @@ use App\Models\tenant\project_module\Project;
 use App\Models\tenant\project_module\PlotCategory;
 use Illuminate\Validation\ValidationException;
 use App\Http\Requests\UpdatePlotRequest;
+use App\Models\tenant\project_module\BlockType;
 use App\Models\tenant\Booking\Booking;
 
 class ProjectController extends Controller
 {
-
+    protected $projectService;
     public function __construct(ProjectService $projectService)
     {
         $this->projectService = $projectService;
@@ -116,6 +118,7 @@ class ProjectController extends Controller
         $projects = $this->projectService->fetch_projects();
         return Inertia::render('TenantPages/Project/CreateBlock', [
             'projects' => $projects,
+            "block_types" => BlockType::getBlockTypes(),
         ]);
     }
 
@@ -123,11 +126,12 @@ class ProjectController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:60|unique:blocks,name',
-            'project_id' => 'required|integer|exists:projects,id'
+            'project_id' => 'required|integer|exists:projects,id',
+            'block_type_id' => 'required|integer|exists:block_types,id',
         ]);
 
         try {
-            $project = $this->projectService->store_block($request->name, $request->project_id);
+            $project = $this->projectService->store_block($request->name, $request->project_id, $request->block_type_id);
             return redirect()->route('create.plot')->with('success', 'Block created successfully! Please create the plot now.');
         } catch (Exception $e) {
             return redirect()->back()
@@ -145,8 +149,7 @@ class ProjectController extends Controller
 
     public function see_block($id)
     {
-        $block = Block::with('project:id,name')->where('id', $id)->get();
-        $block = $block->first();
+        $block = Block::with('project:id,name', 'blockType:id,name')->where('id', $id)->first();
         return Inertia::render('TenantPages/Project/SeeBlock', [
             'block' => $block,
         ]);
@@ -160,6 +163,7 @@ class ProjectController extends Controller
         return Inertia::render('TenantPages/Project/UpdateBlock', [
             'block' => $block,
             'projects' => $projects,
+            'block_types' => BlockType::getBlockTypes(),
         ]);
     }
 
@@ -172,6 +176,7 @@ class ProjectController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'project_id' => 'required|exists:projects,id',
+            'block_type_id' => 'required|exists:block_types,id',
         ]);
 
         $block->update($validated);
@@ -321,7 +326,7 @@ class ProjectController extends Controller
 
             return redirect()->route('plot.list')->with('success', 'Plot updated successfully!');
         } catch (\Throwable $th) {
-            \Log::error('Plot update failed: ' . $th->getMessage());
+            Log::error('Plot update failed: ' . $th->getMessage());
             return redirect()->route('plot.list')->with('error', 'Something went wrong. Please try again.');
         }
     }
