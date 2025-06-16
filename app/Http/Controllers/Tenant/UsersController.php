@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 class UsersController extends Controller
@@ -127,26 +128,26 @@ class UsersController extends Controller
         return Redirect::back()->with('success', 'User restored.');
     }
 
-    public function assignRoleForm(User $user)
+    public function assignPermissionsView(User $user)
     {
-        return Inertia::render('TenantPages/Users/AssignRole', [
+        return Inertia::render('TenantPages/Users/AssignPermissions', [
             'user' => $user,
-            'roles' => Role::all(['id', 'name']),
+            'permissions' => Permission::all(['id', 'name', 'module']),
         ]);
 
     }
-
-    public function assignRole(User $user)
+    public function assignPermissions(User $user)
     {
-        $role = Request::input('role');
+        $permissions = Request::input('permissions', []);
 
-        validator(['role' => $role], [
-            'role' => ['required', 'exists:roles,name'],
+        validator(['permissions' => $permissions], [
+            'permissions' => ['array'],
+            'permissions.*' => ['exists:permissions,name'],
         ])->validate();
 
-        $user->syncRoles($role);
+        $user->syncPermissions($permissions);
 
-        return redirect()->route('users')->with('success', 'Role assigned successfully.');
+        return redirect()->route('users')->with('success', 'Permissions assigned successfully.');
     }
 
     public function searchByCnic()
