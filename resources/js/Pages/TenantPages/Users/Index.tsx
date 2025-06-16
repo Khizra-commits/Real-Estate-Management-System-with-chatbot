@@ -69,11 +69,6 @@ const Index = () => {
           },
           { label: 'Email', name: 'email' },
           {
-            label: 'Roles',
-            name: 'roles',
-            renderCell: row => row.roles.length > 0 ? row.roles.join(', ') : '-'
-          },
-          {
             label: 'Actions',
             name: 'actions',
             renderCell: row => (
@@ -100,9 +95,9 @@ const Index = () => {
                   <Trash2 size={18} />
                 </button>
                 <Link
-                  href={route('users.assign-role', row.id)}
+                  href={route('permissions', row.id)}
                   className="text-green-600 hover:text-green-800"
-                  title="Assign Role"
+                  title="Assign Permissions"
                 >
                   <UserPlus size={18} />
                 </Link>

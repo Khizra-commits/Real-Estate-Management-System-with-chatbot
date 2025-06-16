@@ -63,8 +63,10 @@ Route::middleware([
         Route::put('users/{user}', [UsersController::class, 'update'])->name('users.update');
         Route::delete('users/{user}', [UsersController::class, 'destroy'])->name('users.destroy');
         Route::put('users/{user}/restore', [UsersController::class, 'restore'])->name('users.restore');
-        Route::get('users/{user}/assign-role', [UsersController::class, 'assignRoleForm'])->name('users.assign-role');
-        Route::post('users/{user}/assign-role', [UsersController::class, 'assignRole'])->name('users.assign-role.store');
+
+        //Assign permissions to user
+        Route::get('users/{user}/assign-permissions', [UsersController::class, 'assignPermissionsView'])->name('permissions');
+        Route::post('users/{user}/assign-permissions', [UsersController::class, 'assignPermissions'])->name('permissions.assign');
 
         //department routes
         Route::get('departments', [DepartmentController::class, 'index'])->name('departments');
