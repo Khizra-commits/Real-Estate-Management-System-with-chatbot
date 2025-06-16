@@ -12,11 +12,15 @@ use App\Http\Controllers\Tenant\Project\ProjectController;
 use App\Http\Controllers\Tenant\UsersController;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 use App\Http\Controllers\Tenant\BookingController;
+use App\Http\Controllers\Tenant\DepartmentController;
+use App\Http\Controllers\Tenant\DesignationController;
 use Inertia\Inertia;
 use App\Http\Controllers\Tenant\PaymentPlanController;
 use App\Http\Controllers\Tenant\Project\ProjectAjaxController;
 use App\Http\Controllers\Tenant\ReportController;
 use App\Http\Controllers\Tenant\VoucherController;
+use App\Models\Tenant\Department;
+use App\Models\Tenant\Designation;
 
 /*
 |--------------------------------------------------------------------------
@@ -61,6 +65,22 @@ Route::middleware([
         Route::put('users/{user}/restore', [UsersController::class, 'restore'])->name('users.restore');
         Route::get('users/{user}/assign-role', [UsersController::class, 'assignRoleForm'])->name('users.assign-role');
         Route::post('users/{user}/assign-role', [UsersController::class, 'assignRole'])->name('users.assign-role.store');
+
+        //department routes
+        Route::get('departments', [DepartmentController::class, 'index'])->name('departments');
+        Route::get('departments/create', [DepartmentController::class, 'create'])->name('departments.create');
+        Route::post('departments', [DepartmentController::class, 'store'])->name('departments.store');
+        Route::get('departments/{department}/edit', [DepartmentController::class, 'edit'])->name('departments.edit');
+        Route::put('departments/{department}', [DepartmentController::class, 'update'])->name('departments.update');
+        Route::delete('departments/{department}', [DepartmentController::class, 'destroy'])->name('departments.destroy');
+
+        //designation routes
+        Route::get('designations', [DesignationController::class, 'index'])->name('designations');
+        Route::get('designations/create', [DesignationController::class, 'create'])->name('designations.create');
+        Route::post('designations', [DesignationController::class, 'store'])->name('designations.store');
+        Route::get('designations/{designation}/edit', [DesignationController::class, 'edit'])->name('designations.edit');
+        Route::put('designations/{designation}', [DesignationController::class, 'update'])->name('designations.update');
+        Route::delete('designations/{designation}', [DesignationController::class, 'destroy'])->name('designations.destroy');
     });
 
     // Tenant project module route

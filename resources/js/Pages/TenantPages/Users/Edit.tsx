@@ -156,7 +156,7 @@ const Edit = () => {
             href={route('users')}
             className="text-indigo-600 hover:text-indigo-700"
           >
-            Users
+            Employees
           </Link>
           <span className="font-medium text-indigo-600"> /</span> Edit {user.name}
         </h1>

@@ -42,7 +42,7 @@ const Index = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Users</h1>
+      <h1 className="mb-8 text-3xl font-bold">Employees</h1>
       <div className="flex items-center justify-between mb-6">
         <FilterBar />
         <Link
@@ -50,7 +50,7 @@ const Index = () => {
           href={route('users.create')}
         >
           <span>Create</span>
-          <span className="hidden md:inline"> User</span>
+          <span className="hidden md:inline"> Employee</span>
         </Link>
       </div>
       <Table
