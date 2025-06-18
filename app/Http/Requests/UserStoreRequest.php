@@ -32,7 +32,7 @@ class UserStoreRequest extends FormRequest
             'photo' => ['nullable', 'image'],
 
             // User Details fields
-            'cnic' => ['nullable', 'string', 'max:15'],
+            'cnic_no' => ['nullable', 'string', 'max:15'],
             'father_name' => ['nullable', 'string', 'max:50'],
             'gender' => ['nullable', 'in:male,female'],
             'marital_status' => ['nullable', 'in:single,married,divorced,widowed'],
@@ -43,7 +43,13 @@ class UserStoreRequest extends FormRequest
             'temporary_address' => ['nullable', 'string', 'max:255'],
             'nationality' => ['nullable', 'string', 'max:50'],
             'passport_no' => ['nullable', 'string', 'max:50'],
-            'occupation' => ['nullable', 'string', 'max:100'],
-        ];
+            'designation_id' => ['nullable', 'exists:designations,id'],
+            'department_id' => ['nullable', 'exists:departments,id'],
+            'joining_date' => ['nullable', 'date'],
+            'blood_group' => ['nullable', 'string', 'max:10'],
+            'salary_mode' => ['nullable', 'string', 'max:20'],
+            'cv' => ['nullable', 'file', 'mimes:pdf,doc,docx'],
+            'experience_certificate' => ['nullable', 'file', 'mimes:pdf,doc,docx'],
+            'degree_certificate' => ['nullable', 'file', 'mimes:pdf,doc,docx'],        ];
     }
 }

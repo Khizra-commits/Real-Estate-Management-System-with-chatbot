@@ -8,6 +8,8 @@ use App\Http\Requests\UserUpdateRequest;
 use App\Http\Resources\UserCollection;
 use App\Http\Resources\UserResource;
 use App\Http\Controllers\Controller;
+use App\Models\Tenant\Department;
+use App\Models\Tenant\Designation;
 use App\Models\Tenant\User;
 use App\Models\Tenant\UserDetail;
 use Illuminate\Http\RedirectResponse;
@@ -37,7 +39,13 @@ class UsersController extends Controller
 
     public function create(): Response
     {
-        return Inertia::render('TenantPages/Users/Create');
+        //fetch designations and  department to fill dropdown
+        $designations = Designation::all();
+        $departments = Department::all();
+        return Inertia::render('TenantPages/Users/Create', [
+            'designations' => $designations,
+            'departments' => $departments,
+        ]);
     }
 
     public function show(User $user): Response
@@ -57,10 +65,30 @@ class UsersController extends Controller
         ]));
 
         $userDetailsData = array_intersect_key($validatedData, array_flip([
-            'cnic', 'father_name', 'gender', 'marital_status', 'contact_no',
+            'cnic_no', 'father_name', 'gender', 'marital_status', 'contact_no',
             'other_contact_no', 'date_of_birth', 'permanent_address',
-            'temporary_address', 'nationality', 'passport_no', 'occupation'
+            'temporary_address', 'nationality', 'passport_no', 'designation_id',
+            'department_id', 'joining_date', 'blood_group', 'salary_mode', 'cv',
+            'experience_certificate', 'degree_certificate'
         ]));
+
+
+        if ($request->hasFile('photo')) {
+            $path = $request->file('photo')->store('profile_photos', 'public');
+            $userData['photo'] = $path;
+        }
+        if ($request->hasFile('cv')) {
+            $path = $request->file('cv')->store('cv', 'public');
+            $userDetailsData['cv'] = $path;
+        }
+        if ($request->hasFile('experience_certificate')) {
+            $path = $request->file('experience_certificate')->store('experience_certificates', 'public');
+            $userDetailsData['experience_certificate'] = $path;
+        }
+        if ($request->hasFile('degree_certificate')) {
+            $path = $request->file('degree_certificate')->store('degree_certificates', 'public');
+            $userDetailsData['degree_certificate'] = $path;
+        }
 
         // Create user
         $user = User::create($userData);
@@ -76,8 +104,14 @@ class UsersController extends Controller
 
     public function edit(User $user): Response
     {
+        $designations = Designation::select('id', 'title')->get()->toArray();
+        $departments = Department::select('id', 'name')->get()->toArray();
+        $user = new UserResource($user->load('details'));
+
         return Inertia::render('TenantPages/Users/Edit', [
-            'user' => new UserResource($user->load('details')),
+            'user' => $user,
+            'designations' => $designations,
+            'departments' => $departments,
         ]);
     }
 
@@ -91,9 +125,11 @@ class UsersController extends Controller
         ]));
 
         $userDetailsData = array_intersect_key($validatedData, array_flip([
-            'cnic', 'father_name', 'gender', 'marital_status', 'contact_no',
+            'cnic_no', 'father_name', 'gender', 'marital_status', 'contact_no',
             'other_contact_no', 'date_of_birth', 'permanent_address',
-            'temporary_address', 'nationality', 'passport_no', 'occupation'
+            'temporary_address', 'nationality', 'passport_no', 'designation_id',
+            'department_id', 'joining_date', 'blood_group', 'salary_mode', 'cv',
+            'experience_certificate', 'degree_certificate'
         ]));
 
         // Update user
