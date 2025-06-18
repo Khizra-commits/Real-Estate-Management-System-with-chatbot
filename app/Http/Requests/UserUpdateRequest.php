@@ -25,7 +25,7 @@ class UserUpdateRequest extends FormRequest
             'password' => ['nullable', 'min:8', 'confirmed'],
             'photo' => ['nullable', 'image'],
 
-            'cnic' => ['nullable', 'string', 'max:15'],
+            'cnic_no' => ['nullable', 'string', 'max:15'],
             'father_name' => ['nullable', 'string', 'max:50'],
             'gender' => ['nullable', 'in:male,female'],
             'marital_status' => ['nullable', 'in:single,married,divorced,widowed'],
@@ -36,7 +36,14 @@ class UserUpdateRequest extends FormRequest
             'temporary_address' => ['nullable', 'string', 'max:255'],
             'nationality' => ['nullable', 'string', 'max:50'],
             'passport_no' => ['nullable', 'string', 'max:50'],
-            'occupation' => ['nullable', 'string', 'max:100'],
+            'designation_id' => ['nullable', 'exists:designations,id'],
+            'department_id' => ['nullable', 'exists:departments,id'],
+            'blood_group' => ['nullable', 'string', 'max:10'],
+            'joining_date' => ['nullable', 'date'],
+            'salary_mode' => ['nullable', 'in:monthly,weekly,daily'],
+            'cv' => ['nullable', 'file', 'mimes:pdf,doc,docx'],
+            'experience_certificate' => ['nullable', 'file', 'mimes:pdf,doc,docx'],
+            'degree_certificate' => ['nullable', 'file', 'mimes:pdf,doc,docx'],
         ];
     }
 }

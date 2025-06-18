@@ -51,48 +51,13 @@ export default function MainMenu({ className }: MainMenuProps) {
       />
 
       <MainMenuItem
-        text="HR"
-        link=""
-        icon={<Users size={20} />}
-        onClick={toggleEmployeeDropdown}
-        rightIcon={
-          <ChevronDown
-            size={18}
-            className={`text-gray-400 transition-transform duration-200 ${isEmployeeOpen ? 'rotate-180' : ''}`}
-          />
-        }
-      />
-      {isEmployeeOpen && (
-        <div className="ml-4 mt-1">
-          <MainMenuItem
-            text="Departments"
-            link="departments"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-          <MainMenuItem
-            text="Designations"
-            link="designations"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-           <MainMenuItem
-            text="Employees"
-            link="users"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-        </div>
-      )}
-
-      <MainMenuItem
         text="Inventory"
         link=""
         icon={<Building size={20} />}
         onClick={toggleProjectDropdown}
         rightIcon={
           <ChevronDown
-            size={18}
+          size={18}
             className={`text-gray-400 transition-transform duration-200 ${isProjectOpen ? 'rotate-180' : ''}`}
           />
         }
@@ -188,11 +153,46 @@ export default function MainMenu({ className }: MainMenuProps) {
             link="payment-types"
             icon={<Minus  size={15} />}
             extraClasses="opacity-70"
-          /> */}
+            /> */}
 
           <MainMenuItem
             text="Vouchers"
             link="vouchers"
+            icon={<Minus  size={15} />}
+            extraClasses="opacity-70"
+          />
+        </div>
+      )}
+
+      <MainMenuItem
+        text="HR"
+        link=""
+        icon={<Users size={20} />}
+        onClick={toggleEmployeeDropdown}
+        rightIcon={
+          <ChevronDown
+            size={18}
+            className={`text-gray-400 transition-transform duration-200 ${isEmployeeOpen ? 'rotate-180' : ''}`}
+          />
+        }
+      />
+      {isEmployeeOpen && (
+        <div className="ml-4 mt-1">
+          <MainMenuItem
+            text="Departments"
+            link="departments"
+            icon={<Minus  size={15} />}
+            extraClasses="opacity-70"
+          />
+          <MainMenuItem
+            text="Designations"
+            link="designations"
+            icon={<Minus  size={15} />}
+            extraClasses="opacity-70"
+          />
+           <MainMenuItem
+            text="Employees"
+            link="users"
             icon={<Minus  size={15} />}
             extraClasses="opacity-70"
           />

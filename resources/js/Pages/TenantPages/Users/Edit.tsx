@@ -11,37 +11,42 @@ import TrashedMessage from '@/Components/Messages/TrashedMessage';
 import { User } from '@/types';
 import FieldGroup from '@/Components/Form/FieldGroup';
 
-const Edit = () => {
-  const { user } = usePage<{
-    user: User & {
-      password: string;
-      photo: File | null;
-      user_details?: {
-        cnic: string;
-        father_name: string;
-        gender: string;
-        marital_status: string;
-        contact_no: string;
-        other_contact_no: string;
-        date_of_birth: string;
-        permanent_address: string;
-        temporary_address: string;
-        nationality: string;
-        passport_no: string;
-        occupation: string;
-      };
+interface Props {
+  user: User & {
+    password: string;
+    photo: File | null;
+    user_details?: {
+      cnic_no: string;
+      father_name: string;
+      gender: string;
+      marital_status: string;
+      contact_no: string;
+      other_contact_no: string;
+      date_of_birth: string;
+      permanent_address: string;
+      temporary_address: string;
+      nationality: string;
+      department_id: number;
+      designation_id : number;
+      blood_group: string;
     };
-  }>().props;
+  };
+  designations: { id: number; title: string }[];
+  departments: { id: number; name: string }[];
+}
 
+const Edit = () => {
+  const { user, designations, departments } = usePage<Props>().props;
   const { data, setData, errors, post, processing, setError, clearErrors } = useForm({
     // User fields
     name: user.name || '',
     email: user.email || '',
+    photo: user.photo || null,
     password: '',
     password_confirmation: '',
 
     // User Details fields
-    cnic: user.user_details?.cnic || '',
+    cnic_no: user.user_details?.cnic_no || '',
     father_name: user.user_details?.father_name || '',
     gender: user.user_details?.gender || '',
     marital_status: user.user_details?.marital_status || '',
@@ -51,9 +56,10 @@ const Edit = () => {
     permanent_address: user.user_details?.permanent_address || '',
     temporary_address: user.user_details?.temporary_address || '',
     nationality: user.user_details?.nationality || '',
-    passport_no: user.user_details?.passport_no || '',
-    occupation: user.user_details?.occupation || '',
-
+    department_id: user.user_details?.department_id || '',
+    designation_id: user.user_details?.designation_id || '',
+    blood_group: user.user_details?.blood_group || '',
+    salary_mode: user.user_details?.salary_mode || '',
     // NOTE: When working with Laravel PUT/PATCH requests and FormData
     // you SHOULD send POST request and fake the PUT request like this.
     _method: 'put'
@@ -92,11 +98,11 @@ const Edit = () => {
 
   const handleCNICChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formattedValue = formatCNIC(e.target.value);
-    setData('cnic', formattedValue);
+    setData('cnic_no', formattedValue);
     if (!validateCNIC(formattedValue)) {
-      setError('cnic', 'Please enter a valid CNIC number (XXXXX-XXXXXXX-X)');
+      setError('cnic_no', 'Please enter a valid CNIC number (XXXXX-XXXXXXX-X)');
     } else {
-      clearErrors('cnic');
+      clearErrors('cnic_no');
     }
   };
 
@@ -116,8 +122,8 @@ const Edit = () => {
     // Validate formats before submission
     let hasErrors = false;
 
-    if (!validateCNIC(data.cnic)) {
-      setError('cnic', 'Please enter a valid CNIC number (XXXXX-XXXXXXX-X)');
+    if (!validateCNIC(data.cnic_no)) {
+      setError('cnic_no', 'Please enter a valid CNIC number (XXXXX-XXXXXXX-X)');
       hasErrors = true;
     }
     if (!validatePhone(data.contact_no)) {
@@ -209,6 +215,30 @@ const Edit = () => {
             </FieldGroup>
 
             <FieldGroup
+              label="Photo"
+              name="photo"
+              error={errors.photo}
+            >
+              <FileInput
+                name="photo"
+                error={errors.photo}
+                value={data.photo}
+                onChange={e => setData('photo', e.target.files ? e.target.files[0] : null)}
+                accept="image/*"
+                className="focus:ring-indigo-500 focus:border-indigo-500"
+              />
+              {user.photo && (
+                <div className="mt-2">
+                  <img
+                    src={user.photo}
+                    alt="User Photo"
+                    className="w-24 h-24 object-cover rounded-md"
+                  />
+                </div>
+              )}
+            </FieldGroup>
+
+            <FieldGroup
               label="Password"
               name="password"
               error={errors.password}
@@ -246,14 +276,14 @@ const Edit = () => {
             </div>
 
             <FieldGroup
-              label="CNIC *"
-              name="cnic"
-              error={errors.cnic}
+              label="CNIC # *"
+              name="cnic_no"
+              error={errors.cnic_no}
             >
               <TextInput
                 name="cnic"
-                error={errors.cnic}
-                value={data.cnic}
+                error={errors.cnic_no}
+                value={data.cnic_no}
                 onChange={handleCNICChange}
                 required
                 placeholder="XXXXX-XXXXXXX-X"
@@ -263,7 +293,7 @@ const Edit = () => {
             </FieldGroup>
 
             <FieldGroup
-              label="Father's Name *"
+              label="Father Name *"
               name="father_name"
               error={errors.father_name}
             >
@@ -313,6 +343,109 @@ const Edit = () => {
                   { value: 'married', label: 'Married' },
                   { value: 'divorced', label: 'Divorced' },
                   { value: 'widowed', label: 'Widowed' }
+                ]}
+                className="focus:ring-indigo-500 focus:border-indigo-500"
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Joining Date"
+              name="joining_date"
+              error={errors.joining_date}
+            >
+              <TextInput
+                name="joining_date"
+                type="date"
+                error={errors.joining_date}
+                value={data.joining_date}
+                onChange={e => setData('joining_date', e.target.value)}
+                className="focus:ring-indigo-500 focus:border-indigo-500"
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Department"
+              name="department_id"
+              error={errors.department_id}
+            >
+              <SelectInput
+                name="department_id"
+                error={errors.department_id}
+                value={data.department_id}
+                onChange={e => setData('department_id', e.target.value)}
+                options={[
+                  { value: '', label: 'Select Department' },
+                   ...departments.map(dept => ({
+                    value: dept.id.toString(),
+                    label: dept.name
+                  })),
+                ]}
+                className="focus:ring-indigo-500 focus:border-indigo-500"
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Designation"
+              name="designation_id"
+              error={errors.designation_id}
+            >
+              <SelectInput
+                name="designation_id"
+                error={errors.designation_id}
+                value={data.designation_id}
+                onChange={e => setData('designation_id', e.target.value)}
+                options={[
+                  { value: '', label: 'Select Designation' },
+                  ...designations.map(desig => ({
+                    value: desig.id.toString(),
+                    label: desig.title,
+                  })),
+                ]}
+                className="focus:ring-indigo-500 focus:border-indigo-500"
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Blood Group"
+              name="blood_group"
+              error={errors.blood_group}
+            >
+              <SelectInput
+                name="blood_group"
+                error={errors.blood_group}
+                value={data.blood_group}
+                onChange={e => setData('blood_group', e.target.value)}
+                options={[
+                  {value: '', label: 'Select Blood Group'},
+                  {value: 'A+', label: 'A+'},
+                  {value: 'A-', label: 'A-'},
+                  {value: 'B+', label: 'B+'},
+                  {value: 'B-', label: 'B-'},
+                  {value: 'AB+', label: 'AB+'},
+                  {value: 'AB-', label: 'AB-'},
+                  {value: 'O+', label: 'O+'},
+                  {value: 'O-', label: 'O-'}
+                ]}
+                className="focus:ring-indigo-500 focus:border-indigo-500"
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Salary Mode"
+              name="salary_mode"
+              error={errors.salary_mode}
+            >
+              <SelectInput
+                name="salary_mode"
+                error={errors.salary_mode}
+                value={data.salary_mode}
+                onChange={e => setData('salary_mode', e.target.value)}
+                options={[
+                  { value: '', label: 'Select Salary Mode' },
+                  { value: 'cash', label: 'Cash' },
+                  { value: 'cash_deposit', label: 'Cash Deposit' },
+                  { value: 'cheque', label: 'Cheque' },
+                  { value: 'online', label: 'Online' }
                 ]}
                 className="focus:ring-indigo-500 focus:border-indigo-500"
               />
@@ -380,37 +513,6 @@ const Edit = () => {
                 className="focus:ring-indigo-500 focus:border-indigo-500"
               />
             </FieldGroup>
-
-            <FieldGroup
-              label="Passport Number"
-              name="passport_no"
-              error={errors.passport_no}
-            >
-              <TextInput
-                name="passport_no"
-                error={errors.passport_no}
-                value={data.passport_no}
-                onChange={e => setData('passport_no', e.target.value)}
-                placeholder="Enter passport number"
-                className="focus:ring-indigo-500 focus:border-indigo-500"
-              />
-            </FieldGroup>
-
-            <FieldGroup
-              label="Occupation"
-              name="occupation"
-              error={errors.occupation}
-            >
-              <TextInput
-                name="occupation"
-                error={errors.occupation}
-                value={data.occupation}
-                onChange={e => setData('occupation', e.target.value)}
-                placeholder="Enter occupation"
-                className="focus:ring-indigo-500 focus:border-indigo-500"
-              />
-            </FieldGroup>
-
             <FieldGroup
               label="Permanent Address"
               name="permanent_address"
@@ -442,6 +544,61 @@ const Edit = () => {
                 placeholder="Enter temporary address"
               />
             </FieldGroup>
+
+            <div className="col-span-3">
+              <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Document Uploads</h2>
+            </div>
+
+            <FieldGroup
+              label="CNIC"
+              name="cnic"
+              error={errors.cnic}
+            >
+              <FileInput
+                name="cnic"
+                error={errors.cnic}
+                onChange={e => setData('cnic', e.target.files ? e.target[0] : null)}
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
+            </FieldGroup>
+            <FieldGroup
+              label="CV"
+              name="cv"
+              error={errors.cv}
+            >
+              <FileInput
+                name="cv"
+                error={errors.cv}
+                onChange={e => setData('cv', e.target.files ? e.target[0] : null)}
+                accept=".pdf,.doc,.docx"
+              />
+            </FieldGroup>
+            <FieldGroup
+              label="Degree Certificates"
+              name="degree_certificates"
+              error={errors.degree_certificates}
+            >
+              <FileInput
+                name="degree_certificates"
+                error={errors.degree_certificates}
+                onChange={e => setData('degree_certificates', e.target.files ? e.target[0] : null)}
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
+            </FieldGroup>
+            <FieldGroup
+              label="Experience Letters"
+              name="experience_letters"
+              error={errors.experience_letters}
+            >
+              <FileInput
+                name="experience_letters"
+                error={errors.experience_letters}
+                onChange={e => setData('experience_letters', e.target.files ? e.target[0] : null)}
+                accept=".pdf,.jpg,.jpeg,.png"
+                className="focus:ring-indigo-500 focus:border-indigo-500"
+              />
+            </FieldGroup>
+
           </div>
           <div className="flex items-center justify-between px-6 py-4 bg-gray-50 border-t border-gray-200">
             {!user.deleted_at && (
