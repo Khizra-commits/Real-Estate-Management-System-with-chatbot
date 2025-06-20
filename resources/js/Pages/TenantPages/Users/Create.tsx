@@ -110,7 +110,9 @@ const Create = () => {
 
     if (hasErrors) return;
 
-    post(route('users.store'));
+    post(route('users.store'), {
+        forceFormData: true,
+    });
   }
 
   return (
@@ -127,7 +129,7 @@ const Create = () => {
         </h1>
       </div>
       <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
-        <form encType="multipart/form-data" onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} encType='multipart/form-data'>
           <div className="grid gap-6 p-6 lg:grid-cols-3">
             {/* Basic Information Section */}
             <div className="col-span-3">
@@ -167,16 +169,13 @@ const Create = () => {
               />
             </FieldGroup>
 
-            <FieldGroup
-              label="Profile Photo"
-              name="photo"
-              error={errors.photo}
-            >
+            <FieldGroup label="Profile Photo" name="photo" error={errors.photo}>
               <FileInput
                 name="photo"
+                accept="image/*"
                 error={errors.photo}
-                onChange={e => setData('photo', e.target.files[0])}
-                required
+                value={data.photo}
+                onChange={photo => setData('photo', photo)}
               />
             </FieldGroup>
 
@@ -490,30 +489,24 @@ const Create = () => {
               <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Document Uploads</h2>
             </div>
 
-            <FieldGroup
-              label="CNIC"
-              name="cnic"
-              error={errors.cnic}
-            >
+            <FieldGroup label="CNIC" name="cnic" error={errors.cnic}>
               <FileInput
                 name="cnic"
+                accept="image/*"
                 error={errors.cnic}
-                onChange={e => setData('cnic', e.target.files[0])}
-                required
+                onChange={cnic => setData('cnic', cnic)}
               />
             </FieldGroup>
-            <FieldGroup
-              label="CV"
-              name="cv"
-              error={errors.cv}
-            >
+
+            <FieldGroup label="CV" name="cv" error={errors.cv}>
               <FileInput
                 name="cv"
                 error={errors.cv}
-                onChange={e => setData('cv', e.target.files[0])}
+                onChange={e => setData('cv', cv)}
                 required
               />
             </FieldGroup>
+
             <FieldGroup
               label="Degrees Certification"
               name="degree_certificate"
@@ -522,7 +515,7 @@ const Create = () => {
               <FileInput
                 name="degrees"
                 error={errors.degree_certificate}
-                onChange={e => setData('degree_certificate', e.target.files[0])}
+                onChange={e => setData('degree_certificate', degree_certificate)}
                 required
               />
             </FieldGroup>
@@ -535,7 +528,7 @@ const Create = () => {
               <FileInput
                 name="experience_certificates"
                 error={errors.experience_certificate}
-                onChange={e => setData('experience_certicate', e.target.files[0])}
+                onChange={e => setData('experience_certicate', experience_certificate)}
                 required
               />
             </FieldGroup>

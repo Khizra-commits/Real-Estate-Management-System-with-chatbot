@@ -12,6 +12,7 @@ class BanksSeeder extends Seeder
      */
     public function run(): void
     {
+        DB::table('banks')->truncate();
         $banks = [
             ['name' => 'Al Baraka Bank (Pakistan) Limited'],
             ['name' => 'Allied Bank Limited'],

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class SuperAdminSeeder extends Seeder
 {
@@ -12,6 +13,7 @@ class SuperAdminSeeder extends Seeder
      */
     public function run(): void
     {
+        DB::table('users')->truncate();
         User::factory()->create([
             'name' => 'John Doe',
             'email' => 'estatech@gmail.com',
