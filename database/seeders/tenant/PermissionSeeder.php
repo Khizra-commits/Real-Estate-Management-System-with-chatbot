@@ -1,6 +1,7 @@
 <?php
 namespace Database\Seeders\tenant;
 
+use App\Models\Tenant\User;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 
@@ -42,10 +43,9 @@ class PermissionSeeder extends Seeder
             ['name' => 'update bank',    'module' => 'Finance'],
             ['name' => 'delete bank',    'module' => 'Finance'],
 
-            ['name' => 'create voucher', 'module' => 'Finance'],
             ['name' => 'read voucher',   'module' => 'Finance'],
-            ['name' => 'update voucher', 'module' => 'Finance'],
-            ['name' => 'delete voucher', 'module' => 'Finance'],
+            ['name' => 'approve voucher', 'module' => 'Finance'],
+            ['name' => 'deny voucher', 'module' => 'Finance'],
 
             ['name' => 'create account', 'module' => 'Finance'],
             ['name' => 'read account',   'module' => 'Finance'],
@@ -53,7 +53,9 @@ class PermissionSeeder extends Seeder
             ['name' => 'delete account', 'module' => 'Finance'],
 
             // Reports Module: Only View Report Permission
-            ['name' => 'view report',    'module' => 'Reports'],
+            ['name' => 'view trial balance report',    'module' => 'Reports'],
+            ['name' => 'view profit loss report',      'module' => 'Reports'],
+            ['name' => 'view accounts report',    'module' => 'Reports'],
 
             // HR Module: CRUD for Department, Designation and Employees
             ['name' => 'create department',  'module' => 'HR'],
@@ -81,5 +83,10 @@ class PermissionSeeder extends Seeder
                 ['module' => $permission['module'], 'guard_name' => 'tenant']
             );
         }
+
+        $user = User::where('email', 'admin@tenant.com')->first();
+        $permissions = Permission::where('guard_name', 'tenant')->pluck('name')->toArray();
+
+        $user->givePermissionTo($permissions);
     }
 }
