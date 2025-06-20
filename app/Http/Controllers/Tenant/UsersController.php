@@ -30,7 +30,7 @@ class UsersController extends Controller
                 User::with('roles')
                     ->orderByName()
                     ->filter(Request::only('search', 'role'))
-                    ->paginate()
+                    ->paginate(50)
                     ->appends(Request::all())
             ),
             'roles' => Role::all(['id', 'name']),

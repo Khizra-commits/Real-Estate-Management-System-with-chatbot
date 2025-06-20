@@ -1,12 +1,12 @@
 import { Link, usePage, router } from '@inertiajs/react';
 import MainLayout from '@/Layouts/TenantLayout';
 import FilterBar from '@/Components/FilterBar/FilterBar';
-import Pagination from '@/Components/Pagination/Pagination';
 import { PaginatedData, User } from '@/types';
 import Table from '@/Components/Table/Table';
 import { Pencil, Trash2, UserPlus, Eye } from 'lucide-react';
 import ConfirmationDialog from '@/Components/Dialog/ConfirmationDialog';
 import { useState } from 'react';
+
 
 const Index = () => {
   const { users } = usePage<{ users: PaginatedData<User> }>().props;
@@ -107,7 +107,6 @@ const Index = () => {
         ]}
         rows={data}
       />
-      <Pagination links={links} />
 
       <ConfirmationDialog
         isOpen={deleteDialog.isOpen}
