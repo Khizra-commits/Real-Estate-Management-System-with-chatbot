@@ -5,8 +5,6 @@ import TextInput from '@/Components/Form/TextInput';
 import SelectInput from '@/Components/Form/SelectInput';
 import FileInput from '@/Components/Form/FileInput';
 import FieldGroup from '@/Components/Form/FieldGroup';
-
-//props accept deisgnations and departments
 interface props{
   designations: { id: number; title: string }[];
   departments: { id: number; name: string }[];
@@ -528,7 +526,7 @@ const Create = () => {
               <FileInput
                 name="experience_certificates"
                 error={errors.experience_certificate}
-                onChange={e => setData('experience_certicate', experience_certificate)}
+                onChange={e => setData('experience_certicate', e.target.files[0])}
                 required
               />
             </FieldGroup>
