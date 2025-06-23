@@ -14,10 +14,11 @@ interface Permission {
 interface AssignPermissionProps {
     permissions: Permission[];
     user: User;
+    assignedPermissions?: string[];
 }
 
-const AssignPermission: React.FC<AssignPermissionProps> = ({ permissions, user }) => {
-    const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
+const AssignPermission: React.FC<AssignPermissionProps> = ({ permissions, user, assignedPermissions }) => {
+    const [selectedPermissions, setSelectedPermissions] = useState<string[]>(assignedPermissions || []);
 
     const handleCheckboxChange = (permissionName: string) => {
         setSelectedPermissions((prev) =>
@@ -59,48 +60,29 @@ permissions.forEach((perm) => {
               }}
           >
               <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100 p-6">
-                  {/* <div className="space-y-2">
-                      {permissions.map((permission) => (
-                          <div key={permission.name} className="flex items-center">
-                              <input
-                                  type="checkbox"
-                                  id={permission.name}
-                                  name="permissions"
-                                  value={permission.name}
-                                  checked={selectedPermissions.includes(permission.name)}
-                                  onChange={() => handleCheckboxChange(permission.name)}
-                                  className="mr-2"
-                              />
-                              <label htmlFor={permission.name}>
-                                  <strong>{permission.module}</strong>: {permission.name}
-                              </label>
+                  <div className="space-y-6">
+                      {Object.keys(groupedPermissions).map((module) => (
+                          <div key={module}>
+                              <h2 className="text-lg font-semibold mb-2 text-gray-700">{module}</h2>
+                              <div className="space-y-1">
+                                  {groupedPermissions[module].map((permission) => (
+                                      <div key={permission.name} className="flex items-center">
+                                          <input
+                                              type="checkbox"
+                                              id={permission.name}
+                                              name="permissions"
+                                              value={permission.name}
+                                              checked={selectedPermissions.includes(permission.name)}
+                                              onChange={() => handleCheckboxChange(permission.name)}
+                                              className="mr-2"
+                                          />
+                                          <label htmlFor={permission.name}>{permission.name}</label>
+                                      </div>
+                                  ))}
+                              </div>
                           </div>
                       ))}
-                  </div> */}
-                  <div className="space-y-6">
-    {Object.keys(groupedPermissions).map((module) => (
-        <div key={module}>
-            <h2 className="text-lg font-semibold mb-2 text-gray-700">{module}</h2>
-            <div className="space-y-1">
-                {groupedPermissions[module].map((permission) => (
-                    <div key={permission.name} className="flex items-center">
-                        <input
-                            type="checkbox"
-                            id={permission.name}
-                            name="permissions"
-                            value={permission.name}
-                            checked={selectedPermissions.includes(permission.name)}
-                            onChange={() => handleCheckboxChange(permission.name)}
-                            className="mr-2"
-                        />
-                        <label htmlFor={permission.name}>{permission.name}</label>
-                    </div>
-                ))}
-            </div>
-        </div>
-    ))}
-</div>
-
+                  </div>
 
                   <div className="mt-6">
                       <LoadingButton type="submit" className="btn btn-primary">

@@ -169,6 +169,7 @@ class UsersController extends Controller
         return Inertia::render('TenantPages/Users/AssignPermissions', [
             'user' => $user,
             'permissions' => Permission::all(['id', 'name', 'module']),
+            'assignedPermissions' => $user->getPermissionNames()->toArray(),
         ]);
 
     }
