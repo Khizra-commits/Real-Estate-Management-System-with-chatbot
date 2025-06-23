@@ -15,7 +15,14 @@ interface MainMenuProps {
   className?: string;
 }
 
-export default function MainMenu({ className }: MainMenuProps) {
+export default function MainMenu({ className, modules }: MainMenuProps) {
+
+  const showHR = modules?.HR;
+  const showInventory = modules?.Inventory;
+  const showBooking = modules?.Booking;
+  const showFinance = modules?.Finance;
+  const showReports = modules?.Reports;
+
   const [isEmployeeOpen, setIsEmployeeOpen] = useState(false);
   const [isProjectOpen, setIsProjectOpen] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -50,192 +57,202 @@ export default function MainMenu({ className }: MainMenuProps) {
         icon={<CircleGauge size={20} />}
       />
 
-      <MainMenuItem
-        text="Inventory"
-        link=""
-        icon={<Building size={20} />}
-        onClick={toggleProjectDropdown}
-        rightIcon={
-          <ChevronDown
-          size={18}
-            className={`text-gray-400 transition-transform duration-200 ${isProjectOpen ? 'rotate-180' : ''}`}
-          />
-        }
-      />
-      {isProjectOpen && (
-        <div className="ml-4 mt-1">
+      {showInventory && (
+        <>
           <MainMenuItem
-            text="Project Inventory"
-            link="view.project"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
+            text="Inventory"
+            link=""
+            icon={<Building size={20} />}
+            onClick={toggleProjectDropdown}
+            rightIcon={
+              <ChevronDown
+                size={18}
+                className={`text-gray-400 transition-transform duration-200 ${isProjectOpen ? 'rotate-180' : ''}`}
+              />
+            }
           />
-          <MainMenuItem
-            text="Projects"
-            link="project.list"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-          <MainMenuItem
-            text="Blocks"
-            link="block.list"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-          <MainMenuItem
-            text="Plots"
-            link="plot.list"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-        </div>
+          {isProjectOpen && (
+            <div className="ml-4 mt-1">
+              <MainMenuItem
+                text="Project Inventory"
+                link="view.project"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Projects"
+                link="project.list"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Blocks"
+                link="block.list"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Plots"
+                link="plot.list"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+            </div>
+          )}
+        </>
       )}
 
-      <MainMenuItem
-        text="Bookings"
-        link=""
-        icon={<Calendar size={20} />}
-        onClick={toggleBookingDropdown}
-        rightIcon={
-          <ChevronDown
-            size={18}
-            className={`text-gray-400 transition-transform duration-200 ${isBookingOpen ? 'rotate-180' : ''}`}
-          />
-        }
-      />
-      {isBookingOpen && (
-        <div className="ml-4 mt-1">
+      {showBooking && (
+        <>
           <MainMenuItem
-            text="Plot Bookings"
-            link="bookings"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
+            text="Bookings"
+            link=""
+            icon={<Calendar size={20} />}
+            onClick={toggleBookingDropdown}
+            rightIcon={
+              <ChevronDown
+                size={18}
+                className={`text-gray-400 transition-transform duration-200 ${isBookingOpen ? 'rotate-180' : ''}`}
+              />
+            }
           />
-          <MainMenuItem
-            text="Payment Plans"
-            link="payment-plans"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-        </div>
+          {isBookingOpen && (
+            <div className="ml-4 mt-1">
+              <MainMenuItem
+                text="Plot Bookings"
+                link="bookings"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Payment Plans"
+                link="payment-plans"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+            </div>
+          )}
+        </>
       )}
 
-      <MainMenuItem
-        text="Finance"
-        link="finance"
-        icon={<CreditCard size={22} />}
-        onClick={toggleFinanceDropdown}
-        rightIcon={
-          <ChevronDown
-            size={18}
-            className={`text-gray-400 transition-transform duration-200 ${isFinanceOpen ? 'rotate-180' : ''}`}
-          />
-        }
-      />
-      {isFinanceOpen && (
-        <div className="ml-4 mt-1">
+      {showFinance && (
+        <>
           <MainMenuItem
-            text="Accounts"
-            link="accounts"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
+            text="Finance"
+            link="finance"
+            icon={<CreditCard size={22} />}
+            onClick={toggleFinanceDropdown}
+            rightIcon={
+              <ChevronDown
+                size={18}
+                className={`text-gray-400 transition-transform duration-200 ${isFinanceOpen ? 'rotate-180' : ''}`}
+              />
+            }
           />
-
-          <MainMenuItem
-            text="Banks"
-            link="banks"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-
-          {/* <MainMenuItem
-            text="Payment Types"
-            link="payment-types"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-            /> */}
-
-          <MainMenuItem
-            text="Vouchers"
-            link="vouchers"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-        </div>
+          {isFinanceOpen && (
+            <div className="ml-4 mt-1">
+              <MainMenuItem
+                text="Accounts"
+                link="accounts"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Banks"
+                link="banks"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Vouchers"
+                link="vouchers"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+            </div>
+          )}
+        </>
       )}
 
-      <MainMenuItem
-        text="HR"
-        link=""
-        icon={<Users size={20} />}
-        onClick={toggleEmployeeDropdown}
-        rightIcon={
-          <ChevronDown
-            size={18}
-            className={`text-gray-400 transition-transform duration-200 ${isEmployeeOpen ? 'rotate-180' : ''}`}
-          />
-        }
-      />
-      {isEmployeeOpen && (
-        <div className="ml-4 mt-1">
+      {showHR && (
+        <>
           <MainMenuItem
-            text="Departments"
-            link="departments"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
+            text="HR"
+            link=""
+            icon={<Users size={20} />}
+            onClick={toggleEmployeeDropdown}
+            rightIcon={
+              <ChevronDown
+                size={18}
+                className={`text-gray-400 transition-transform duration-200 ${isEmployeeOpen ? 'rotate-180' : ''}`}
+              />
+            }
           />
-          <MainMenuItem
-            text="Designations"
-            link="designations"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-           <MainMenuItem
-            text="Employees"
-            link="users"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-        </div>
+          {isEmployeeOpen && (
+            <div className="ml-4 mt-1">
+              <MainMenuItem
+                text="Departments"
+                link="departments"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Designations"
+                link="designations"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Employees"
+                link="users"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+            </div>
+          )}
+        </>
       )}
 
-      <MainMenuItem
-        text="Reports"
-        link=""
-        icon={<FileText size={20} />}
-        onClick={toggleReportsDropdown}
-        rightIcon={
-          <ChevronDown
-            size={18}
-            className={`text-gray-400 transition-transform duration-200 ${isReportsOpen ? 'rotate-180' : ''}`}
-          />
-        }
-      />
-      {isReportsOpen && (
-        <div className="ml-4 mt-1">
+      {showReports && (
+        <>
           <MainMenuItem
-            text="Trial Balance"
-            link="trial-balance-report"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
+            text="Reports"
+            link=""
+            icon={<FileText size={20} />}
+            onClick={toggleReportsDropdown}
+            rightIcon={
+              <ChevronDown
+                size={18}
+                className={`text-gray-400 transition-transform duration-200 ${isReportsOpen ? 'rotate-180' : ''}`}
+              />
+            }
           />
-
-          <MainMenuItem
-            text="Profit & Loss"
-            link="profit-loss-report"
-            icon={<Minus  size={15} />}
-            extraClasses="opacity-70"
-          />
-
-          <MainMenuItem
-            text="Accounts"
-            link="accounts-report"
-            icon={<Minus size={15} />}
-            extraClasses="opacity-70"
-          />
-        </div>
+          {isReportsOpen && (
+            <div className="ml-4 mt-1">
+              <MainMenuItem
+                text="Trial Balance"
+                link="trial-balance-report"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Profit & Loss"
+                link="profit-loss-report"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Accounts"
+                link="accounts-report"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+            </div>
+          )}
+        </>
       )}
-
     </div>
   );
+
+
 }
