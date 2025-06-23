@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import MainMenu from '@/Components/TenantComponents/Manu/MainMenu';
 import FlashMessages from '@/Components/Messages/FlashMessages';
 import TopHeader from '@/Components/Header/TopHeader';
@@ -10,6 +10,7 @@ interface MainLayoutProps {
 }
 
 export default function TenantLayout({ title, children }: MainLayoutProps) {
+    const { modules = {} } = usePage<{ modules: Record<string, boolean> }>().props;
   return (
     <>
       <Head title={title} />
@@ -20,7 +21,10 @@ export default function TenantLayout({ title, children }: MainLayoutProps) {
             <BottomHeader />
           </div>
           <div className="flex flex-grow overflow-hidden">
-            <MainMenu className="flex-shrink-0 hidden w-56 p-8 overflow-y-auto bg-white md:block shadow-lg border border-gray-200 " />
+            <MainMenu
+              modules={modules}
+              className="flex-shrink-0 hidden w-56 p-8 overflow-y-auto bg-white md:block shadow-lg border border-gray-200 "
+            />
             {/**
              * We need to scroll the content of the page, not the whole page.
              * So we need to add `scroll-region="true"` to the div below.

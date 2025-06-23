@@ -6,6 +6,7 @@ use App\Models\Tenant;
 use Inertia\Middleware;
 use Illuminate\Http\Request;
 use App\Http\Resources\UserResource;
+use Illuminate\Support\Facades\DB;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -46,6 +47,12 @@ class HandleInertiaRequests extends Middleware
                     'success' => $request->session()->get('success'),
                     'error' => $request->session()->get('error'),
                 ];
+            },
+            //add one for modules
+            'modules' => function () {
+                return tenant() ? DB::table('module_management')
+                    ->pluck('status', 'module_name')
+                    ->toArray() : [];
             },
         ]);
     }
