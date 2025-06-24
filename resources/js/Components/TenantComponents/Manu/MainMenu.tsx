@@ -74,12 +74,6 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           {isProjectOpen && (
             <div className="ml-4 mt-1">
               <MainMenuItem
-                text="Project Inventory"
-                link="view.project"
-                icon={<Minus size={15} />}
-                extraClasses="opacity-70"
-              />
-              <MainMenuItem
                 text="Projects"
                 link="project.list"
                 icon={<Minus size={15} />}
@@ -88,6 +82,12 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
               <MainMenuItem
                 text="Blocks"
                 link="block.list"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Inventory"
+                link="view.project"
                 icon={<Minus size={15} />}
                 extraClasses="opacity-70"
               />

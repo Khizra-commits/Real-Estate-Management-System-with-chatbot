@@ -68,11 +68,11 @@ const BlockList = ({ blocks }: BlockListProps) => {
       name: 'name',
       renderCell: (row: Block) => <span className="font-medium">{row.name}</span>,
     },
-    {
-      label: 'Project',
-      name: 'project',
-      renderCell: (row: Block) => row.project?.name ?? 'N/A',
-    },
+    // {
+    //   label: 'Project',
+    //   name: 'project',
+    //   renderCell: (row: Block) => row.project?.name ?? 'N/A',
+    // },
     {
       label: 'Block Type',
       name: 'block_type',
@@ -108,7 +108,7 @@ const BlockList = ({ blocks }: BlockListProps) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Blocks</h1>
+      <h1 className="mb-8 text-3xl font-bold">Blocks' Inventory</h1>
       <div className="flex items-center justify-between mb-6">
         {/* Search on the left */}
         <div className="flex-1">
