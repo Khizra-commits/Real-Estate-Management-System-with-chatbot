@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Link, router } from '@inertiajs/react';
 import MainLayout from '@/Layouts/TenantLayout';
 import InventoryTable from '@/Components/Table/InventoryTable';
-import { Trash2, MoreVertical, Pencil, CheckCircle, XCircle, Eye } from 'lucide-react';
-import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
+import { Trash2, Pencil, CheckCircle, XCircle, Eye } from 'lucide-react';
 
 interface Inventory {
   id: string;
@@ -20,17 +19,20 @@ interface Inventory {
   status: boolean;
 }
 
+interface ProjectWithBlocks {
+  id: number;
+  name: string;
+  blocks: { id: number; name: string }[];
+}
+
 interface IndexProps {
   project_inventory: Inventory[];
+  projects: ProjectWithBlocks[];
 }
 
-interface LayoutProps extends React.FC<IndexProps> {
-  layout?: (page: React.ReactNode) => JSX.Element;
-}
-
-const Index: LayoutProps = ({ project_inventory }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
+const Index = ({ project_inventory, projects }: IndexProps) => {
+  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
+  const [selectedBlockId, setSelectedBlockId] = useState<number | null>(null);
 
   const handleDelete = (id: string) => {
     if (window.confirm('Are you sure you want to delete this plot permanently?')) {
@@ -38,21 +40,11 @@ const Index: LayoutProps = ({ project_inventory }) => {
     }
   };
 
-  const toggleDropdown = (id: string) => {
-    setOpenDropdownId(openDropdownId === id ? null : id);
-  };
-
-  const filteredInventory = project_inventory.filter((inventory) =>
-    inventory.block?.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    inventory.project?.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    inventory.plot_category?.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    inventory.plot_number?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    inventory.street_number?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    inventory.size?.toString().includes(searchQuery) ||
-    inventory.dimension?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    inventory.price?.toString().includes(searchQuery) ||
-    inventory.status?.toString().toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredInventory = project_inventory.filter((inventory) => {
+    const matchProject = selectedProjectId ? inventory.project?.id === selectedProjectId : true;
+    const matchBlock = selectedBlockId ? inventory.block?.id === selectedBlockId : true;
+    return matchProject && matchBlock;
+  });
 
   const columns = [
     {
@@ -83,12 +75,12 @@ const Index: LayoutProps = ({ project_inventory }) => {
     {
       label: `Size (${project_inventory[0]?.unit ?? 'sq ft'})`,
       name: 'size',
-      renderCell: (row: Inventory) => <>{row.size ? `${row.size}` : 'N/A'}</>,
+      renderCell: (row: Inventory) => <>{row.size ?? 'N/A'}</>,
     },
     {
       label: `Dimension (${project_inventory[0]?.unit ?? 'sq ft'})`,
       name: 'dimension',
-      renderCell: (row: Inventory) => <>{row.dimension ? `${row.dimension}` : 'N/A'}</>,
+      renderCell: (row: Inventory) => <>{row.dimension ?? 'N/A'}</>,
     },
     {
       label: `Price (${project_inventory[0]?.unit ?? 'sq ft'})`,
@@ -119,22 +111,13 @@ const Index: LayoutProps = ({ project_inventory }) => {
       name: 'actions',
       renderCell: (row: Inventory) => (
         <div className="flex space-x-4">
-          <Link
-            href={route('plot_inventory.view', { id: row.id })}
-            className="text-blue-500 hover:text-blue-700"
-          >
+          <Link href={route('plot_inventory.view', { id: row.id })} className="text-blue-500 hover:text-blue-700">
             <Eye size={16} />
           </Link>
-          <Link
-            href={route('plot_inventory.update', { id: row.id })}
-            className="text-gray-700 hover:text-gray-900"
-          >
+          <Link href={route('plot_inventory.update', { id: row.id })} className="text-gray-700 hover:text-gray-900">
             <Pencil size={16} />
           </Link>
-          <button
-            onClick={() => handleDelete(row.id)}
-            className="text-red-700 hover:text-gray-900"
-          >
+          <button onClick={() => handleDelete(row.id)} className="text-red-700 hover:text-gray-900">
             <Trash2 size={16} />
           </button>
         </div>
@@ -145,49 +128,50 @@ const Index: LayoutProps = ({ project_inventory }) => {
   return (
     <div>
       <h1 className="mb-8 text-3xl font-bold">Inventory</h1>
-      <div className="flex items-center justify-between mb-6">
-        {/* Search on the left */}
-        <div className="flex-1">
-          <input
-            type="text"
-            placeholder="Search Inventory..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-64 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-200 text-sm"
-          />
-        </div>
 
-        <LinkButton href={route('create.project')} className="ml-4">
-          Create Project
-        </LinkButton>
-      </div>
-{/*
-      <div className="flex items-center justify-between mb-6">
-        <Link
-          className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-          href={route('create.project')}
+      <div className="flex gap-4 items-center mb-6">
+        {/* Project Dropdown */}
+        <select
+          value={selectedProjectId ?? ''}
+          onChange={(e) => {
+            const projectId = parseInt(e.target.value);
+            setSelectedProjectId(projectId);
+            setSelectedBlockId(null); // reset block on project change
+          }}
+          className="w-52 px-4 py-2 border border-blue-500 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white text-gray-700"
         >
-          <span>Create Project</span>
-        </Link>
+          <option value="">Select Project</option>
+          {projects.map((project) => (
+            <option key={project.id} value={project.id}>
+              {project.name}
+            </option>
+          ))}
+        </select>
 
-        <div className="flex-1 flex justify-end">
-          <input
-            type="text"
-            placeholder="Search Inventory..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-64 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-        </div>
-      </div> */}
+        {/* Block Dropdown */}
+        <select
+          value={selectedBlockId ?? ''}
+          onChange={(e) => setSelectedBlockId(parseInt(e.target.value))}
+          disabled={!selectedProjectId}
+          className="w-52 px-4 py-2 border border-blue-500 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white text-gray-700 disabled:bg-gray-100 disabled:cursor-not-allowed"
+        >
+          <option value="">Select Block</option>
+          {selectedProjectId &&
+            projects
+              .find((p) => p.id === selectedProjectId)
+              ?.blocks.map((block) => (
+                <option key={block.id} value={block.id}>
+                  {block.name}
+                </option>
+              ))}
+        </select>
+      </div>
 
       <InventoryTable columns={columns} rows={filteredInventory} />
     </div>
   );
 };
 
-Index.layout = (page: React.ReactNode) => (
-  <MainLayout title="Inventory">{page}</MainLayout>
-);
+Index.layout = (page: React.ReactNode) => <MainLayout title="Inventory">{page}</MainLayout>;
 
 export default Index;

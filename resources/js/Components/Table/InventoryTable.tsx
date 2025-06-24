@@ -23,15 +23,15 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
   const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
   return (
-    <div className="bg-white rounded shadow">
-      <div className="overflow-x-auto">
-        <table className="w-full whitespace-nowrap">
-          <thead>
-            <tr className="font-bold text-left">
+    <div className="bg-white rounded-xl shadow border max-w mx-auto text-sm">
+      <div className="overflow-x-auto rounded-t-xl">
+        <table className="w-full text-left table-auto">
+        <thead style={{ backgroundColor: 'rgb(0, 130, 190)' }} className="text-white uppercase text-xs tracking-wider">
+        <tr>
               {columns.map((column) => (
                 <th
                   key={String(column.name)}
-                  className="px-4 py-5 border-r border-gray-200 last:border-r-0"
+                  className="px-4 py-3 border-b border-blue-200 font-semibold whitespace-nowrap"
                 >
                   {column.label}
                 </th>
@@ -42,7 +42,7 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
             {currentRecords.length === 0 ? (
               <tr>
                 <td
-                  className="px-4 py-2 text-center border-t"
+                  className="px-4 py-4 text-center text-gray-500 border-t"
                   colSpan={columns.length}
                 >
                   No data found.
@@ -52,12 +52,14 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
               currentRecords.map((row, rowIndex) => (
                 <tr
                   key={rowIndex}
-                  className="hover:bg-gray-100 focus-within:bg-gray-100 border-t"
+                  className={`border-b hover:bg-blue-50 ${
+                    rowIndex % 2 === 0 ? 'bg-white' : 'bg-gray-50'
+                  }`}
                 >
                   {columns.map((column) => (
                     <td
                       key={String(column.name)}
-                      className="px-4 py-2 border-r border-gray-200 last:border-r-0"
+                      className="px-4 py-2 border-r last:border-r-0 text-gray-700 whitespace-nowrap"
                     >
                       {column.renderCell
                         ? safeRenderCell(column.renderCell, row)
@@ -71,32 +73,35 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
         </table>
       </div>
 
-      <div className="flex justify-between items-center px-4 py-2 border-t">
-        <button
-          onClick={() => paginate(currentPage - 1)}
-          disabled={currentPage === 1}
-          className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#0082BE] hover:bg-[#006A9C] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 cursor-pointer"
-        >
-          Previous
-        </button>
-        <span className="text-sm text-gray-700">
-          {currentPage} of {Math.ceil(rows.length / recordsPerPage)}
-        </span>
-        <button
-          onClick={() => paginate(currentPage + 1)}
-          disabled={currentPage === Math.ceil(rows.length / recordsPerPage)}
-          className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#0082BE] hover:bg-[#006A9C] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer"
-        >
-          Next
-        </button>
+      {/* Pagination */}
+      <div className="flex flex-col sm:flex-row justify-between items-center px-4 py-3 border-t bg-[#F9FBFC] text-sm text-gray-600 rounded-b-xl">
+        <div className="mb-2 sm:mb-0">
+          Showing {indexOfFirstRecord + 1} to{' '}
+          {Math.min(indexOfLastRecord, rows.length)} of {rows.length} entries
+        </div>
+        <div className="flex space-x-2">
+          <button
+            onClick={() => paginate(currentPage - 1)}
+            disabled={currentPage === 1}
+            className="px-4 py-1.5 bg-[#0082BE] text-white rounded hover:bg-[#006A9C] disabled:opacity-50 text-sm"
+          >
+            Previous
+          </button>
+          <span className="self-center">{currentPage}</span>
+          <button
+            onClick={() => paginate(currentPage + 1)}
+            disabled={currentPage === Math.ceil(rows.length / recordsPerPage)}
+            className="px-4 py-1.5 bg-[#0082BE] text-white rounded hover:bg-[#006A9C] disabled:opacity-50 text-sm"
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
   );
 }
 
-/**
- * A helper function to safely render cells and catch unexpected render errors.
- */
+// Helper to avoid crashing on broken cell
 function safeRenderCell<T>(
   renderCell: (row: T) => React.ReactNode,
   row: T

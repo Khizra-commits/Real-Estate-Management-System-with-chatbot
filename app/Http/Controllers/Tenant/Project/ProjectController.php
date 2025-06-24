@@ -28,9 +28,22 @@ class ProjectController extends Controller
 
     public function index()
     {
-        $project_inventory = $this->projectService->fetch_project_inventory();
+        // $project_inventory = Plot::with(['project', 'block', 'plot_category'])->get()->toArray();
+        // // dd($project_inventory);
+        // $projects = Project::with('blocks:id,project_id,name')->get(['id', 'name'])->toArray();
+        // dd($projects);
+        // $project_inventory = $this->projectService->fetch_project_inventory()->toArray();
+        // dd($project_inventory);
+        // return Inertia::render('TenantPages/Project/Index', [
+        //     'project_inventory' => $project_inventory,
+        // ]);
+        $project_inventory = Plot::with(['project:id,name', 'block:id,name,project_id', 'plot_category:id,name'])->get();
+
+        $projects = Project::with('blocks:id,project_id,name')->get(['id', 'name']);
+
         return Inertia::render('TenantPages/Project/Index', [
             'project_inventory' => $project_inventory,
+            'projects' => $projects,
         ]);
     }
 
@@ -47,7 +60,7 @@ class ProjectController extends Controller
 
         try {
             $project = $this->projectService->store_project($request->name);
-            return redirect()->route('create.block')->with('success', 'Project created successfully! Please create the block/sector now.');
+            return redirect()->route('project.list')->with('success', 'Project created successfully!');
         } catch (Exception $e) {
             return redirect()->back()
                 ->withErrors(['error' => $e->getMessage()]);
@@ -132,7 +145,7 @@ class ProjectController extends Controller
 
         try {
             $project = $this->projectService->store_block($request->name, $request->project_id, $request->block_type_id);
-            return redirect()->route('create.plot')->with('success', 'Block created successfully! Please create the plot now.');
+            return redirect()->route('block.list')->with('success', 'Block created successfully!');
         } catch (Exception $e) {
             return redirect()->back()
                 ->withErrors(['error' => $e->getMessage()]);
@@ -241,7 +254,7 @@ class ProjectController extends Controller
                 'unit' => $request->unit,
             ];
             $plot = $this->projectService->store_plot($plot_data);
-            return redirect()->route('view.project')->with('success', 'Plot created successfully! View your inventory now.');
+            return redirect()->route('plot.list')->with('success', 'Plot created successfully!');
         } catch (Exception $e) {
             return redirect()->back()
                 ->withErrors(['error' => $e->getMessage()]);
@@ -315,12 +328,20 @@ class ProjectController extends Controller
 
     public function update_plot(UpdatePlotRequest $request, $id)
     {
+        // dd($request->all());
         try {
             $plot = Plot::findOrFail($id);
 
             $validated = $request->validated();
 
-            ($request->filled('size') && $request->filled('price')) ? $validated['total_price'] = $request->price * $request->size : null;
+            // ($request->filled('size') && $request->filled('price')) ? $validated['total_price'] = $request->price * $request->size : null;
+
+        $price = $request->filled('price') ? $request->price : $plot->price;
+        $size = $request->filled('size') ? $request->size : $plot->size;
+
+        if ($request->filled('price') || $request->filled('size')) {
+            $validated['total_price'] = $price * $size;
+        }
 
             $plot->update($validated);
 
