@@ -191,7 +191,7 @@ class UsersController extends Controller
     {
         $cnic = Request::input('cnic');
 
-        $userDetail = UserDetail::where('cnic', $cnic)->first();
+        $userDetail = UserDetail::where('cnic_no', $cnic)->first();
 
         if (!$userDetail || !$userDetail->user) {
             return response()->json(['user' => null]);

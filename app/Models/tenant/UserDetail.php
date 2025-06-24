@@ -12,7 +12,7 @@ class UserDetail extends Model
 
     protected $fillable = [
         'user_id',
-        'cnic',
+        'cnic_no',
         'father_name',
         'gender',
         'marital_status',
@@ -23,7 +23,8 @@ class UserDetail extends Model
         'temporary_address',
         'nationality',
         'passport_no',
-        'occupation'
+        'occupation',
+        'cnic'
     ];
 
     protected $casts = [

@@ -7,7 +7,7 @@ const Show = () => {
   const { user } = usePage<{
     user: User & {
       user_details?: {
-        cnic: string;
+        cnic_no: string;
         father_name: string;
         gender: string;
         marital_status: string;
@@ -62,7 +62,7 @@ const Show = () => {
 
           <div className="col-span-1">
             <label className="block text-sm font-medium text-gray-700">CNIC</label>
-            <div className="mt-1 text-gray-900">{user.user_details?.cnic || '-'}</div>
+            <div className="mt-1 text-gray-900">{user.user_details?.cnic_no || '-'}</div>
           </div>
 
           <div className="col-span-1">
