@@ -28,9 +28,10 @@ class ProjectAjaxController extends Controller
         return response()->json([
             'category' => $plot->plot_category,
             'size' => $plot->size,
+            'unit' => $plot->unit,
             'dimension' => $plot->dimension,
             'registration_no' => $plot->reg_number,
-            'total_price' => $plot->price,
+            'total_price' => $plot->total_price,
         ]);
     }
 

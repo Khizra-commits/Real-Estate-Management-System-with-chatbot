@@ -60,7 +60,7 @@ const Edit = () => {
     const [projects, setProjects] = useState<Project[]>(initialProjects);
     const [blocks, setBlocks] = useState<Block[]>([]);
     const [plots, setPlots] = useState<Plot[]>([]);
-    const [cnic, setCnic] = useState(booking.customer?.details?.cnic ?? '');
+    const [cnic, setCnic] = useState(booking.customer?.details?.cnic_no ?? '');
     const [plotPrice, setPlotPrice] = useState<number>(0);
 
     const [customer, setCustomer] = useState<{ id: number; name: string } | null>(
@@ -71,7 +71,7 @@ const Edit = () => {
         project_id: booking.plot?.block?.project_id?.toString() ?? '',
         block_id: booking.plot?.block_id?.toString(),
         plot_id: booking.plot_id.toString(),
-        cnic: booking.customer?.cnic ?? '',
+        cnic: booking.customer?.cnic_no ?? '',
         customer_id: booking.customer_id?.toString() ?? '',
         registry: booking.registry,
         dimension: '',
@@ -195,7 +195,8 @@ const Edit = () => {
         plot_id: plotId,
         category: plot.category?.name ?? '',
         size: plot.size?? '',
-        dimension: plot.dimension?? '',
+        unit: plot.unit ?? '',
+        dimension: plot.dimension ?? '',
         registry: plot.registration_no ?? '',
         plot_price: plot.total_price?? ''
       });
@@ -277,19 +278,19 @@ const Edit = () => {
                         </FieldGroup>
 
                         <FieldGroup label="Size" name="size">
-                          <TextInput name="size" value={data.size} disabled className="bg-gray-100 text-gray-700"/>
+                          <TextInput name="size" value={`${data.size} ${data.unit ?? ''}`} disabled className="bg-gray-100 text-gray-700"/>
                         </FieldGroup>
 
                         <FieldGroup label="Dimension" name="dimension">
-                          <TextInput name="dimension" value={data.dimension} disabled className="bg-gray-100 text-gray-700"/>
+                          <TextInput name="dimension" value={`${data.dimension} ${data.unit ?? ''}`} disabled className="bg-gray-100 text-gray-700"/>
                         </FieldGroup>
 
-                        <FieldGroup label="Registry *" name="registry">
+                        <FieldGroup label="Registration # *" name="registry">
                           <TextInput name="registry" value={data.registry} disabled className="bg-gray-100 text-gray-700" required/>
                         </FieldGroup>
 
                         <FieldGroup label="Plot Price *" name="plot_price">
-                          <TextInput name="plot_price" value={data.plot_price} disabled className="bg-gray-100 text-gray-700" required/>
+                          <TextInput name="plot_price" value={`Rs ${Number(data.plot_price).toLocaleString()}`} disabled className="bg-gray-100 text-gray-700" required/>
                         </FieldGroup>
 
                         <div className="col-span-3">
@@ -372,8 +373,8 @@ const Edit = () => {
                         >
                             <TextInput
                                 name="total_price"
-                                type="number"
-                                value={data.total_price}
+                                type="string"
+                                value={`Rs ${Number(data.total_price).toLocaleString()}`}
                                 onChange={e => setData('total_price', e.target.value)}
                                 error={errors.total_price}
                             />
@@ -400,8 +401,8 @@ const Edit = () => {
                         >
                             <TextInput
                                 name="agreed_amount"
-                                type="number"
-                                value={data.agreed_amount}
+                                type="string"
+                                value={`Rs ${Number(data.agreed_amount).toLocaleString()}`}
                                 onChange={e => setData('agreed_amount', e.target.value)}
                                 error={errors.agreed_amount}
                                 required
