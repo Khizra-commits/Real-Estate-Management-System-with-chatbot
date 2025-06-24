@@ -68,6 +68,9 @@ const Index = () => {
             )
           },
           { label: 'Email', name: 'email' },
+          { label: 'Cnic', name: 'cnic_no' },
+          {label: 'Father Name', name: 'father_name'},
+          {label: 'Contact', name: 'contact_no'},
           {
             label: 'Actions',
             name: 'actions',

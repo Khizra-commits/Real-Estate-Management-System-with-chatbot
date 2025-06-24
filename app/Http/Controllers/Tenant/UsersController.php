@@ -27,11 +27,8 @@ class UsersController extends Controller
         return Inertia::render('TenantPages/Users/Index', [
             'filters' => Request::all('search', 'role'),
             'users' => new UserCollection(
-                User::with('roles')
-                    ->orderByName()
-                    ->filter(Request::only('search', 'role'))
+                User::with('details')
                     ->paginate(50)
-                    ->appends(Request::all())
             ),
             'roles' => Role::all(['id', 'name']),
         ]);
