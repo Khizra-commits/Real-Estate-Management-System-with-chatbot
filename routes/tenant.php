@@ -12,6 +12,7 @@ use App\Http\Controllers\Tenant\Project\ProjectController;
 use App\Http\Controllers\Tenant\UsersController;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 use App\Http\Controllers\Tenant\BookingController;
+use App\Http\Controllers\Tenant\CustomerController;
 use App\Http\Controllers\Tenant\DepartmentController;
 use App\Http\Controllers\Tenant\DesignationController;
 use App\Http\Controllers\Tenant\PaymentPlanController;
@@ -48,7 +49,7 @@ Route::middleware([
     Route::middleware(['auth:tenant'])->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('tenant.dashboard');
 
-        // Users routes
+        // Employees routes
          //---- AJAX routes ----
          Route::get('/users/search-by-cnic', [UsersController::class, 'searchByCnic'])->name('users.search');
          //     --------
@@ -61,7 +62,7 @@ Route::middleware([
         Route::delete('users/{user}', [UsersController::class, 'destroy'])->name('users.destroy')->middleware('permission:delete employee');
         Route::put('users/{user}/restore', [UsersController::class, 'restore'])->name('users.restore')->middleware('permission:update employee');
 
-        //Assign permissions to user
+        //Assign permissions to employee
         Route::get('users/{user}/assign-permissions', [UsersController::class, 'assignPermissionsView'])->name('permissions');
         Route::post('users/{user}/assign-permissions', [UsersController::class, 'assignPermissions'])->name('permissions.assign');
 
@@ -140,6 +141,15 @@ Route::middleware([
         Route::get('installments/{installment}/pay', [PaymentPlanController::class, 'payView'])->name('installments.pay.view');
         Route::post('installments/{installment}/pay', [PaymentPlanController::class, 'payInstallment'])->name('installments.pay');
         Route::get('installments/{installment}/invoice-or-receipt', [PaymentPlanController::class, 'downloadInvoiceOrReceipt'])->name('installments.invoice-or-receipt');
+
+        //Customer routes
+        Route::get('customers', [CustomerController::class, 'index'])->name('customers')->middleware('permission:read employee');
+        Route::get('customers/create', [CustomerController::class, 'create'])->name('customers.create')->middleware('permission:create employee');
+        Route::post('customers', [CustomerController::class, 'store'])->name('customers.store')->middleware('permission:create employee');
+        Route::get('customers/{user}', [CustomerController::class, 'show'])->name('customers.show')->middleware('permission:read employee');
+        Route::get('customers/{user}/edit', [CustomerController::class, 'edit'])->name('customers.edit')->middleware('permission:update employee');
+        Route::put('customers/{user}', [CustomerController::class, 'update'])->name('customers.update')->middleware('permission:update employee');
+        Route::delete('customers/{user}', [CustomerController::class, 'destroy'])->name('customers.destroy')->middleware('permission:delete employee');
 
         //Account routes
         Route::get('accounts', [AccountController::class, 'index'])->name('accounts')->middleware('permission:read account');

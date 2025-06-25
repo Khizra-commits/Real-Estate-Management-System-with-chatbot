@@ -25,7 +25,9 @@ class UserUpdateRequest extends FormRequest
             'password' => ['nullable', 'min:8', 'confirmed'],
             'photo' => ['nullable', 'image'],
 
-            'cnic_no' => ['nullable', 'string', 'max:15'],
+            'cnic_no' => ['required', 'string', 'max:15',
+                Rule::unique('user_details', 'cnic_no')->ignore($this->route('user')->id, 'user_id'),
+             ],
             'father_name' => ['nullable', 'string', 'max:50'],
             'gender' => ['nullable', 'in:male,female'],
             'marital_status' => ['nullable', 'in:single,married,divorced,widowed'],

@@ -28,9 +28,11 @@ class UsersController extends Controller
             'filters' => Request::all('search', 'role'),
             'users' => new UserCollection(
                 User::with('details')
+                    ->whereDoesntHave('roles', function ($query) {
+                        $query->where('name', 'Customer');
+                    })
                     ->paginate(50)
             ),
-            'roles' => Role::all(['id', 'name']),
         ]);
     }
 
@@ -89,6 +91,7 @@ class UsersController extends Controller
 
         // Create user
         $user = User::create($userData);
+        $user->assignRole('Employee');
 
         // Create user details if any data is provided
         if (!empty($userDetailsData)) {
@@ -101,6 +104,7 @@ class UsersController extends Controller
 
     public function edit(User $user): Response
     {
+        dd($user);
         $designations = Designation::select('id', 'title')->get()->toArray();
         $departments = Department::select('id', 'name')->get()->toArray();
         $user = new UserResource($user->load('details'));

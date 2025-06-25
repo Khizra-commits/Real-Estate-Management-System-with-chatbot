@@ -32,7 +32,7 @@ class UserStoreRequest extends FormRequest
             'photo' => ['nullable', 'image'],
 
             // User Details fields
-            'cnic_no' => ['nullable', 'string', 'max:15'],
+            'cnic_no' => ['required', 'string', 'max:15',  Rule::unique('user_details')],
             'father_name' => ['nullable', 'string', 'max:50'],
             'gender' => ['nullable', 'in:male,female'],
             'marital_status' => ['nullable', 'in:single,married,divorced,widowed'],

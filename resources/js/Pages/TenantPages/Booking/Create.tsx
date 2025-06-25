@@ -303,7 +303,7 @@ const Create = () => {
                             />
 
                             <Link
-                              href={route('users.create')}
+                              href={route('customers.create')}
                               className="text-white bg-[#00648E] hover:bg-[#005377] rounded-full p-2 transition"
                               title="Add New Customer"
                             >

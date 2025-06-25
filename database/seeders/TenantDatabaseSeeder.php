@@ -19,10 +19,10 @@ class TenantDatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(AdminSeeder::class);
         $this->call(ModuleManagementSeeder::class);
         $this->call(RoleSeeder::class);
         $this->call(PermissionSeeder::class);
+        $this->call(AdminSeeder::class);
         $this->call(PlotCategoriesSeeder::class);
         $this->call(PlotFeaturesSeeder::class);
         $this->call(BanksSeeder::class);
