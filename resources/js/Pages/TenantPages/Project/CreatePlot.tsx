@@ -31,7 +31,8 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
     project: '',
     type: '',
     category: '',
-    size: '',
+    size: '', // Will be used for sq ft and sq yrd
+    marla_quantity: '', // Will be used when unit is marla
     dimension: '',
     streetNo: '',
     plotNo: '',
@@ -42,6 +43,44 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
 
   const [filteredBlocks, setFilteredBlocks] = useState<Block[]>([]);
   const [isProjectSelected, setIsProjectSelected] = useState(false);
+  const [priceInWords, setPriceInWords] = useState('');
+
+  const convertNumberToWords = (num: number): string => {
+    if (num === 0) return 'Zero';
+
+    const a = [
+      '', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+      'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen',
+      'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'
+    ];
+
+    const b = [
+      '', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy',
+      'Eighty', 'Ninety'
+    ];
+
+    const numToWords = (n: number): string => {
+      if (n < 20) return a[n];
+      if (n < 100) return b[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
+      if (n < 1000)
+        return a[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + numToWords(n % 100) : '');
+      if (n < 100000)
+        return numToWords(Math.floor(n / 1000)) + ' Thousand' + (n % 1000 ? ' ' + numToWords(n % 1000) : '');
+      if (n < 10000000)
+        return numToWords(Math.floor(n / 100000)) + ' Lakh' + (n % 100000 ? ' ' + numToWords(n % 100000) : '');
+      return numToWords(Math.floor(n / 10000000)) + ' Crore' + (n % 10000000 ? ' ' + numToWords(n % 10000000) : '');
+    };
+
+    return numToWords(num).trim();
+  };
+
+  const numberToMillions = (num: number): string => {
+    return `${(num / 1000000).toFixed(2)} Million`;
+  };
+
+  const getFullPriceInWords = (num: number): string => {
+    return `${convertNumberToWords(num)} (${numberToMillions(num)})`;
+  };
 
   const handleProjectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedProjectId = e.target.value;
@@ -62,13 +101,29 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    // Prepare the data to be sent based on the unit
+    const formData = {
+      project: data.project,
+      type: data.type,
+      category: data.category,
+      dimension: data.dimension,
+      streetNo: data.streetNo,
+      plotNo: data.plotNo,
+      RegNo: data.RegNo,
+      price: data.price,
+      unit: data.unit,
+      ...(data.unit === 'marla'
+        ? { marla_quantity: data.marla_quantity, size: '' }
+        : { size: data.size, marla_quantity: '' })
+    };
+
     // Trigger post request to store plot
     post(route('store.plot'), {
+      data: formData,
       onSuccess: () => {
-        // Success logic (e.g., redirecting to another page or showing a success message)
+        // Success logic
       },
       onError: (errors) => {
-        // Display error messages for each field
         console.error('Error creating plot:', errors);
       },
     });
@@ -82,8 +137,8 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
     <div>
       <h1 className="mb-8 text-3xl font-bold">Create Plot</h1>
       <LinkButton href={route('plot.list')} className='mb-4'>
-      View Plots
-    </LinkButton>
+        View Plots
+      </LinkButton>
       <div className="flex justify-left items-center">
         <div className="w-full p-8 bg-white rounded-lg shadow-lg">
           <form onSubmit={handleSubmit} noValidate>
@@ -152,30 +207,56 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
             {/* Size & Dimension */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Size</label>
+                <label className="block text-sm font-medium text-gray-700">
+                  {data.unit === 'marla' ? 'Marla Quantity' : 'Plot Size'}
+                </label>
                 <div className="flex space-x-2">
-                  <input
-                    type="number"
-                    value={data.size}
-                    onChange={(e) => setData('size', e.target.value)}
-                    placeholder="Enter size"
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                    required
-                  />
+                  {data.unit === 'marla' ? (
+                    <input
+                      type="number"
+                      value={data.marla_quantity}
+                      onChange={(e) => setData('marla_quantity', e.target.value)}
+                      placeholder="e.g. 5 (marla)"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      required
+                    />
+                  ) : (
+                    <input
+                      type="number"
+                      value={data.size}
+                      onChange={(e) => setData('size', e.target.value)}
+                      placeholder={`Enter size in ${data.unit}`}
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      required
+                    />
+                  )}
                   <select
                     value={data.unit}
-                    onChange={(e) => setData('unit', e.target.value)}
+                    onChange={(e) => {
+                      const newUnit = e.target.value;
+                      setData('unit', newUnit);
+                      // Clear the other field when switching units
+                      if (newUnit === 'marla') {
+                        setData('size', '');
+                      } else {
+                        setData('marla_quantity', '');
+                      }
+                    }}
                     className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
+                    <option value="marla">marla</option>
                   </select>
                 </div>
-                {errors.size && <p className="text-sm text-red-500">{errors.size}</p>}
+                {data.unit === 'marla' ?
+                  (errors.marla_quantity && <p className="text-sm text-red-500">{errors.marla_quantity}</p>) :
+                  (errors.size && <p className="text-sm text-red-500">{errors.size}</p>)
+                }
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700">Dimension</label>
+                <label className="block text-sm font-medium text-gray-700">Plot Total Dimension</label>
                 <div className="flex space-x-2">
                   <input
                     type="text"
@@ -189,6 +270,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                     value={data.unit}
                     onChange={(e) => setData('unit', e.target.value)}
                     className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    disabled
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
@@ -206,7 +288,16 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                   <input
                     type="number"
                     value={data.price}
-                    onChange={(e) => setData('price', e.target.value)}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setData('price', value);
+                      const num = parseInt(value, 10);
+                      if (!isNaN(num)) {
+                        setPriceInWords(getFullPriceInWords(num));
+                      } else {
+                        setPriceInWords('');
+                      }
+                    }}
                     placeholder="Enter price"
                     className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                     required
@@ -215,10 +306,15 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                     value={data.unit}
                     onChange={(e) => setData('unit', e.target.value)}
                     className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    disabled
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
+                    <option value="marla">marla</option>
                   </select>
+                  {priceInWords && (
+                    <p className="text-sm text-gray-600 italic mt-1">{priceInWords}</p>
+                  )}
                 </div>
                 {errors.price && <p className="text-sm text-red-500">{errors.price}</p>}
               </div>
@@ -270,12 +366,12 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
 
             {/* Submit Button */}
             <div className="flex justify-start mt-6">
-            <LoadingButton
+              <LoadingButton
                 loading={processing}
                 type="submit"
-            >
+              >
                 Create Plot
-            </LoadingButton>
+              </LoadingButton>
             </div>
           </form>
         </div>

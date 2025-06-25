@@ -96,25 +96,31 @@ class ProjectService
     {
         DB::beginTransaction();
         try {
-            $total_price = $plot_data['price'] * $plot_data['size'];
+            $isMarla = $plot_data['unit'] === 'marla';
+            $size = $isMarla ? $plot_data['marla_quantity'] : $plot_data['size'];
+
+            $total_price = $plot_data['price'] * $size;
+
+
             $plot = Plot::create([
-                'project_id' => $plot_data['project_id'],
-                'block_id' => $plot_data['block_id'],
-                'plot_category_id' => $plot_data['plot_category_id'],
+                'project_id'        => $plot_data['project_id'],
+                'block_id'          => $plot_data['block_id'],
+                'plot_category_id'  => $plot_data['plot_category_id'],
                 'size' => $plot_data['size'],
-                'dimension' => $plot_data['dimension'],
-                'street_number' => $plot_data['street_number'],
-                'plot_number' => $plot_data['plot_number'],
-                'reg_number' => $plot_data['reg_number'],
-                'price' => $plot_data['price'],
-                'total_price' => $total_price,
-                'unit' => $plot_data['unit'],
+                'marla_quantity' => $isMarla ? $plot_data['marla_quantity'] : null,
+                'dimension'         => $plot_data['dimension'],
+                'street_number'     => $plot_data['street_number'],
+                'plot_number'       => $plot_data['plot_number'],
+                'reg_number'        => $plot_data['reg_number'],
+                'price'             => $plot_data['price'],
+                'total_price'       => $total_price,
+                'unit'              => $plot_data['unit'],
             ]);
 
             DB::commit();
             return $plot;
         } catch (Exception $e) {
-            DB::rollback();
+            DB::rollBack();
             throw $e;
         }
     }

@@ -9,6 +9,7 @@ use App\Service\ProjectService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StorePlotRequest;
 use App\Models\tenant\project_module\Plot;
 use App\Models\tenant\project_module\Block;
 use App\Models\tenant\project_module\Project;
@@ -28,15 +29,6 @@ class ProjectController extends Controller
 
     public function index()
     {
-        // $project_inventory = Plot::with(['project', 'block', 'plot_category'])->get()->toArray();
-        // // dd($project_inventory);
-        // $projects = Project::with('blocks:id,project_id,name')->get(['id', 'name'])->toArray();
-        // dd($projects);
-        // $project_inventory = $this->projectService->fetch_project_inventory()->toArray();
-        // dd($project_inventory);
-        // return Inertia::render('TenantPages/Project/Index', [
-        //     'project_inventory' => $project_inventory,
-        // ]);
         $project_inventory = Plot::with(['project:id,name', 'block:id,name,project_id', 'plot_category:id,name'])->get();
 
         $projects = Project::with('blocks:id,project_id,name')->get(['id', 'name']);
@@ -226,38 +218,28 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function store_plot(Request $request)
+    public function store_plot(StorePlotRequest $request)
     {
-        $request->validate([
-            'size' => 'required|numeric',
-            'dimension' => 'required|string',
-            'streetNo' => 'required|string|max:255',
-            'plotNo' => 'required|string|max:255|unique:plots,plot_number',
-            'RegNo' => 'required|string|max:255|unique:plots,reg_number',
-            'price' => 'required|numeric',
-            'project' => 'required|exists:projects,id',
-            'type' => 'required|exists:blocks,id',
-            'category' => 'required|exists:plot_categories,id',
-            'unit' => 'required|string|in:sq ft,sq yrd',
-        ]);
+        $validated = $request->validated();
+        $plot_data = [
+            'size' => $request->unit === 'marla' ? 0 : $request->size,
+            'marla_quantity' => $request->unit === 'marla' ? $request->marla_quantity : null,
+            'dimension' => $request->dimension,
+            'street_number' => $request->streetNo,
+            'plot_number' => $request->plotNo,
+            'reg_number' => $request->RegNo,
+            'price' => $request->price,
+            'project_id' => $request->project,
+            'block_id' => $request->type,
+            'plot_category_id' => $request->category,
+            'unit' => $request->unit,
+        ];
+
         try {
-            $plot_data = [
-                'size' => $request->size,
-                'dimension' => $request->dimension,
-                'street_number' => $request->streetNo,
-                'plot_number' => $request->plotNo,
-                'reg_number' => $request->RegNo,
-                'price' => $request->price,
-                'project_id' => $request->project,
-                'block_id' => $request->type,
-                'plot_category_id' => $request->category,
-                'unit' => $request->unit,
-            ];
-            $plot = $this->projectService->store_plot($plot_data);
+            $this->projectService->store_plot($plot_data);
             return redirect()->route('plot.list')->with('success', 'Plot created successfully!');
-        } catch (Exception $e) {
-            return redirect()->back()
-                ->withErrors(['error' => $e->getMessage()]);
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -283,8 +265,7 @@ class ProjectController extends Controller
 
     public function see_plot($id)
     {
-        $singlePlot = Plot::findOrFail($id);
-
+        $singlePlot = Plot::findOrFail($id)->toArray();
         return Inertia::render('TenantPages/Project/SeePlot', [
             'singlePlot' => $singlePlot,
             'projects' => Project::select('id', 'name')->get(),
@@ -328,25 +309,36 @@ class ProjectController extends Controller
 
     public function update_plot(UpdatePlotRequest $request, $id)
     {
-        // dd($request->all());
         try {
             $plot = Plot::findOrFail($id);
-
             $validated = $request->validated();
 
-            // ($request->filled('size') && $request->filled('price')) ? $validated['total_price'] = $request->price * $request->size : null;
+            DB::beginTransaction();
 
-        $price = $request->filled('price') ? $request->price : $plot->price;
-        $size = $request->filled('size') ? $request->size : $plot->size;
+            $isMarla = $validated['unit'] === 'marla';
+            $size = $isMarla ? $validated['marla_quantity'] : $validated['size'];
+            $total_price = $validated['price'] * $size;
 
-        if ($request->filled('price') || $request->filled('size')) {
-            $validated['total_price'] = $price * $size;
-        }
+            $plot->update([
+                'project_id'        => $validated['project_id'],
+                'block_id'          => $validated['block_id'],
+                'plot_category_id'  => $validated['plot_category_id'],
+                'size'              => $isMarla ? 0 : $validated['size'],
+                'marla_quantity'    => $isMarla ? $validated['marla_quantity'] : null,
+                'dimension'         => $validated['dimension'],
+                'street_number'     => $validated['street_number'],
+                'plot_number'       => $validated['plot_number'],
+                'reg_number'        => $validated['reg_number'],
+                'price'             => $validated['price'],
+                'total_price'       => $total_price,
+                'unit'              => $validated['unit'],
+            ]);
 
-            $plot->update($validated);
+            DB::commit();
 
             return redirect()->route('plot.list')->with('success', 'Plot updated successfully!');
         } catch (\Throwable $th) {
+            DB::rollBack();
             Log::error('Plot update failed: ' . $th->getMessage());
             return redirect()->route('plot.list')->with('error', 'Something went wrong. Please try again.');
         }

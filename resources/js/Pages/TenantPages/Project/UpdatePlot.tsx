@@ -16,6 +16,7 @@ interface Plot {
   block_id: number;
   plot_category_id: number;
   size: string;
+  marla_quantity?: string;
   dimension: string;
   price: string;
   unit: string;
@@ -26,6 +27,7 @@ interface PlotFormData {
   block_id: string | number;
   plot_category_id: string | number;
   size: string;
+  marla_quantity?: string;
   dimension: string;
   street_number: string;
   plot_number: string;
@@ -41,17 +43,13 @@ interface UpdatePlotProps {
   plot_categories: PlotCategory[];
 }
 
-const UpdatePlot = ({
-  singlePlot = null,
-  projects = [],
-  blocks = [],
-  plot_categories = [],
-}: UpdatePlotProps) => {
+const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_categories = [] }: UpdatePlotProps) => {
   const { data, setData, patch, processing, errors } = useForm<PlotFormData>({
     project_id: singlePlot?.project_id || '',
     block_id: singlePlot?.block_id || '',
     plot_category_id: singlePlot?.plot_category_id || '',
     size: singlePlot?.size || '',
+    marla_quantity: singlePlot?.marla_quantity || '',
     dimension: singlePlot?.dimension || '',
     street_number: singlePlot?.street_number || '',
     plot_number: singlePlot?.plot_number || '',
@@ -65,9 +63,7 @@ const UpdatePlot = ({
 
   useEffect(() => {
     if (singlePlot?.project_id) {
-      const blocksForProject = blocks.filter(block =>
-        block.project_id.toString() === singlePlot.project_id.toString()
-      );
+      const blocksForProject = blocks.filter(block => block.project_id.toString() === singlePlot.project_id.toString());
       setFilteredBlocks(blocksForProject);
     }
   }, [singlePlot, blocks]);
@@ -76,9 +72,7 @@ const UpdatePlot = ({
     const selectedProjectId = e.target.value;
     setData('project_id', selectedProjectId);
     if (selectedProjectId) {
-      const blocksForProject = blocks.filter((block) =>
-        block.project_id.toString() === selectedProjectId
-      );
+      const blocksForProject = blocks.filter(block => block.project_id.toString() === selectedProjectId);
       setFilteredBlocks(blocksForProject);
       setIsProjectSelected(true);
     } else {
@@ -91,42 +85,17 @@ const UpdatePlot = ({
     setData('plot_category_id', e.target.value);
   };
 
-  const getChangedData = (): Partial<PlotFormData> => {
-    const changedData: Partial<PlotFormData> = {};
-    if (!singlePlot) return data;
-
-    (Object.keys(data) as Array<keyof PlotFormData>).forEach((key) => {
-      const formValue = data[key]?.toString().trim();
-      const originalValue = singlePlot[key as keyof Plot]?.toString().trim();
-
-      if (formValue !== originalValue) {
-        changedData[key] = formValue!;
-        // Include 'unit' if size changed
-        if (key === 'size' && !changedData['unit']) {
-          changedData['unit'] = data.unit;
-        }
-      }
-    });
-
-    return changedData;
-  };
-
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const changedData = getChangedData();
-  
-    if (Object.keys(changedData).length === 0) {
-      alert('No changes made.');
-      return;
-    }
-  
-    router.patch(route('update.plot', { id: singlePlot?.id }), changedData, {
+    const payload = {
+      ...data,
+      size: data.unit === 'marla' ? '' : data.size,
+      marla_quantity: data.unit === 'marla' ? data.marla_quantity : '',
+    };
+    router.patch(route('update.plot', { id: singlePlot?.id }), payload, {
       preserveScroll: true,
-      onStart: () => console.log('Sending only changed fields...'),
-      onFinish: () => console.log('Update done.'),
     });
   };
-  
 
   return (
     <div>
@@ -139,51 +108,44 @@ const UpdatePlot = ({
 
             {/* Project, Block, Category */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-              {/* Project */}
               <div>
                 <label className="block text-sm font-medium text-gray-700">Select Project</label>
                 <select
                   value={data.project_id.toString()}
                   onChange={handleProjectChange}
-                  className="mt-1 block w-full rounded-md border-gray-300"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                   required
                 >
                   <option value="" disabled>Select Project</option>
-                  {projects.map((project) => (
-                    <option key={project.id.toString()} value={project.id}>
-                      {project.name}
-                    </option>
+                  {projects.map(project => (
+                    <option key={project.id} value={project.id}>{project.name}</option>
                   ))}
                 </select>
                 {errors.project_id && <p className="text-sm text-red-500">{errors.project_id}</p>}
               </div>
 
-              {/* Block */}
               <div>
                 <label className="block text-sm font-medium text-gray-700">Select Block</label>
                 <select
                   value={data.block_id.toString()}
                   onChange={(e) => setData('block_id', e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                   required
                   disabled={!isProjectSelected}
                 >
                   <option value="" disabled>Select Block</option>
-                  {filteredBlocks.map((block) => (
-                    <option key={block.id.toString()} value={block.id}>
-                      {block.name}
-                    </option>
+                  {filteredBlocks.map(block => (
+                    <option key={block.id} value={block.id}>{block.name}</option>
                   ))}
                 </select>
                 {errors.block_id && <p className="text-sm text-red-500">{errors.block_id}</p>}
               </div>
 
-              {/* Category */}
               <div>
                 <label className="block text-sm font-medium text-gray-700">Category</label>
                 <div className="flex items-center space-x-4 mt-3">
-                  {plot_categories.map((category) => (
-                    <div key={category.id.toString()}>
+                  {plot_categories.map(category => (
+                    <div key={category.id}>
                       <input
                         type="radio"
                         id={category.id.toString()}
@@ -194,9 +156,7 @@ const UpdatePlot = ({
                         className="h-4 w-4"
                         required
                       />
-                      <label htmlFor={category.id.toString()} className="ml-2 text-sm text-gray-700">
-                        {category.name}
-                      </label>
+                      <label htmlFor={category.id.toString()} className="ml-2 text-sm text-gray-700">{category.name}</label>
                     </div>
                   ))}
                 </div>
@@ -204,54 +164,100 @@ const UpdatePlot = ({
               </div>
             </div>
 
-            {/* Size & Dimension */}
+            {/* Size or Marla Quantity */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Size</label>
+                <label className="block text-sm font-medium text-gray-700">
+                  {data.unit === 'marla' ? 'Marla Quantity' : 'Plot Size'}
+                </label>
                 <div className="flex space-x-2">
-                  <input
-                    type="number"
-                    value={data.size}
-                    onChange={(e) => setData('size', e.target.value)}
-                    placeholder="Enter size"
-                    className="block w-full rounded-md border-gray-300"
-                    required
-                  />
+                  {data.unit === 'marla' ? (
+                    <input
+                      type="number"
+                      value={data.marla_quantity}
+                      onChange={(e) => setData('marla_quantity', e.target.value)}
+                      placeholder="e.g. 5 (marla)"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      required
+                    />
+                  ) : (
+                    <input
+                      type="number"
+                      value={data.size}
+                      onChange={(e) => setData('size', e.target.value)}
+                      placeholder={`Enter size in ${data.unit}`}
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      required
+                    />
+                  )}
                   <select
                     value={data.unit}
-                    onChange={(e) => setData('unit', e.target.value)}
-                    className="block w-28 rounded-md border-gray-300"
+                    onChange={(e) => {
+                      const newUnit = e.target.value;
+                      setData('unit', newUnit);
+                      if (newUnit === 'marla') {
+                        setData('size', '');
+                      } else {
+                        setData('marla_quantity', '');
+                      }
+                    }}
+                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
+                    <option value="marla">marla</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700">Dimension</label>
-                <input
-                  type="text"
-                  value={data.dimension}
-                  onChange={(e) => setData('dimension', e.target.value)}
-                  placeholder="e.g. 20x40"
-                  className="block w-full rounded-md border-gray-300"
-                  required
-                />
+                <label className="block text-sm font-medium text-gray-700">Plot Total Dimension</label>
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={data.dimension}
+                    onChange={(e) => setData('dimension', e.target.value)}
+                    placeholder="e.g. 20x40"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    required
+                  />
+                  <select
+                    value={data.unit}
+                    disabled
+                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-700 sm:text-sm"
+                  >
+                    <option value="sq ft">sq ft</option>
+                    <option value="sq yrd">sq yrd</option>
+                  </select>
+                </div>
+                {errors.dimension && <p className="text-sm text-red-500">{errors.dimension}</p>}
               </div>
             </div>
 
-            {/* Price & Reg No */}
+            {/* Price and Reg Number */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700">Price</label>
-                <input
-                  type="number"
-                  value={data.price}
-                  onChange={(e) => setData('price', e.target.value)}
-                  className="block w-full rounded-md border-gray-300"
-                  required
-                />
+                <div className="flex space-x-2">
+                  <input
+                    type="number"
+                    value={data.price}
+                    onChange={(e) => setData('price', e.target.value)}
+                    placeholder="Enter price"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    required
+                  />
+                  <select
+                    value={data.unit}
+                    disabled
+                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-700 sm:text-sm"
+                  >
+                    <option value="sq ft">sq ft</option>
+                    <option value="sq yrd">sq yrd</option>
+                    <option value="marla">marla</option>
+                  </select>
+                </div>
+                {errors.price && <p className="text-sm text-red-500">{errors.price}</p>}
               </div>
 
               <div>
@@ -260,13 +266,15 @@ const UpdatePlot = ({
                   type="text"
                   value={data.reg_number}
                   onChange={(e) => setData('reg_number', e.target.value)}
-                  className="block w-full rounded-md border-gray-300"
+                  placeholder="Enter Registration Number"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                   required
                 />
+                {errors.reg_number && <p className="text-sm text-red-500">{errors.reg_number}</p>}
               </div>
             </div>
 
-            {/* Street & Plot No */}
+            {/* Street and Plot Number */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700">Street Number</label>
@@ -274,9 +282,11 @@ const UpdatePlot = ({
                   type="text"
                   value={data.street_number}
                   onChange={(e) => setData('street_number', e.target.value)}
-                  className="block w-full rounded-md border-gray-300"
+                  placeholder="Enter Street No"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                   required
                 />
+                {errors.street_number && <p className="text-sm text-red-500">{errors.street_number}</p>}
               </div>
 
               <div>
@@ -285,13 +295,14 @@ const UpdatePlot = ({
                   type="text"
                   value={data.plot_number}
                   onChange={(e) => setData('plot_number', e.target.value)}
-                  className="block w-full rounded-md border-gray-300"
+                  placeholder="Enter Plot No"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                   required
                 />
+                {errors.plot_number && <p className="text-sm text-red-500">{errors.plot_number}</p>}
               </div>
             </div>
 
-            {/* Submit */}
             <div className="flex justify-start mt-6">
               <LoadingButton loading={processing} type="submit">
                 Update Plot
