@@ -130,6 +130,12 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
                 icon={<Minus size={15} />}
                 extraClasses="opacity-70"
               />
+              <MainMenuItem
+                text="Customers"
+                link="customers"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
             </div>
           )}
         </>

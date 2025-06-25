@@ -84,9 +84,5 @@ class PermissionSeeder extends Seeder
             );
         }
 
-        $user = User::where('email', 'admin@tenant.com')->first();
-        $permissions = Permission::where('guard_name', 'tenant')->pluck('name')->toArray();
-
-        $user->givePermissionTo($permissions);
     }
 }

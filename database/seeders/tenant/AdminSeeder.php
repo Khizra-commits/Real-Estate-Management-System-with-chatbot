@@ -19,5 +19,12 @@ class AdminSeeder extends Seeder
             ]
         );
 
+        $user = \App\Models\Tenant\User::where('email', 'admin@tenant.com')->first();
+        if ($user) {
+            $adminRole = \Spatie\Permission\Models\Role::where('name', 'Admin')->first();
+            if ($adminRole) {
+                $user->assignRole($adminRole);
+            }
+        }
     }
 }
