@@ -24,16 +24,17 @@ class UpdatePlotRequest extends FormRequest
         $id = $this->route('id');
 
         return [
-            'project_id' => 'sometimes|required|exists:projects,id',
-            'block_id' => 'sometimes|required|exists:blocks,id',
-            'plot_category_id' => 'sometimes|required|exists:plot_categories,id',
-            'size' => 'sometimes|required|numeric',
-            'dimension' => 'sometimes|required|string',
-            'street_number' => 'sometimes|required|string',
-            'plot_number' => 'sometimes|required|string|unique:plots,plot_number,' . $id,
-            'reg_number' => 'sometimes|required|string|unique:plots,reg_number,' . $id,
-            'price' => 'sometimes|required|numeric',
-            'unit' => 'sometimes|required|string|in:sq ft,sq yrd',
+            'project_id'        => 'required|exists:projects,id',
+            'block_id'          => 'required|exists:blocks,id',
+            'plot_category_id'  => 'required|exists:plot_categories,id',
+            'size'              => 'nullable|numeric',
+            'marla_quantity'    => 'nullable|numeric',
+            'dimension'         => 'required|string',
+            'street_number'     => 'required|string',
+            'plot_number'       => 'required|string|unique:plots,plot_number,' . $id,
+            'reg_number'        => 'required|string|unique:plots,reg_number,' . $id,
+            'price'             => 'required|numeric',
+            'unit'              => 'required|in:sq ft,sq yrd,marla',
         ];
     }
 }

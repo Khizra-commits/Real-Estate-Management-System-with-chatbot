@@ -28,8 +28,10 @@ interface Plot {
   block_id: number;
   plot_category_id: number;
   size: string;
+  marla_quantity?: string;
   dimension: string;
   price: string;
+  total_price: string;
   unit: string;
 }
 
@@ -48,6 +50,14 @@ const SeePlot = () => {
   const project = projects.find((p) => p.id === singlePlot.project_id);
   const block = blocks.find((b) => b.id === singlePlot.block_id);
   const category = plot_categories.find((c) => c.id === singlePlot.plot_category_id);
+
+  const sizeDisplay =
+    singlePlot.unit === 'marla'
+      ? `${singlePlot.marla_quantity ?? 'N/A'} marla`
+      : `${singlePlot.size} ${singlePlot.unit}`;
+
+  const priceFormatted = `Rs- ${Number(singlePlot.price).toLocaleString()} ${singlePlot.unit}`;
+  const totalPriceFormatted = `Rs- ${Number(singlePlot.total_price).toLocaleString()}`;
 
   const handleDelete = () => {
     router.delete(route('delete.plot', { id: singlePlot.id }), {
@@ -72,9 +82,10 @@ const SeePlot = () => {
             { label: 'Project Name', value: project?.name },
             { label: 'Block Name', value: block?.name },
             { label: 'Category', value: category?.name },
-            { label: 'Size', value: `${singlePlot.size} ${singlePlot.unit}` },
+            { label: 'Size', value: sizeDisplay },
             { label: 'Dimension', value: singlePlot.dimension },
-            { label: 'Price', value: singlePlot.price },
+            { label: 'Price', value: priceFormatted },
+            { label: 'Total Price', value: totalPriceFormatted },
             { label: 'Street Number', value: singlePlot.street_number },
             { label: 'Plot Number', value: singlePlot.plot_number },
             { label: 'Registration Number', value: singlePlot.reg_number },

@@ -12,6 +12,7 @@ interface Inventory {
   plot_number: string;
   street_number: string;
   size: number;
+  marla_quantity?: string | number;
   dimension: string;
   unit: string;
   price: number;
@@ -73,24 +74,29 @@ const Index = ({ project_inventory, projects }: IndexProps) => {
       renderCell: (row: Inventory) => <>{row.street_number}</>,
     },
     {
-      label: `Size (${project_inventory[0]?.unit ?? 'sq ft'})`,
+      label: 'Size',
       name: 'size',
-      renderCell: (row: Inventory) => <>{row.size ?? 'N/A'}</>,
+      renderCell: (row: Inventory) =>
+        row.unit === 'marla'
+          ? `${row.marla_quantity ?? 'N/A'} marla`
+          : `${row.size} ${row.unit}`,
     },
     {
-      label: `Dimension (${project_inventory[0]?.unit ?? 'sq ft'})`,
+      label: 'Dimension',
       name: 'dimension',
       renderCell: (row: Inventory) => <>{row.dimension ?? 'N/A'}</>,
     },
     {
-      label: `Price (${project_inventory[0]?.unit ?? 'sq ft'})`,
+      label: 'Price',
       name: 'price',
-      renderCell: (row: Inventory) => <>{row.price ? `Rs- ${row.price}` : 'N/A'}</>,
+      renderCell: (row: Inventory) =>
+        row.price ? `Rs- ${row.price.toLocaleString()} ${row.unit}` : 'N/A',
     },
     {
-      label: `Total Price (${project_inventory[0]?.unit ?? 'sq ft'})`,
+      label: 'Total Price',
       name: 'total_price',
-      renderCell: (row: Inventory) => <>{row.total_price ? `Rs- ${row.total_price}` : 'N/A'}</>,
+      renderCell: (row: Inventory) =>
+        row.total_price ? `Rs- ${row.total_price.toLocaleString()}` : 'N/A',
     },
     {
       label: 'Status',

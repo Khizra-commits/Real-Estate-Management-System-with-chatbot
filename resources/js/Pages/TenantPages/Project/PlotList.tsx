@@ -13,6 +13,7 @@ interface Plot {
   plot_number: string;
   reg_number: string;
   size: string;
+  marla_quantity?: string | number;
   dimension: string;
   price: number;
   total_price: number;
@@ -82,7 +83,14 @@ const PlotList = ({ plots }: PlotListProps) => {
     { label: 'Project', name: 'project', renderCell: (row: Plot) => row.project?.name ?? 'N/A' },
     { label: 'Block', name: 'block', renderCell: (row: Plot) => row.block?.name ?? 'N/A' },
     { label: 'Category', name: 'plot_category', renderCell: (row: Plot) => row.plot_category?.name ?? 'N/A' },
-    { label: 'Size', name: 'size', renderCell: (row: Plot) => `${row.size} ${row.unit}` },
+    {
+      label: 'Size',
+      name: 'size',
+      renderCell: (row: Plot) =>
+        row.unit === 'marla'
+          ? `${row.marla_quantity ?? 'N/A'} marla`
+          : `${row.size} ${row.unit}`,
+    },
     { label: 'Dimension', name: 'dimension', renderCell: (row: Plot) => row.dimension },
     {
       label: 'Total Price',
