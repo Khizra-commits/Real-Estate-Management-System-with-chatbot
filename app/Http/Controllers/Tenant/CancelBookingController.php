@@ -28,16 +28,12 @@ class CancelBookingController extends Controller
             ->with('success', 'Booking cancellation approved successfully.');
     }
 
-    public function show(CancelBooking $cancelBooking): Response
+    public function show(CancelBooking $cancelBooking)
     {
         $cancelBooking->load(['booking.plot', 'booking.customer.details']);
 
-        return Inertia::render('TenantPages/CancelBooking/Show', [
-            'cancelBooking' => [
-                ...$cancelBooking->toArray(),
-                'created_at' => $cancelBooking->created_at,
-            ],
-        ]);
+        $pdf = Pdf::loadView('pdf.cancel_booking_form', compact('cancelBooking'));
+        return $pdf->stream('cancel_booking_form_' . $cancelBooking->id . '.pdf');
     }
 
 }

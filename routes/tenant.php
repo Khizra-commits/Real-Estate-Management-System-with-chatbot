@@ -136,8 +136,8 @@ Route::middleware([
 
         //Cancel Booking routes
         Route::get('cancel-bookings', [CancelBookingController::class, 'index'])->name('cancel-bookings');
-        Route::post('cancel-bookings/{id}/approve', [CancelBookingController::class, 'approve'])->name('cancel-bookings.approve');
-        Route::get('cancel-bookings/{id}', [CancelBookingController::class, 'show'])->name('cancel-bookings.show');
+        Route::post('cancel-bookings/{cancelBooking}/approve', [CancelBookingController::class, 'approve'])->name('cancel-bookings.approve');
+        Route::get('cancel-bookings/{cancelBooking}', [CancelBookingController::class, 'show'])->name('cancel-bookings.show');
 
         // Payment plan routes
         Route::get('payment-plans', [PaymentPlanController::class, 'index'])->name('payment-plans')->middleware('permission:read payment plan');
