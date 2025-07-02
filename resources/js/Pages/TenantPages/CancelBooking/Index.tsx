@@ -105,23 +105,24 @@ const Index = () => {
                         name: 'actions',
                         renderCell: row => (
                             <div className="flex items-center space-x-3">
-                                <Link
-                                    href={route('cancel-bookings.approve', row.id)}
-                                    className="text-blue-600 hover:text-blue-800"
-                                    title="Approve Cancel Request"
+                                <button
+                                  onClick={() => router.post(route('cancel-bookings.approve', row.id))}
+                                  className="text-green-600 hover:text-green-800 disabled:cursor-not-allowed disabled:text-gray-400"
+                                  disabled={row.status !== 'pending'}
+                                  title="Approve"
+                                  type="button"
                                 >
                                     <Check size={18} />
-                                </Link>
+                                </button>
                                 <a
-                                    href={route('cancel-bookings.show', row.id)}
+                                    href={route('cancel-bookings.show', row.id)} // Backend route to generate and serve the PDF
                                     className="text-green-600 hover:text-green-800"
-                                    title="View Cancel Application Form"
-                                    target="_blank"
+                                    title="View Cancel Booking Form"
+                                    target="_blank" // Open in a new tab
                                     rel="noopener noreferrer"
                                 >
                                     <Download size={18} />
                                 </a>
-
                             </div>
                         )
                     }
