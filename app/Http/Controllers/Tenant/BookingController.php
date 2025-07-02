@@ -11,13 +11,18 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Requests\BookingRequest;
+use App\Models\Tenant\Booking\CancelBooking;
 use App\Service\StoreOrUpdateBookingService;
+use Illuminate\Http\Request;
+
 class BookingController extends Controller
 {
     public function index(): Response
     {
         return Inertia::render('TenantPages/Booking/Index', [
+
             'bookings' => Booking::with(['plot', 'customer'])
+                ->where('status', '!=', 'cancelled')
                 ->latest()
                 ->paginate(10)
         ]);
@@ -95,5 +100,45 @@ class BookingController extends Controller
         // return view('pdf.application_form', compact('booking'));
         $pdf = Pdf::loadView('pdf.application_form', compact('booking'));
         return $pdf->stream('application_form_' . $booking->id . '.pdf');
+    }
+
+    public function cancelBookingForm(Booking $booking)
+    {
+        $paymentPlan = $booking->paymentPlan;
+        $installments = $paymentPlan ? $paymentPlan->installments : [];
+        $totalPaid = collect($installments)
+            ->where('status', 'paid')
+            ->sum('amount');
+
+        $agreedAmount = $booking->agreed_amount;
+        $deduction = $agreedAmount * 0.10;
+
+        return Inertia::render('TenantPages/Booking/Cancel', [
+            'booking' => $booking->toArray(),
+            'agreedAmount' => $agreedAmount,
+            'totalPaid' => $totalPaid,
+            'deduction' => $deduction,
+        ]);
+
+    }
+
+    public function cancelBooking(Request $request, Booking $booking)
+    {
+        $agreedAmount = $booking->agreed_amount;
+        $deduction = $agreedAmount * 0.10;
+        $refundAmount = $agreedAmount - $deduction;
+
+        CancelBooking::create([
+            'booking_id' => $booking->id,
+            'remarks' => $request->input('remarks'),
+            'deduction_amount' => $deduction,
+            'refund_amount' => $refundAmount,
+            'status' => 'pending',
+        ]);
+
+        $booking->update(['status' => 'cancelled']);
+
+        return redirect()->route('cancel-bookings')
+            ->with('success', 'Booking sent for approval.');
     }
 }

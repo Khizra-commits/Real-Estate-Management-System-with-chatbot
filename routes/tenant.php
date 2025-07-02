@@ -12,6 +12,7 @@ use App\Http\Controllers\Tenant\Project\ProjectController;
 use App\Http\Controllers\Tenant\UsersController;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 use App\Http\Controllers\Tenant\BookingController;
+use App\Http\Controllers\Tenant\CancelBookingController;
 use App\Http\Controllers\Tenant\CustomerController;
 use App\Http\Controllers\Tenant\DepartmentController;
 use App\Http\Controllers\Tenant\DesignationController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\Tenant\PaymentPlanController;
 use App\Http\Controllers\Tenant\Project\ProjectAjaxController;
 use App\Http\Controllers\Tenant\ReportController;
 use App\Http\Controllers\Tenant\VoucherController;
+use App\Models\Tenant\Booking\CancelBooking;
 
 /*
 |--------------------------------------------------------------------------
@@ -129,6 +131,13 @@ Route::middleware([
         Route::put('bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update')->middleware('permission:update plot booking');
         Route::delete('bookings/{booking}', [BookingController::class, 'destroy'])->name('bookings.destroy')->middleware('permission:delete plot booking');
         Route::get('bookings/{id}/application-form', [BookingController::class, 'application_form'])->name('bookings.application-form');
+        Route::get('bookings/{booking}/cancel', [BookingController::class, 'cancelBookingForm'])->name('bookings.cancel');
+        Route::post('bookings/{booking}/cancel', [BookingController::class, 'cancelBooking'])->name('bookings.cancel.submit');
+
+        //Cancel Booking routes
+        Route::get('cancel-bookings', [CancelBookingController::class, 'index'])->name('cancel-bookings');
+        Route::post('cancel-bookings/{id}/approve', [CancelBookingController::class, 'approve'])->name('cancel-bookings.approve');
+        Route::get('cancel-bookings/{id}', [CancelBookingController::class, 'show'])->name('cancel-bookings.show');
 
         // Payment plan routes
         Route::get('payment-plans', [PaymentPlanController::class, 'index'])->name('payment-plans')->middleware('permission:read payment plan');

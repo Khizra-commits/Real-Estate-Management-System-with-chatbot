@@ -136,6 +136,12 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
                 icon={<Minus size={15} />}
                 extraClasses="opacity-70"
               />
+              <MainMenuItem
+                text="Cancel Bookings"
+                link="cancel-bookings"
+                icon={<Minus size={15} />}
+                extraClasses="opacity-70"
+              />
             </div>
           )}
         </>
