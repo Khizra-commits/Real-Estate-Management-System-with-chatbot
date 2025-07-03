@@ -32,7 +32,7 @@ function DashboardPage() {
     <div>
       <h1 className="mb-4 text-2xl font-bold">Welcome back! 👋</h1>
       <p className="mb-12 leading-normal">
-        This is your tenant dashboard. Track plots, bookings, and more!
+        Track plots, bookings, and more!
       </p>
 
       {/* === Plot Stats Section === */}

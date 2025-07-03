@@ -78,7 +78,7 @@ const Create = () => {
     return (
         <div>
             <div>
-                <h1 className="mb-6 text-2xl font-bold">Create Payments Plans</h1>
+                <h1 className="mb-6 text-xl font-bold">Create Payments Plans</h1>
             </div>
 
             <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
