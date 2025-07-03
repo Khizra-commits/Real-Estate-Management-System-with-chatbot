@@ -23,7 +23,7 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
   const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
   return (
-    <div className="bg-white rounded-xl shadow border max-w mx-auto text-sm">
+    <div className="bg-white rounded-xl shadow border max-w mx-auto text-sm p-4">
       <div className="overflow-x-auto rounded-t-xl">
         <table className="w-full text-left table-auto">
         <thead style={{ backgroundColor: 'rgb(0, 130, 190)' }} className="text-white uppercase text-xs tracking-wider">

@@ -20,8 +20,8 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`rounded-lg border bg-white shadow-sm p-6 mb-6 ${className}`}>
-      <div className="mb-4 text-lg font-semibold text-gray-700 border-b pb-2">Filters</div>
+    <div className={`rounded-lg border bg-white shadow-sm p-3 mb-6 ${className}`}>
+      <div className="mb-4 text-lg font-semibold text-gray-700 border-b pb-0">Filters</div>
       <form onSubmit={onSubmit} className="flex flex-wrap gap-4 items-end">
         {/* Date Range Inputs */}
         <div className="flex flex-col sm:flex-row gap-2">
@@ -55,7 +55,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
         <div className="flex gap-2 mt-2 sm:mt-6">
           <button
             type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+            className="bg-[#0082BE] text-white px-4 py-2 rounded hover:bg-[#005B7F] transition"
           >
             Filter
           </button>

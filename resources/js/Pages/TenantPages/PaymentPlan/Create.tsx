@@ -1,11 +1,11 @@
-import { Link, useForm, usePage } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import MainLayout from '@/Layouts/TenantLayout';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import TextInput from '@/Components/Form/TextInput';
 import SelectInput from '@/Components/Form/SelectInput';
 import FieldGroup from '@/Components/Form/FieldGroup';
-import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
-
+import { useEffect } from 'react';
+import { toWords } from 'number-to-words';
 interface Booking {
     id: number;
     registry: string;
@@ -31,6 +31,44 @@ const Create = () => {
         payment_frequency: '',
         due_date: '',
     });
+
+    // fill down payment on booking select
+    useEffect(() => {
+        if (data.booking_id) {
+            const selectedBooking = bookings.find(b => b.id.toString() === data.booking_id);
+            if (selectedBooking) {
+                const agreedAmount = Number(selectedBooking.agreed_amount);
+                const downPayment = agreedAmount * 0.1; // 10%
+                setData({
+                    ...data,
+                    down_payment: downPayment.toFixed(2),
+                    installments: '',
+                    installment_amount: '',
+                });
+            }
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [data.booking_id]);
+
+    // fill installment amount when installments count changes
+    useEffect(() => {
+        if (data.booking_id && data.installments) {
+            const selectedBooking = bookings.find(b => b.id.toString() === data.booking_id);
+            if (selectedBooking) {
+                const agreedAmount = Number(selectedBooking.agreed_amount);
+                const downPayment = agreedAmount * 0.1;
+                const remainingAmount = agreedAmount - downPayment;
+                const installmentAmount = remainingAmount / Number(data.installments);
+
+                setData({
+                    ...data,
+                    installment_amount: installmentAmount.toFixed(2),
+                });
+            }
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [data.installments]);
+
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -82,6 +120,9 @@ const Create = () => {
                                 step="0.01"
                                 min="0"
                             />
+                            <span className="text-xs text-gray-500 italic">
+                              ({toWords(Number(data.down_payment || 0)).toUpperCase()} RUPEES ONLY)
+                            </span>
                         </FieldGroup>
 
                         <FieldGroup
@@ -115,6 +156,9 @@ const Create = () => {
                                 step="0.01"
                                 min="0"
                             />
+                             <span className="text-xs text-gray-500 italic">
+                              ({toWords(Number(data.installment_amount || 0)).toUpperCase()} RUPEES ONLY)
+                            </span>
                         </FieldGroup>
 
                         <FieldGroup
