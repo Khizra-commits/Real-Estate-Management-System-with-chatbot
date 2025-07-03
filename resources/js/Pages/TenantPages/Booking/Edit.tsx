@@ -6,6 +6,7 @@ import SelectInput from '@/Components/Form/SelectInput';
 import FieldGroup from '@/Components/Form/FieldGroup';
 import React, { useState, useEffect } from 'react';  // Make sure to import useState
 import axios from 'axios';
+import { toWords } from 'number-to-words';
 
 // Your component code here...
 interface Project {
@@ -378,6 +379,9 @@ const Edit = () => {
                                 onChange={e => setData('total_price', e.target.value)}
                                 error={errors.total_price}
                             />
+                            <span className="text-xs text-gray-500 italic">
+                              ({toWords(Number(data.total_price || 0)).toUpperCase()} RUPEES ONLY)
+                            </span>
                         </FieldGroup>
 
                         <FieldGroup
@@ -392,6 +396,9 @@ const Edit = () => {
                                 onChange={e => setData('discount', e.target.value)}
                                 error={errors.discount}
                             />
+                            <span className="text-xs text-gray-500 italic">
+                              ({toWords(Number(data.discount || 0)).toUpperCase()} RUPEES ONLY)
+                            </span>
                         </FieldGroup>
 
                         <FieldGroup
@@ -409,6 +416,9 @@ const Edit = () => {
                                 disabled className="bg-gray-100 text-gray-700"
 
                             />
+                            <span className="text-xs text-gray-500 italic">
+                              ({toWords(Number(data.agreed_amount || 0)).toUpperCase()} RUPEES ONLY)
+                            </span>
                         </FieldGroup>
 
                         <FieldGroup

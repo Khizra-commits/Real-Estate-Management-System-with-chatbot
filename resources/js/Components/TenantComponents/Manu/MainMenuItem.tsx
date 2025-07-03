@@ -31,28 +31,24 @@ export default function MainMenuItem({
     'text-black-200 group-hover:text-blue': !isActive,
   });
 
+  const wrapperClasses = classNames(
+    'flex items-center group py-1 space-x-3 cursor-pointer hover:text-[#00648E]',
+    {
+      'bg-gray-100 text-[#00648E] rounded shadow': isActive,
+    },
+    extraClasses
+  );
+
   return (
     <div className="mb-2">
       {isNavigable ? (
-        <Link
-          href={route(link)}
-          className={classNames(
-            'flex items-center group py-2 space-x-3 cursor-pointer hover:text-[#00648E]',
-            extraClasses
-          )}
-        >
+        <Link href={route(link)} className={wrapperClasses}>
           <div className={iconClasses}>{icon}</div>
           <div className={textClasses}>{text}</div>
           {rightIcon && <div className="ml-auto">{rightIcon}</div>}
         </Link>
       ) : (
-        <div
-          onClick={onClick}
-          className={classNames(
-            'flex items-center group py-2 space-x-3 cursor-pointer hover:text-[#00648E]',
-            extraClasses
-          )}
-        >
+        <div onClick={onClick} className={wrapperClasses}>
           <div className={iconClasses}>{icon}</div>
           <div className={textClasses}>{text}</div>
           {rightIcon && <div className="ml-auto">{rightIcon}</div>}

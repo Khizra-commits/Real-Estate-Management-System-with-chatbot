@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import MainMenuItem from '@/Components/TenantComponents/Manu/MainMenuItem';
 import {
   Building,
@@ -28,6 +28,38 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isFinanceOpen, setIsFinanceOpen] = useState(false);
   const [isReportsOpen, setIsReportsOpen] = useState(false);
+
+   useEffect(() => {
+    if (
+      route().current('bookings*') ||
+      route().current('payment-plans*') ||
+      route().current('cancel-bookings*') ||
+      route().current('customers*')
+    ) {
+      setIsBookingOpen(true);
+    }
+    if (
+      route().current('accounts*') ||
+      route().current('banks*') ||
+      route().current('vouchers*')
+    ) {
+      setIsFinanceOpen(true);
+    }
+    if (
+      route().current('departments*') ||
+      route().current('designations*') ||
+      route().current('users*')
+    ) {
+      setIsEmployeeOpen(true);
+    }
+    if (
+      route().current('trial-balance-report*') ||
+      route().current('profit-loss-report*') ||
+      route().current('accounts-report*')
+    ) {
+      setIsReportsOpen(true);
+    }
+  }, []);
 
   const toggleEmployeeDropdown = () => {
     setIsEmployeeOpen(prev => !prev);

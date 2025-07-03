@@ -30,15 +30,15 @@ function DashboardPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-3xl font-bold">Welcome back! 👋</h1>
+      <h1 className="mb-4 text-2xl font-bold">Welcome back! 👋</h1>
       <p className="mb-12 leading-normal">
         This is your tenant dashboard. Track plots, bookings, and more!
       </p>
 
       {/* === Plot Stats Section === */}
       <div className="mb-10">
-        <h2 className="text-xl font-semibold mb-4 text-gray-700">🧱 Plot Overview</h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4">
+        <h2 className="text-l font-semibold mb-4 text-gray-700">🧱 Plot Overview</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
           {[
             {
               label: "Total Plots",
@@ -63,7 +63,7 @@ function DashboardPage() {
           ].map((card, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition"
+              className="rounded-xl border border-gray-200 bg-white p-2 shadow-sm hover:shadow-md transition"
             >
               <div className="flex items-center gap-4 mb-4">
                 <div className="rounded-xl bg-gray-100 p-3">{card.icon}</div>
@@ -77,8 +77,8 @@ function DashboardPage() {
 
       {/* === Booking Stats Section === */}
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-gray-700">📅 Booking Overview</h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+        <h2 className="text-l font-semibold mb-4 text-gray-700">📅 Booking Overview</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {[
             {
               label: "Total Bookings",
@@ -113,7 +113,7 @@ function DashboardPage() {
           ].map((card, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition"
+              className="rounded-xl border border-gray-200 bg-white p-2 shadow-sm hover:shadow-md transition"
             >
               <div className="flex items-center gap-4 mb-4">
                 <div className="rounded-xl bg-gray-100 p-3">{card.icon}</div>
