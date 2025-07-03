@@ -40,7 +40,7 @@ permissions.forEach((perm) => {
     return (
       <div className="p-4">
           <div>
-              <h1 className="mb-6 text-2xl font-bold">
+              <h1 className="mb-6 text-xl font-bold">
                   <Link
                       href={route('users')}
                       className="text-indigo-600 hover:text-indigo-700"

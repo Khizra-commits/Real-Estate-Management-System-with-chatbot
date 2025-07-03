@@ -57,7 +57,7 @@ const UpdateBlock = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Update Block</h1>
+      <h1 className="mb-8 text-xl font-bold">Update Block</h1>
       <LinkButton href={route('block.list')} className="mb-4">
         View All Blocks
       </LinkButton>

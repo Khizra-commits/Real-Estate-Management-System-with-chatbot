@@ -157,7 +157,7 @@ const UpdatePlotInventory = ({
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Update Plot Inventory</h1>
+      <h1 className="mb-8 text-xl font-bold">Update Plot Inventory</h1>
       <div className="flex justify-left items-center">
         <div className="w-full p-8 bg-white rounded-lg shadow-lg">
           <form onSubmit={handleSubmit} noValidate>

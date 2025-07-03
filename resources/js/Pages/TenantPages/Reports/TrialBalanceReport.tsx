@@ -46,7 +46,7 @@ const TrialBalance = () => {
   };
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Trial Balance Report</h1>
+      <h1 className="mb-8 text-xl font-bold">Trial Balance Report</h1>
       <DateRangeFilter data={filterData} setData={setData} onSubmit={submit} onReset={handleReset} />
 
       <Table

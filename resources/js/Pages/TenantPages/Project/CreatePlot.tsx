@@ -135,7 +135,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Create Plot</h1>
+      <h1 className="mb-8 text-xl font-bold">Create Plot</h1>
       <LinkButton href={route('plot.list')} className='mb-4'>
         View Plots
       </LinkButton>

@@ -27,7 +27,7 @@ const Show = () => {
     <div>
       <Head title={`${user.name}`} />
       <div>
-        <h1 className="mb-6 text-2xl font-bold">
+        <h1 className="mb-6 text-xl font-bold">
           <Link
             href={route('customers')}
             className="text-indigo-600 hover:text-indigo-700"

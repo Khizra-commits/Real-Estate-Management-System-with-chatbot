@@ -99,7 +99,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Update Plot</h1>
+      <h1 className="mb-8 text-xl font-bold">Update Plot</h1>
       <LinkButton href={route('plot.list')} className="mb-4">View Plots</LinkButton>
 
       <div className="flex justify-left items-center">

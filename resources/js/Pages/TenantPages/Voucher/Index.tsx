@@ -51,7 +51,7 @@ const Index = () => {
 
     return (
         <div>
-            <h1 className="mb-8 text-3xl font-bold">Vouchers</h1>
+            <h1 className="mb-8 text-xl font-bold">Vouchers</h1>
             <div className="flex items-center justify-between mb-6">
                 <FilterBar />
                 {/* <LinkButton href={route('vouchers.create')} className="ml-4">

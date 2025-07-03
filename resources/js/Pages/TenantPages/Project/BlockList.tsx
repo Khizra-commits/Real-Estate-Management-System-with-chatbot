@@ -108,7 +108,7 @@ const BlockList = ({ blocks }: BlockListProps) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Blocks' Inventory</h1>
+      <h1 className="mb-8 text-xl font-bold">Blocks' Inventory</h1>
       <div className="flex items-center justify-between mb-6">
         {/* Search on the left */}
         <div className="flex-1">

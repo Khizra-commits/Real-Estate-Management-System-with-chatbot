@@ -49,7 +49,7 @@ const profitLoss = () => {
   };
  return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Profit Loss Report</h1>
+      <h1 className="mb-8 text-xl font-bold">Profit Loss Report</h1>
       <DateRangeFilter data={filterData} setData={setData} onSubmit={submit} onReset={handleReset} />
       {/* Income Table */}
       <div className="mb-6 rounded-lg border bg-white shadow-sm p-6">

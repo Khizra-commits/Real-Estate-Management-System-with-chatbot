@@ -40,7 +40,7 @@ const Create = () => {
     return (
         <div>
             <div>
-                <h1 className="mb-6 text-2xl font-bold">
+                <h1 className="mb-6 text-xl font-bold">
                     <Link
                         href={route('accounts')}
                         className="text-[#00648E] hover:text-[#0076A8]"

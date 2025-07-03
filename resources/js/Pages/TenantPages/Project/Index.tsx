@@ -133,7 +133,7 @@ const Index = ({ project_inventory, projects }: IndexProps) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Inventory</h1>
+      <h1 className="mb-8 text-xl font-bold">Inventory</h1>
 
       <div className="flex gap-4 items-center mb-6">
         {/* Project Dropdown */}

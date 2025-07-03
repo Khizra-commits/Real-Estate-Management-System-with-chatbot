@@ -42,7 +42,7 @@ const UpdateProject = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Update Project</h1>
+      <h1 className="mb-8 text-xl font-bold">Update Project</h1>
       <LinkButton href={route('project.list')} className="mb-4">
         View All Projects
       </LinkButton>

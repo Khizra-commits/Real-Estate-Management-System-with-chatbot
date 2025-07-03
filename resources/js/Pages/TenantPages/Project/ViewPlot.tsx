@@ -12,9 +12,9 @@ interface PlotInventory {
   plot_number: string;
   reg_number: string;
   price: { price: string; unit: string }[];
-  project: { id: number; name: string }; 
+  project: { id: number; name: string };
   block: { id: number; name: string };
-  plot_category: { id: number; name: string }; 
+  plot_category: { id: number; name: string };
   created_at: string;
   updated_at: string;
   status: boolean;
@@ -32,7 +32,7 @@ const Create: CreateComponent = ({ single_plot_inventory }) => {
   console.log(single_plot_inventory);
 
   const { data, setData, post, processing, errors, recentlySuccessful } = useForm({
-    name: '',  
+    name: '',
   });
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -76,7 +76,7 @@ const Create: CreateComponent = ({ single_plot_inventory }) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">View Plot Inventory</h1>
+      <h1 className="mb-8 text-xl font-bold">View Plot Inventory</h1>
 
       {recentlySuccessful && (
         <div className="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">

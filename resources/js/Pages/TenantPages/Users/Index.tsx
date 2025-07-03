@@ -6,6 +6,7 @@ import Table from '@/Components/Table/Table';
 import { Pencil, Trash2, UserPlus, Eye } from 'lucide-react';
 import ConfirmationDialog from '@/Components/Dialog/ConfirmationDialog';
 import { useState } from 'react';
+import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
 
 
 const Index = () => {
@@ -42,16 +43,12 @@ const Index = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Employees</h1>
+      <h1 className="mb-8 text-xl font-bold">Employees</h1>
       <div className="flex items-center justify-between mb-6">
         <FilterBar />
-        <Link
-          className="btn-indigo focus:outline-none"
-          href={route('users.create')}
-        >
-          <span>Create</span>
-          <span className="hidden md:inline"> Employee</span>
-        </Link>
+        <LinkButton href={route('users.create')} className="ml-4">
+          Create Employee
+        </LinkButton>
       </div>
       <Table
         columns={[

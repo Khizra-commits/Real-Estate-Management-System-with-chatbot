@@ -45,7 +45,7 @@ const SeeBlock = () => {
 
     return (
         <div>
-            <h1 className="mb-6 text-2xl font-bold">
+            <h1 className="mb-6 text-xl font-bold">
                 <Link href={route('block.list')} className="text-indigo-600 hover:text-indigo-800">
                     Blocks
                 </Link>
