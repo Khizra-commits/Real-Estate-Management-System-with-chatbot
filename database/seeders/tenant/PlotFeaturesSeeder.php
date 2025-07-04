@@ -12,6 +12,7 @@ class PlotFeaturesSeeder extends Seeder
      */
     public function run(): void
     {
+        DB::table('plot_features')->truncate();
         DB::table('plot_features')->insertOrIgnore([
             ['name' => 'Corner Plot', 'price_increase_percentage' => 5],
             ['name' => 'Park Facing', 'price_increase_percentage' => 10],
