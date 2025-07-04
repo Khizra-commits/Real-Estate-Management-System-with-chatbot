@@ -31,9 +31,7 @@ function DashboardPage() {
   return (
     <div>
       <h1 className="mb-4 text-2xl font-bold">Welcome back! 👋</h1>
-      <p className="mb-12 leading-normal">
-        Track plots, bookings, and more!
-      </p>
+      <p className="mb-12 leading-normal" > Track your inventory, bookings, employees and more! </p>
 
       {/* === Plot Stats Section === */}
       <div className="mb-10">
@@ -63,13 +61,13 @@ function DashboardPage() {
           ].map((card, i) => (
             <div
               key={i}
-              className="rounded-xl border border-gray-200 bg-white p-2 shadow-sm hover:shadow-md transition"
+              className="rounded-xl border border-gray-200 bg-[#0082BE] p-2 shadow-sm hover:shadow-lg transition"
             >
               <div className="flex items-center gap-4 mb-4">
                 <div className="rounded-xl bg-gray-100 p-3">{card.icon}</div>
-                <span className="text-gray-500">{card.label}</span>
+                <span className="text-white">{card.label}</span>
               </div>
-              <div className="text-2xl font-bold text-gray-900">{card.count}</div>
+              <div className="text-2xl font-bold text-white">{card.count}</div>
             </div>
           ))}
         </div>
@@ -113,13 +111,13 @@ function DashboardPage() {
           ].map((card, i) => (
             <div
               key={i}
-              className="rounded-xl border border-gray-200 bg-white p-2 shadow-sm hover:shadow-md transition"
+              className="rounded-xl border border-gray-200 bg-[#0082BE] p-2 shadow-sm hover:shadow-md transition"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="rounded-xl bg-gray-100 p-3">{card.icon}</div>
-                <span className="text-gray-500">{card.label}</span>
+                <div className="rounded-xl bg-white p-3">{card.icon}</div>
+                <span className="text-white">{card.label}</span>
               </div>
-              <div className="text-2xl font-bold text-gray-900">{card.count}</div>
+              <div className="text-2xl font-bold text-white">{card.count}</div>
             </div>
           ))}
         </div>
