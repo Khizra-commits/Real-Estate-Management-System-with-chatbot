@@ -23,7 +23,7 @@ export default function TenantLayout({ title, children }: MainLayoutProps) {
           <div className="flex flex-grow overflow-hidden">
             <MainMenu
               modules={modules}
-              className="flex-shrink-0 hidden w-56 p-8 overflow-y-auto bg-white md:block shadow-lg border border-gray-200 "
+              className="flex-shrink-0 hidden w-45 p-8 overflow-y-auto bg-white md:block shadow-lg border border-gray-200 "
             />
             {/**
              * We need to scroll the content of the page, not the whole page.
@@ -32,7 +32,7 @@ export default function TenantLayout({ title, children }: MainLayoutProps) {
              * [Read more](https://inertiajs.com/pages#scroll-regions)
              */}
             <div
-              className="w-full px-4 py-8 overflow-hidden bg-white overflow-y-auto md:p-6"
+              className="w-full px-4 py-8 overflow-hidden bg-white overflow-y-auto md:p-2"
               scroll-region="true"
             >
               <FlashMessages />
