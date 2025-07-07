@@ -29,6 +29,7 @@ export default function MainMenuItem({
   const textClasses = classNames({
     'text-blue': isActive,
     'text-black-200 group-hover:text-blue': !isActive,
+    'text-sm': true,
   });
 
   const wrapperClasses = classNames(

@@ -16,19 +16,19 @@ export default () => {
             className="flex items-center cursor-pointer select-none group"
             onClick={() => setMenuOpened(true)}
           >
-            <div className="mr-1 text-gray-800 whitespace-nowrap group-hover:text-indigo-600 focus:text-indigo-600">
+            <div className="mr-1 text-gray-800 text-sm whitespace-nowrap group-hover:text-indigo-600 text-sm focus:text-indigo-600">
               <span>{auth.user.name}</span>
             </div>
             <ChevronDown
               size={20}
-              className="text-gray-800 group-hover:text-indigo-600"
+              className="text-gray-800 text-sm group-hover:text-indigo-600"
             />
           </div>
           <div className={menuOpened ? '' : 'hidden'}>
             <div className="absolute top-0 right-0 left-auto z-20 py-2 mt-8 text-sm whitespace-nowrap bg-white rounded shadow-xl">
               <Link
                 href="#"
-                className="block px-6 py-2 hover:text-[#00648E]"
+                className="block px-6 py-2 text-sm hover:text-[#00648E]"
                 onClick={() => setMenuOpened(false)}
               >
                 My Profile
@@ -37,7 +37,7 @@ export default () => {
                 as="button"
                 href={route('tenant.logout')}
                 method="delete"
-                className="block w-full px-6 py-2 text-left focus:outline-none hover:text-[#00648E]"
+                className="block w-full px-6 py-2 text-left text-sm focus:outline-none hover:text-[#00648E]"
               >
                 Logout
               </Link>

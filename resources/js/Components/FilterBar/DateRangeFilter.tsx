@@ -20,8 +20,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`rounded-lg border bg-white shadow-sm p-3 mb-6 ${className}`}>
-      <div className="mb-4 text-lg font-semibold text-gray-700 border-b pb-0">Filters</div>
+    <div className="pb-6 pl-4">
       <form onSubmit={onSubmit} className="flex flex-wrap gap-4 items-end">
         {/* Date Range Inputs */}
         <div className="flex flex-col sm:flex-row gap-2">
@@ -34,7 +33,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
               autoComplete="off"
               value={data.from || ''}
               onChange={(e) => setData('from', e.target.value)}
-              className="w-full sm:w-44"
+              className="w-full sm:w-44 placeholder:text-sm"
             />
           </div>
           <div>
@@ -46,7 +45,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
               autoComplete="off"
               value={data.to || ''}
               onChange={(e) => setData('to', e.target.value)}
-              className="w-full sm:w-44"
+              className="w-full sm:w-44 placeholder:text-sm"
             />
           </div>
         </div>
@@ -55,14 +54,14 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
         <div className="flex gap-2 mt-2 sm:mt-6">
           <button
             type="submit"
-            className="bg-[#0082BE] text-white px-4 py-2 rounded hover:bg-[#005B7F] transition"
+            className="bg-[#0082BE] text-white text-sm px-4 py-2 rounded hover:bg-[#005B7F] transition"
           >
             Filter
           </button>
           <button
             type="button"
             onClick={onReset}
-            className="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400 transition"
+            className="bg-gray-300 text-black text-sm px-4 py-2 rounded hover:bg-gray-400 transition"
           >
             Reset
           </button>

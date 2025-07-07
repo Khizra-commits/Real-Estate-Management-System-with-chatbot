@@ -30,12 +30,12 @@ function DashboardPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">Welcome back! 👋</h1>
-      <p className="mb-12 leading-normal" > Track your inventory, bookings, employees and more! </p>
+      <h1 className="mb-4 text-xl font-bold">Welcome back! 👋</h1>
+      <p className="mb-12 text-sm leading-normal" > Track your inventory, bookings, employees and more! </p>
 
       {/* === Plot Stats Section === */}
       <div className="mb-10">
-        <h2 className="text-l font-semibold mb-4 text-gray-700">🧱 Plot Overview</h2>
+        <h2 className="text-sm font-semibold mb-4 text-gray-700">🧱 Plot Overview</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
           {[
             {
@@ -64,10 +64,10 @@ function DashboardPage() {
               className="rounded-xl border border-gray-200 bg-[#0082BE] p-2 shadow-sm hover:shadow-lg transition"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="rounded-xl bg-gray-100 p-3">{card.icon}</div>
-                <span className="text-white">{card.label}</span>
+                <div className="rounded-xl bg-gray-100 p-1">{card.icon}</div>
+                <span className="text-white text-sm">{card.label}</span>
               </div>
-              <div className="text-2xl font-bold text-white">{card.count}</div>
+              <div className="text-2xl font-bold text-sm text-white">{card.count}</div>
             </div>
           ))}
         </div>
@@ -75,7 +75,7 @@ function DashboardPage() {
 
       {/* === Booking Stats Section === */}
       <div>
-        <h2 className="text-l font-semibold mb-4 text-gray-700">📅 Booking Overview</h2>
+        <h2 className="text-sm font-semibold mb-4 text-gray-700">📅 Booking Overview</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {[
             {
@@ -114,10 +114,10 @@ function DashboardPage() {
               className="rounded-xl border border-gray-200 bg-[#0082BE] p-2 shadow-sm hover:shadow-md transition"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="rounded-xl bg-white p-3">{card.icon}</div>
-                <span className="text-white">{card.label}</span>
+                <div className="rounded-xl bg-white text-sm p-1">{card.icon}</div>
+                <span className="text-white text-sm">{card.label}</span>
               </div>
-              <div className="text-2xl font-bold text-white">{card.count}</div>
+              <div className="text-2xl font-bold text-white text-sm">{card.count}</div>
             </div>
           ))}
         </div>

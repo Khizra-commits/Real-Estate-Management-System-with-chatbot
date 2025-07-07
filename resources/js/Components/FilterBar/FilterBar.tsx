@@ -101,12 +101,12 @@ export default function FilterBar() {
           autoComplete="off"
           value={values.search}
           onChange={handleChange}
-          className="border-0 rounded-l-none focus:ring-2"
+          className="border-0 rounded-l-none focus:ring-2 placeholder:text-sm"
         />
       </div>
       <button
         onClick={reset}
-        className="ml-3 text-sm text-gray-600 hover:text-gray-700 focus:text-indigo-700 focus:outline-none"
+        className="ml-3 text-sm text-gray-600 text-sm hover:text-gray-700 focus:text-indigo-700 focus:outline-none"
         type="button"
       >
         Reset
