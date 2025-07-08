@@ -106,6 +106,10 @@ const Transfer = () => {
                         <label className="block text-sm font-medium text-gray-700">Reg No.</label>
                         <div className="text-gray-900">{booking.registry}</div>
                     </div>
+                    <div className="col-span-1">
+                        <label className="block text-sm font-medium text-gray-700">Current Owner</label>
+                        <div className="mt-1 text-gray-900">{booking.customer.name}</div>
+                    </div>
                     <div>
                         <label className="block text-sm font-medium text-gray-700">File No.</label>
                         <div className="text-gray-900">{booking.file_number ?? '-'}</div>
@@ -135,7 +139,7 @@ const Transfer = () => {
                             </p>
                           )}
                     </FieldGroup>
-                    <FieldGroup label="Customer Name *" name="customer_name">
+                    <FieldGroup label="New Owner *" name="customer_name">
                         <div className="flex items-center gap-2">
                           <TextInput
                             name="customer_name"

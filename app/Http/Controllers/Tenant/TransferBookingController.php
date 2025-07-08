@@ -22,6 +22,9 @@ class TransferBookingController extends Controller
 
     public function approve(TransferBooking $transferBooking)
     {
+        $transferBooking->booking->update([
+            'customer_id' => $transferBooking->user_id,
+        ]);
         $transferBooking->update(['status' => 'approved']);
 
         return Redirect::route('transfer-bookings')

@@ -146,6 +146,7 @@ class BookingController extends Controller
     public function transferBookingForm(Booking $booking)
     {
         $projects = Project::select('id', 'name')->get();
+        $booking->load('customer');
 
         return Inertia::render('TenantPages/Booking/Transfer', [
             'booking' => $booking->toArray(),
