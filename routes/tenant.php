@@ -19,6 +19,7 @@ use App\Http\Controllers\Tenant\DesignationController;
 use App\Http\Controllers\Tenant\PaymentPlanController;
 use App\Http\Controllers\Tenant\Project\ProjectAjaxController;
 use App\Http\Controllers\Tenant\ReportController;
+use App\Http\Controllers\Tenant\TransferBookingController;
 use App\Http\Controllers\Tenant\VoucherController;
 use App\Models\Tenant\Booking\CancelBooking;
 
@@ -131,13 +132,22 @@ Route::middleware([
         Route::put('bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update')->middleware('permission:update plot booking');
         Route::delete('bookings/{booking}', [BookingController::class, 'destroy'])->name('bookings.destroy')->middleware('permission:delete plot booking');
         Route::get('bookings/{id}/application-form', [BookingController::class, 'application_form'])->name('bookings.application-form');
+
         Route::get('bookings/{booking}/cancel', [BookingController::class, 'cancelBookingForm'])->name('bookings.cancel');
         Route::post('bookings/{booking}/cancel', [BookingController::class, 'cancelBooking'])->name('bookings.cancel.submit');
+
+        Route::get('bookings/{booking}/transfer', [BookingController::class, 'transferBookingForm'])->name('bookings.transfer');
+        Route::post('bookings/{booking}/transfer', [BookingController::class, 'transferBooking'])->name('bookings.transfer.submit');
 
         //Cancel Booking routes
         Route::get('cancel-bookings', [CancelBookingController::class, 'index'])->name('cancel-bookings');
         Route::post('cancel-bookings/{cancelBooking}/approve', [CancelBookingController::class, 'approve'])->name('cancel-bookings.approve');
         Route::get('cancel-bookings/{cancelBooking}', [CancelBookingController::class, 'show'])->name('cancel-bookings.show');
+
+        //Transfer Booking routes
+        Route::get('transfer-bookings', [TransferBookingController::class, 'index'])->name('transfer-bookings');
+        Route::post('transfer-bookings/{transferBooking}/approve', [TransferBookingController::class, 'approve'])->name('transfer-bookings.approve');
+        Route::get('transfer-bookings/{transferBooking}', [TransferBookingController::class, 'show'])->name('transfer-bookings.show');
 
         // Payment plan routes
         Route::get('payment-plans', [PaymentPlanController::class, 'index'])->name('payment-plans')->middleware('permission:read payment plan');
