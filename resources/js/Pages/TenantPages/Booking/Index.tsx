@@ -3,7 +3,7 @@ import MainLayout from '@/Layouts/TenantLayout';
 import FilterBar from '@/Components/FilterBar/FilterBar';
 import Pagination from '@/Components/Pagination/Pagination';
 import Table from '@/Components/Table/Table';
-import { Eye, Pencil, Trash2, Plus, Download } from 'lucide-react'; // Add Download icon
+import { Eye, Pencil, Trash2, Download, ArrowLeftRight  } from 'lucide-react'; // Add Download icon
 import ConfirmationDialog from '@/Components/Dialog/ConfirmationDialog';
 import { useState } from 'react';
 import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
@@ -155,6 +155,13 @@ const Index = () => {
                                 >
                                     <Trash2 size={18} />
                                 </button>
+                                <Link
+                                    href={route('bookings.transfer', row.id)}
+                                    className="text-gray-400 hover:text-gray-500"
+                                    title="Transfer Booking"
+                                >
+                                    <ArrowLeftRight size={18} />
+                                </Link>
                             </div>
                         )
                     }

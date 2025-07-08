@@ -20,9 +20,9 @@ class CancelBookingController extends Controller
         ]);
     }
 
-    public function approve(CancelBooking $booking)
+    public function approve(CancelBooking $cancelBooking)
     {
-        $booking->update(['status' => 'approved']);
+        $cancelBooking->update(['status' => 'approved']);
 
         return Redirect::route('cancel-bookings')
             ->with('success', 'Booking cancellation approved successfully.');

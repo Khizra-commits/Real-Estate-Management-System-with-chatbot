@@ -12,6 +12,7 @@ use Inertia\Response;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Requests\BookingRequest;
 use App\Models\Tenant\Booking\CancelBooking;
+use App\Models\Tenant\Booking\TransferBooking;
 use App\Service\StoreOrUpdateBookingService;
 use Illuminate\Http\Request;
 
@@ -140,5 +141,35 @@ class BookingController extends Controller
 
         return redirect()->route('cancel-bookings')
             ->with('success', 'Booking sent for approval.');
+    }
+
+    public function transferBookingForm(Booking $booking)
+    {
+        $projects = Project::select('id', 'name')->get();
+
+        return Inertia::render('TenantPages/Booking/Transfer', [
+            'booking' => $booking->toArray(),
+            'projects' => $projects,
+        ]);
+    }
+
+    public function transferBooking(Request $request, Booking $booking)
+    {
+        $request->validate([
+            'customer_id' => 'required|exists:users,id',
+            'fee' => 'nullable|numeric|min:0',
+            'remarks' => 'nullable|string|max:500',
+        ]);
+
+        $transfer = TransferBooking::create([
+            'booking_id' => $booking->id,
+            'user_id' => $request->input('customer_id'),
+            'transfer_fee' => $request->input('transfer_fee', 0),
+            'remarks' => $request->input('remarks', ''),
+            'status' => 'pending',
+        ]);
+
+        return redirect()->route('transfer-bookings')
+            ->with('success', 'Booking transfer request submitted successfully.');
     }
 }
