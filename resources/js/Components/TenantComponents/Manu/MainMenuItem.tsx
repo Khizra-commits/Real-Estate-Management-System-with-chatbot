@@ -33,7 +33,7 @@ export default function MainMenuItem({
   });
 
   const wrapperClasses = classNames(
-    'flex items-center group py-1 space-x-3 cursor-pointer hover:text-[#00648E]',
+    'flex items-center py-0.5 group space-x-2 cursor-pointer hover:text-[#00648E]',
     {
       'bg-gray-100 text-[#00648E] rounded shadow': isActive,
     },

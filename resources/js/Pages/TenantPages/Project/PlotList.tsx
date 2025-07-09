@@ -6,6 +6,7 @@ import ActionsDropdown from '@/Components/TenantComponents/Manu/ActionsDropdown'
 import ConfirmationDialog from '@/Components/Dialog/ConfirmationDialog';
 import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
 import { Eye, Pencil, Trash2 } from 'lucide-react';
+import TextInput from '@/Components/Form/TextInput';
 
 interface Plot {
   id: number;
@@ -127,16 +128,17 @@ const PlotList = ({ plots }: PlotListProps) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-xl font-bold">Plots' Inventory</h1>
+      <h1 className="mb-6 text-xl font-bold">Plots' Inventory</h1>
 
       <div className="flex items-center justify-between mb-6">
-        <div className="flex-1">
-          <input
-            type="text"
-            placeholder="Search by Plot or Reg Number..."
+        <div className="relative flex bg-white rounded shadow">
+          <TextInput
+            name="search"
+            placeholder="Search by Plot or Reg #..."
+            autoComplete="off"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-64 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-200 text-sm"
+            className="border-0 placeholder:text-sm"
           />
         </div>
 

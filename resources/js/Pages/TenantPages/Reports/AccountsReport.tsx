@@ -37,7 +37,7 @@ const Accounts = () => {
 
  return (
     <div>
-      <h1 className="mb-8 text-xl font-bold">Accounts Report</h1>
+      <h1 className="mb-5 text-xl font-bold">Accounts Report</h1>
       <DateRangeFilter data={filterData} setData={setData} onSubmit={submit} onReset={handleReset} />
 
       <Table

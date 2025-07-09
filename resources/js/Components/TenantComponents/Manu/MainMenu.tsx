@@ -86,7 +86,7 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
       <MainMenuItem
         text="Dashboard"
         link="tenant.dashboard"
-        icon={<CircleGauge size={20} />}
+        icon={<CircleGauge size={16} />}
       />
 
       {showInventory && (
@@ -94,39 +94,39 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           <MainMenuItem
             text="Inventory"
             link=""
-            icon={<Building size={20} />}
+            icon={<Building size={16} />}
             onClick={toggleProjectDropdown}
             rightIcon={
               <ChevronDown
-                size={18}
-                className={`text-gray-400 transition-transform duration-200 ${isProjectOpen ? 'rotate-180' : ''}`}
+                size={14}
+                className={`text-gray-400 transition-transform duration-160 ${isProjectOpen ? 'rotate-140' : ''}`}
               />
             }
           />
           {isProjectOpen && (
-            <div className="ml-4 mt-1">
+            <div className="">
               <MainMenuItem
                 text="Projects"
                 link="project.list"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Blocks"
                 link="block.list"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Inventory"
                 link="view.project"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Plots"
                 link="plot.list"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
             </div>
@@ -139,45 +139,45 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           <MainMenuItem
             text="Bookings"
             link=""
-            icon={<Calendar size={20} />}
+            icon={<Calendar size={16} />}
             onClick={toggleBookingDropdown}
             rightIcon={
               <ChevronDown
-                size={18}
-                className={`text-gray-400 transition-transform duration-200 ${isBookingOpen ? 'rotate-180' : ''}`}
+                size={14}
+                className={`text-gray-400 transition-transform duration-160 ${isBookingOpen ? 'rotate-140' : ''}`}
               />
             }
           />
           {isBookingOpen && (
-            <div className="ml-4 mt-1">
+            <div className="">
               <MainMenuItem
                 text="Plot Bookings"
                 link="bookings"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
-                text="Payment Plans"
+                text="Plans"
                 link="payment-plans"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Customers"
                 link="customers"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
-                text="Cancel Bookings"
+                text="Cancelled"
                 link="cancel-bookings"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
-                text="Transfer Bookings"
+                text="Transferred"
                 link="transfer-bookings"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
             </div>
@@ -190,33 +190,33 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           <MainMenuItem
             text="Finance"
             link="finance"
-            icon={<CreditCard size={22} />}
+            icon={<CreditCard size={17} />}
             onClick={toggleFinanceDropdown}
             rightIcon={
               <ChevronDown
-                size={18}
-                className={`text-gray-400 transition-transform duration-200 ${isFinanceOpen ? 'rotate-180' : ''}`}
+                size={14}
+                className={`text-gray-400 transition-transform duration-160 ${isFinanceOpen ? 'rotate-140' : ''}`}
               />
             }
           />
           {isFinanceOpen && (
-            <div className="ml-4 mt-1">
+            <div className="">
               <MainMenuItem
                 text="Accounts"
                 link="accounts"
-                icon={<Minus size={15} />}
-                extraClasses="opacity-70"
+                icon={<Minus size={10} />}
+                extraClasses="opacity-70 text-xsm"
               />
               <MainMenuItem
                 text="Banks"
                 link="banks"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Vouchers"
                 link="vouchers"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
             </div>
@@ -229,33 +229,33 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           <MainMenuItem
             text="HR"
             link=""
-            icon={<Users size={20} />}
+            icon={<Users size={16} />}
             onClick={toggleEmployeeDropdown}
             rightIcon={
               <ChevronDown
-                size={18}
-                className={`text-gray-400 transition-transform duration-200 ${isEmployeeOpen ? 'rotate-180' : ''}`}
+                size={14}
+                className={`text-gray-400 transition-transform duration-160 ${isEmployeeOpen ? 'rotate-140' : ''}`}
               />
             }
           />
           {isEmployeeOpen && (
-            <div className="ml-4 mt-1">
+            <div className="">
               <MainMenuItem
                 text="Departments"
                 link="departments"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Designations"
                 link="designations"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Employees"
                 link="users"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
             </div>
@@ -268,33 +268,33 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           <MainMenuItem
             text="Reports"
             link=""
-            icon={<FileText size={20} />}
+            icon={<FileText size={16} />}
             onClick={toggleReportsDropdown}
             rightIcon={
               <ChevronDown
-                size={18}
-                className={`text-gray-400 transition-transform duration-200 ${isReportsOpen ? 'rotate-180' : ''}`}
+                size={14}
+                className={`text-gray-400 transition-transform duration-160 ${isReportsOpen ? 'rotate-140' : ''}`}
               />
             }
           />
           {isReportsOpen && (
-            <div className="ml-4 mt-1">
+            <div className="">
               <MainMenuItem
                 text="Trial Balance"
                 link="trial-balance-report"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Profit & Loss"
                 link="profit-loss-report"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
               <MainMenuItem
                 text="Accounts"
                 link="accounts-report"
-                icon={<Minus size={15} />}
+                icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />
             </div>

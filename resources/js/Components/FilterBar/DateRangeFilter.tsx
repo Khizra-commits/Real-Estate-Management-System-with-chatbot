@@ -24,8 +24,8 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
       <form onSubmit={onSubmit} className="flex flex-wrap gap-4 items-end">
         {/* Date Range Inputs */}
         <div className="flex flex-col sm:flex-row gap-2">
-          <div>
-            <label className="block text-sm text-gray-600 mb-1">From</label>
+          <div className="relative block bg-white rounded shadow">
+            <label className="block text-sm text-gray-600">From</label>
             <TextInput
               type="date"
               name="from"
@@ -33,11 +33,11 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
               autoComplete="off"
               value={data.from || ''}
               onChange={(e) => setData('from', e.target.value)}
-              className="w-full sm:w-44 placeholder:text-sm"
+              className="border-0 placeholder:text-sm"
             />
           </div>
-          <div>
-            <label className="block text-sm text-gray-600 mb-1">To</label>
+          <div className="relative block bg-white rounded shadow">
+            <label className="block text-sm text-gray-600">To</label>
             <TextInput
               type="date"
               name="to"
@@ -45,7 +45,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
               autoComplete="off"
               value={data.to || ''}
               onChange={(e) => setData('to', e.target.value)}
-              className="w-full sm:w-44 placeholder:text-sm"
+              className="border-0 placeholder:text-sm"
             />
           </div>
         </div>

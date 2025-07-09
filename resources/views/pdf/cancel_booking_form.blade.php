@@ -21,7 +21,7 @@
         }
         .main-title {
             text-align: center;
-            font-size: 20px;
+            font-size: 15px;
             font-weight: bold;
             margin-bottom: 30px;
             text-transform: uppercase;

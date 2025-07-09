@@ -133,7 +133,7 @@ const Index = ({ project_inventory, projects }: IndexProps) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-xl font-bold">Inventory</h1>
+      <h1 className="mb-6 text-xl font-bold">Inventory</h1>
 
       <div className="flex gap-4 items-center mb-6">
         {/* Project Dropdown */}
@@ -144,7 +144,7 @@ const Index = ({ project_inventory, projects }: IndexProps) => {
             setSelectedProjectId(projectId);
             setSelectedBlockId(null); // reset block on project change
           }}
-          className="w-52 px-4 py-2 border border-blue-500 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white text-gray-700"
+          className="w-52 px-4 py-2 border shadow-sm border-gray-100 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-300 bg-white text-gray-500"
         >
           <option value="">Select Project</option>
           {projects.map((project) => (
@@ -159,7 +159,7 @@ const Index = ({ project_inventory, projects }: IndexProps) => {
           value={selectedBlockId ?? ''}
           onChange={(e) => setSelectedBlockId(parseInt(e.target.value))}
           disabled={!selectedProjectId}
-          className="w-52 px-4 py-2 border border-blue-500 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white text-gray-700 disabled:bg-gray-100 disabled:cursor-not-allowed"
+          className="w-52 px-4 py-2 border shadow-sm border-gray-100 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-300 bg-white text-gray-500"
         >
           <option value="">Select Block</option>
           {selectedProjectId &&

@@ -23,7 +23,7 @@ export default function TenantLayout({ title, children }: MainLayoutProps) {
           <div className="flex flex-grow overflow-hidden">
             <MainMenu
               modules={modules}
-              className="flex-shrink-0 hidden w-45 p-8 overflow-y-auto bg-white md:block shadow-lg border border-gray-200 "
+              className="flex-shrink-0 hidden w-58 p-8 pr-10 overflow-y-auto bg-white md:block shadow-lg border border-gray-200 "
             />
             {/**
              * We need to scroll the content of the page, not the whole page.

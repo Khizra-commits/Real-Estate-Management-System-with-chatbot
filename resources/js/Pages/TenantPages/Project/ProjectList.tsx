@@ -6,6 +6,7 @@ import ActionsDropdown from '@/Components/TenantComponents/Manu/ActionsDropdown'
 import { Trash2, Pencil, Eye } from 'lucide-react';
 import ConfirmationDialog from '@/Components/Dialog/ConfirmationDialog';
 import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
+import TextInput from '@/Components/Form/TextInput';
 
 interface Project {
   id: number;
@@ -93,16 +94,17 @@ const ProjectList = ({ projects }: ProjectListProps) => {
 
   return (
     <div>
-     <h1 className="mb-8 text-xl font-bold">Projects' Inventory</h1>
+     <h1 className="mb-6 text-xl font-bold">Projects' Inventory</h1>
       <div className="flex items-center justify-between mb-6">
         {/* Search on the left */}
-        <div className="flex-1">
-          <input
-            type="text"
+        <div className="relative flex bg-white rounded shadow">
+          <TextInput
+            name="search"
             placeholder="Search Projects..."
+            autoComplete="off"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-64 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-200 text-sm"
+            className="border-0 placeholder:text-sm"
           />
         </div>
 
