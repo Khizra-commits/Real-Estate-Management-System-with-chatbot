@@ -7,7 +7,7 @@ import FieldGroup from '@/Components/Form/FieldGroup';
 import TextInput from '@/Components/Form/TextInput';
 import { Plus } from 'lucide-react';
 import axios from 'axios';
-
+import { toWords } from 'number-to-words';
 interface Plot {
     id: number;
     name: string;
@@ -169,6 +169,9 @@ const Transfer = () => {
                             onChange={e => setData('transfer_fee', Number(e.target.value))}
                             required
                         />
+                        <span className="text-xs text-gray-500 italic">
+                          ({toWords(Number(data.transfer_fee || 0)).toUpperCase()} RUPEES ONLY)
+                        </span>
                     </FieldGroup>
 
                     <div className="lg:col-span-2">

@@ -66,16 +66,24 @@ const Index = () => {
                         renderCell: row => row.booking?.plot?.plot_number ?? '-'
                     },
                     {
-                        label: 'Customer',
+                        label: 'Owner Name',
                         name: 'customer',
                         renderCell: row => row.booking?.customer?.name ?? '-'
                     },
                     {
-                        label: 'Date',
+                        label: 'Booking Date',
                         name: 'booking_date',
                         renderCell: (row) =>
                             row.booking?.booking_date
                                 ? new Date(row.booking.booking_date).toISOString().split('T')[0]
+                                : '-'
+                    },
+                    {
+                        label: 'Transfer Fee',
+                        name: 'transfer_fee',
+                        renderCell: (row) =>
+                            row?.transfer_fee
+                                ? `Rs ${Number(row.transfer_fee).toFixed(2)}`
                                 : '-'
                     },
                     {
@@ -93,11 +101,11 @@ const Index = () => {
                         )
                     },
                     {
-                      label: 'Agreed Amount',
-                      name: 'agreed_amount',
+                      label: 'Transfer Date',
+                      name: 'transfer_date',
                       renderCell: (row) =>
-                              row.booking?.agreed_amount
-                                  ? `Rs ${Number(row.booking.agreed_amount).toFixed(2)}`
+                              row.booking?.created_at
+                                  ? new Date(row.booking.created_at).toISOString().split('T')[0]
                                   : '-'
                     },
                     {

@@ -101,7 +101,7 @@ export default function FilterBar() {
           autoComplete="off"
           value={values.search}
           onChange={handleChange}
-          className="border-0 rounded-l-none focus:ring-2 placeholder:text-sm"
+          className="border-0 placeholder:text-sm"
         />
       </div>
       <button

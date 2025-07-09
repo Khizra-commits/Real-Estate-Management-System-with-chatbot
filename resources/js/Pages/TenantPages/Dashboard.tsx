@@ -30,12 +30,12 @@ function DashboardPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-xl font-bold">Welcome back! 👋</h1>
-      <p className="mb-12 text-sm leading-normal" > Track your inventory, bookings, employees and more! </p>
+      <h1 className="mb-1 text-xl font-bold">Welcome back! 👋</h1>
+      <p className="mb-7 text-sm leading-normal" > Track your inventory, bookings, employees and more! </p>
 
       {/* === Plot Stats Section === */}
-      <div className="mb-10">
-        <h2 className="text-sm font-semibold mb-4 text-gray-700">🧱 Plot Overview</h2>
+      <div className="mb-5">
+        <h2 className="text-sm font-semibold mb-2 text-gray-700">🧱 Plot Overview</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
           {[
             {
@@ -75,7 +75,7 @@ function DashboardPage() {
 
       {/* === Booking Stats Section === */}
       <div>
-        <h2 className="text-sm font-semibold mb-4 text-gray-700">📅 Booking Overview</h2>
+        <h2 className="text-sm font-semibold mb-2 text-gray-700">📅 Booking Overview</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {[
             {
