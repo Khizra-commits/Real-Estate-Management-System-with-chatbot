@@ -86,7 +86,7 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
             <button
               onClick={() => paginate(currentPage - 1)}
               disabled={currentPage === 1}
-              className="px-4 py-1.5 bg-[#0082BE] text-white rounded hover:bg-[#006A9C] disabled:opacity-50 text-sm"
+              className="px-1 py-1 bg-[#0082BE] text-white rounded hover:bg-[#006A9C] disabled:opacity-50 text-sm"
             >
               <ChevronLeft />
             </button>
@@ -94,7 +94,7 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
             <button
               onClick={() => paginate(currentPage + 1)}
               disabled={currentPage === Math.ceil(rows.length / recordsPerPage)}
-              className="px-4 py-1.5 bg-[#0082BE] text-white rounded hover:bg-[#006A9C] disabled:opacity-50 text-sm"
+              className="px-1 py-1 bg-[#0082BE] text-white rounded hover:bg-[#006A9C] disabled:opacity-50 text-sm"
             >
               <ChevronRight />
             </button>
