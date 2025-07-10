@@ -120,21 +120,21 @@
     <table class="blank-table">
         <tr>
             <td class="blank-label">Transfer #:</td>
-            <td>{{ $transferBooking->transfer_number ?? '' }}</td>
+            <td>{{ $transferBooking->ms ?? '' }}</td>
             <td class="blank-label">Date:</td>
-            <td>{{ $transferBooking->transfer_date?->format('Y-m-d') ?? '' }}</td>
+            <td>{{ $transferBooking->created_at?->format('Y-m-d') ?? '' }}</td>
         </tr>
         <tr>
             <td class="blank-label">Name:</td>
-            <td>{{ $transferBooking->transferred_by?->name ?? '' }}</td>
+            <td>{{ $transferBooking->user->name ?? '' }}</td>
             <td class="blank-label">CNIC:</td>
-            <td>{{ $transferBooking->transferred_by?->details?->cnic_no ?? '' }}</td>
+            <td>{{ $transferBooking->user->details->cnic_no ?? '' }}</td>
         </tr>
         <tr>
             <td class="blank-label">Father Name:</td>
-            <td>{{ $transferBooking->transferred_by?->details?->father_name ?? '' }}</td>
+            <td>{{ $transferBooking->user->details->father_name ?? '' }}</td>
             <td class="blank-label">Contact:</td>
-            <td>{{ $transferBooking->transferred_by?->details?->contact_no ?? '' }}</td>
+            <td>{{ $transferBooking->user->details->contact_no ?? '' }}</td>
         </tr>
     </table>
 
@@ -154,11 +154,11 @@
             <td class="blank-label">Agreed Amount:</td>
             <td>Rs {{ number_format($transferBooking->booking?->agreed_amount ?? 0, 2) }}</td>
             <td class="blank-label">Refund:</td>
-            <td>Rs {{ number_format($transferBooking->refund_amount ?? 0, 2) }}</td>
+            <td>Rs {{ number_format($refund ?? 0, 2) }}</td>
         </tr>
         <tr>
             <td class="blank-label">Received:</td>
-            <td>Rs {{ number_format($transferBooking->received_amount ?? 0, 2) }}</td>
+            <td>Rs {{ number_format($received ?? 0, 2) }}</td>
             <td class="blank-label">Outstanding:</td>
             <td>Rs {{ number_format($transferBooking->outstanding_amount ?? 0, 2) }}</td>
         </tr>

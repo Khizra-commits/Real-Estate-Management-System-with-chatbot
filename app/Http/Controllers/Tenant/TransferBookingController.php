@@ -34,8 +34,10 @@ class TransferBookingController extends Controller
     public function show(TransferBooking $transferBooking)
     {
         $transferBooking->load(['booking.plot', 'booking.customer.details']);
+        $refund = $transferBooking->booking->agreed_amount - $transferBooking->transfer_fee;
+        $recieved = $transferBooking->booking->paymentPlan->installment?->status === 'paid';
 
-        $pdf = Pdf::loadView('pdf.transfer_booking_form', compact('transferBooking'));
+        $pdf = Pdf::loadView('pdf.transfer_booking_form', compact('transferBooking', 'refund', 'recieved'));
         return $pdf->stream('transfer_booking_form_' . $transferBooking->id . '.pdf');
     }
 
