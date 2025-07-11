@@ -25,7 +25,7 @@ class DesignationController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'title' => 'required|string|max:255|unique:designations,title,'.$request->input('id'),
+            'title' => 'required|string|max:255|unique:designations,title',
         ]);
 
         Designation::create([

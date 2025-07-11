@@ -16,10 +16,11 @@ interface Account {
 
 interface Props {
   account: Account; // Single account to edit
+  banks: any[];
 }
 
 const Edit = () => {
-    const { account } = usePage<Props>().props; // Get the account data from props
+    const { account, banks } = usePage<Props>().props; // Get the account and banks data from props
 
     // Initialize the form with the existing account data
     const { data, setData, errors, put, processing } = useForm({
@@ -91,6 +92,23 @@ const Edit = () => {
                                 ]}
                             />
                         </FieldGroup>
+
+                        {data.type === 'bank' && (
+                          <FieldGroup label="Bank Name *" name="bank_id">
+                            <SelectInput
+                              name="bank_id"
+                              // required
+                              options={[
+                                { value: '', label: 'Select Bank' },
+                                ...banks.map(bank => ({
+                                  value: bank.id.toString(),
+                                  label: bank.bank_name || bank.title,
+                                }))
+                              ]}
+                              onChange={(e) => setData('bank_id', e.target.value)}
+                            />
+                          </FieldGroup>
+                        )}
 
                         <FieldGroup label="Code" name="code">
                             <TextInput

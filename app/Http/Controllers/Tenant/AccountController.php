@@ -41,8 +41,8 @@ class AccountController extends Controller
 
     public function create(): Response
     {
-        $banks =Bank::all();
-        return Inertia::render('TenantPages/Accounts/Create',[
+        $banks = Bank::all()->toArray();
+        return Inertia::render('TenantPages/Accounts/Create', [
             'banks' => $banks,
         ]);
     }
@@ -65,8 +65,11 @@ class AccountController extends Controller
     }
     public function edit(Account $account): Response
     {
+        $banks = Bank::all()->toArray();
+        $account->load('bank');
         return Inertia::render('TenantPages/Accounts/Edit', [
             'account' => $account,
+            'banks' => $banks,
         ]);
     }
     public function update(AccountRequest $request, Account $account, StoreOrUpdateAccountService $action)
