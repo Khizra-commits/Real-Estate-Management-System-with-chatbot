@@ -77,7 +77,7 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
         </div>
 
         {/* Pagination */}
-        <div className="flex flex-col sm:flex-row justify-between items-center px-4 py-3 border-t bg-[#F9FBFC] text-sm text-gray-600 rounded-b-xl">
+        <div className="flex flex-col sm:flex-row justify-between items-center px-2 py-1.5 border-t bg-[#F9FBFC] text-sm text-gray-600 rounded-b-xl">
           <div className="mb-2 sm:mb-0">
             Showing {indexOfFirstRecord + 1} to{' '}
             {Math.min(indexOfLastRecord, rows.length)} of {rows.length} entries

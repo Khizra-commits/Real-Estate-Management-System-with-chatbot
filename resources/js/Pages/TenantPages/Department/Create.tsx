@@ -86,6 +86,7 @@ const Create = () => {
                             value={data.status} // Bind the value to the useForm data
                             onChange={(e) => setData('status', e.target.value)} // Update status
                             options={[
+                              {value: '', label: 'Select Status'},
                               { value: 'active', label: 'Active' },
                               { value: 'inactive', label: 'Inactive' },
                             ]}
