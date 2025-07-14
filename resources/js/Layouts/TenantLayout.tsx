@@ -32,10 +32,10 @@ export default function TenantLayout({ title, children }: MainLayoutProps) {
              * [Read more](https://inertiajs.com/pages#scroll-regions)
              */}
             <div
-              className="w-full px-4 py-8 overflow-hidden bg-white overflow-y-auto md:p-2"
+              className="w-full px-2 py-2 overflow-hidden bg-white overflow-y-auto md:p-2"
               scroll-region="true"
             >
-              <FlashMessages />
+              <div className="pl-6 pt-6"><FlashMessages /></div>
               <div className="p-6">
                 {children}
               </div>

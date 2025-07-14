@@ -15,14 +15,13 @@ class DepartmentController extends Controller
         $departments = Department::paginate(10);
 
         return Inertia::render('TenantPages/Department/Index', [
-            'departments' => $departments,
+            'departments' => $departments->toArray(),
         ]);
     }
 
     public function create(Request $request)
     {
         return Inertia::render('TenantPages/Department/Create', [
-            'banks' => Bank::all(),
         ]);
 
     }
@@ -48,7 +47,6 @@ class DepartmentController extends Controller
 
         return Inertia::render('TenantPages/Department/Edit', [
             'department' => $department,
-            'banks' => Bank::all(),
         ]);
     }
 

@@ -35,15 +35,15 @@ class AccountController extends Controller
             return $account;
         });
         return Inertia::render('TenantPages/Accounts/Index', [
-            'accounts' => $accounts,
+            'accounts' => $accounts->toArray(),
         ]);
     }
 
     public function create(): Response
     {
-        $banks = Bank::all()->toArray();
+        $banks = Bank::select('id', 'bank_name')->get();
         return Inertia::render('TenantPages/Accounts/Create', [
-            'banks' => $banks,
+            'banks' => $banks->toArray(),
         ]);
     }
 
@@ -65,11 +65,11 @@ class AccountController extends Controller
     }
     public function edit(Account $account): Response
     {
-        $banks = Bank::all()->toArray();
+        $banks = Bank::select('id', 'bank_name')->get();
         $account->load('bank');
         return Inertia::render('TenantPages/Accounts/Edit', [
-            'account' => $account,
-            'banks' => $banks,
+            'account' => $account->toArray(),
+            'banks' => $banks->toArray(),
         ]);
     }
     public function update(AccountRequest $request, Account $account, StoreOrUpdateAccountService $action)
@@ -96,8 +96,8 @@ class AccountController extends Controller
         $financial_years = FinancialYear::all();
 
         return Inertia::render('TenantPages/Accounts/AddOpeningBalance', [
-            'account' => $account,
-            'financial_years' => $financial_years,
+            'account' => $account->toArray(),
+            'financial_years' => $financial_years->toArray(),
         ]);
     }
 

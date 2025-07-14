@@ -18,15 +18,15 @@ export default function Alert({
   onClose
 }: Alert) {
   const color = {
-    success: 'green',
+    success: 'white',
     error: 'red',
     warning: 'yellow'
   }[variant || 'success'];
 
   const backGroundColor = {
-    success: 'bg-green-500 text-white',
-    error: 'bg-red-500 text-white',
-    warning: 'bg-yellow-500 text-yellow-800'
+    success: 'bg-green-700 text-white',
+    error: 'bg-red-700 text-white',
+    warning: 'bg-yellow-700 text-white'
   }[variant || 'success'];
 
   const iconComponent = {
@@ -37,11 +37,11 @@ export default function Alert({
 
   return (
     <div
-      className={`${backGroundColor} px-4 mb-8 flex items-center justify-between rounded max-w-3xl`}
+      className={`${backGroundColor} px-1 mb-2 flex items-center justify-between rounded max-w-4xl`}
     >
       <div className="flex items-center space-x-2">
         {icon || iconComponent}
-        <div className="py-4 text-sm font-medium">{message}</div>
+        <div className="py-2 text-sm font-medium">{message}</div>
       </div>
       {action}
       {onClose && <CloseButton onClick={onClose} color={color} />}

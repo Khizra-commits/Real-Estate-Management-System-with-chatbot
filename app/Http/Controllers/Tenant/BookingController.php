@@ -26,6 +26,7 @@ class BookingController extends Controller
                 ->where('status', '!=', 'cancelled')
                 ->latest()
                 ->paginate(10)
+                ->toArray(),
         ]);
     }
 

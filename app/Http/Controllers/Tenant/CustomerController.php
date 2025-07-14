@@ -37,8 +37,8 @@ class CustomerController extends Controller
     public function create(): Response
     {
         //fetch designations and  department to fill dropdown
-        $designations = Designation::all();
-        $departments = Department::all();
+        $designations = Designation::select('id', 'title')->get();
+        $departments = Department::select('id', 'name')->get();
         return Inertia::render('TenantPages/Customer/Create', [
             'designations' => $designations,
             'departments' => $departments,

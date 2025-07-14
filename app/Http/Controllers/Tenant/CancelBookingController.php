@@ -17,6 +17,7 @@ class CancelBookingController extends Controller
             'cancelBookings' => CancelBooking::with(['booking.plot', 'booking.customer'])
                 ->latest()
                 ->paginate(10)
+                ->toArray(),
         ]);
     }
 
