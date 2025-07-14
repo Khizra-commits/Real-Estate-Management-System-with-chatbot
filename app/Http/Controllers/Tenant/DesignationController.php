@@ -10,7 +10,10 @@ class DesignationController extends Controller
 {
     public function index(Request $request)
     {
-        $designations = Designation::paginate(10);
+        $designations = Designation::select('id', 'title')
+            ->orderBy('title')
+            ->paginate(10)
+            ->toArray();
 
         return inertia('TenantPages/Designation/Index', [
             'designations' => $designations,
@@ -39,7 +42,7 @@ class DesignationController extends Controller
     {
         $designation = Designation::findOrFail($id);
         return inertia('TenantPages/Designation/Edit', [
-            'designation' => $designation,
+            'designation' => $designation->toArray(),
         ]);
     }
 

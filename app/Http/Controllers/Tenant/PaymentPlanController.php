@@ -24,7 +24,7 @@ class PaymentPlanController extends Controller
             ->paginate(10);
 
         return Inertia::render('TenantPages/PaymentPlan/Index', [
-            'payment_plans' => $paymentPlans
+            'payment_plans' => $paymentPlans->toArray()
         ]);
     }
 
@@ -37,7 +37,7 @@ class PaymentPlanController extends Controller
             ->get();
 
         return Inertia::render('TenantPages/PaymentPlan/Create', [
-            'bookings' => $bookings
+            'bookings' => $bookings->toArray()
         ]);
     }
 
@@ -53,7 +53,7 @@ class PaymentPlanController extends Controller
     {
         $paymentPlan->load(['booking.customer', 'installments']);
         return Inertia::render('TenantPages/PaymentPlan/Installments', [
-            'payment_plan' => $paymentPlan
+            'payment_plan' => $paymentPlan->toArray(),
         ]);
     }
 
@@ -74,8 +74,8 @@ class PaymentPlanController extends Controller
         $plot = $booking->plot;
         $projectName = $plot->project->name;
         $blockName = $plot->block->name;
-        $accounts = Account::all();
-        $banks = CustomerBank::all();
+        $accounts = Account::all()->toArray();
+        $banks = CustomerBank::all()->toArray();
 
         return Inertia::render('TenantPages/PaymentPlan/Payment', [
             'installment' => $installment,

@@ -17,6 +17,7 @@ class TransferBookingController extends Controller
             'transferBookings' => TransferBooking::with(['booking.plot', 'booking.customer'])
                 ->latest()
                 ->paginate(10)
+                ->toArray()
         ]);
     }
 

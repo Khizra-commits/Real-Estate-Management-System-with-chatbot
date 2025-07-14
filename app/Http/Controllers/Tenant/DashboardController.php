@@ -17,18 +17,33 @@ class DashboardController extends Controller
      */
     public function index(): Response
     {
+        $plotCounts = Plot::selectRaw("
+        COUNT(*) as total,
+        COUNT(*) FILTER (WHERE status = true) as sold,
+        COUNT(*) FILTER (WHERE status = false) as unsold
+        ")->first();
+        $bookingCounts = Booking::selectRaw("
+            COUNT(*) as total,
+            COUNT(*) FILTER (WHERE status = 'approved') as approved,
+            COUNT(*) FILTER (WHERE status = 'unapproved') as unapproved,
+            COUNT(*) FILTER (WHERE status = 'cancelled') as cancelled
+        ")->first();
+        $pendingVoucherCount = Transaction::where('status', 'pending')->count();
+
         return Inertia::render('TenantPages/Dashboard',[
             'stats' => [
-                'totalPlots' => Plot::count(),
+                'totalPlots' => $plotCounts->total,
+                'soldPlots' => $plotCounts->sold,
+                'unsoldPlots' => $plotCounts->unsold,
                 'totalBlocks' => Block::count(),
-                'soldPlots' => Plot::where('status', true)->count(),
-                'unsoldPlots' => Plot::where('status', false)->count(),
-                'totalBookings' => Booking::count(),
-                'approvedBookings' => Booking::where('status', 'approved')->count(),
-                'unapprovedBookings' => Booking::where('status', 'unapproved')->count(),
-                'cancelledBookings' => Booking::where('status', 'cancelled')->count(),
-                'plotBookings' => Booking::count(),
-                'pendingVouchers' => Transaction::where('status', 'pending')->count(),
+
+                'totalBookings' => $bookingCounts->total,
+                'approvedBookings' => $bookingCounts->approved,
+                'unapprovedBookings' => $bookingCounts->unapproved,
+                'cancelledBookings' => $bookingCounts->cancelled,
+                'plotBookings' => $bookingCounts->total,
+
+                'pendingVouchers' => $pendingVoucherCount,
             ]
         ]);
     }
