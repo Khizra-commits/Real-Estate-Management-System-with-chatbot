@@ -104,7 +104,6 @@ class UsersController extends Controller
 
     public function edit(User $user): Response
     {
-        dd($user);
         $designations = Designation::select('id', 'title')->get()->toArray();
         $departments = Department::select('id', 'name')->get()->toArray();
         $user = new UserResource($user->load('details'));

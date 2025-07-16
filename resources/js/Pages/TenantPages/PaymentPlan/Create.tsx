@@ -1,4 +1,4 @@
-import { useForm, usePage } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import MainLayout from '@/Layouts/TenantLayout';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import TextInput from '@/Components/Form/TextInput';
@@ -78,12 +78,20 @@ const Create = () => {
     return (
         <div>
             <div>
-                <h1 className="mb-6 text-xl font-bold">Create Payments Plans</h1>
+                <h1 className="mb-6 text-xl font-bold">
+                  <Link
+                      href={route('payment-plans')}
+                      className="text-[#0082BE] hover:text-[#0076A8]"
+                  >
+                      Payments Plans
+                  </Link>
+                  <span className="font-medium text-indigo-600"> /</span> Create
+                </h1>
             </div>
 
-            <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
+            <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
                 <form onSubmit={submit}>
-                    <div className="grid gap-6 p-6 lg:grid-cols-2">
+                    <div className="grid gap-2 p-6 lg:grid-cols-3">
                         <FieldGroup
                             label="Booking *"
                             name="booking_id"
@@ -198,7 +206,7 @@ const Create = () => {
                         </FieldGroup>
                     </div>
 
-                    <div className="flex items-center justify-end px-6 py-4 bg-gray-50 border-t border-gray-200">
+                    <div className="flex items-center justify-end px-6 py-2 bg-gray-50 border-t border-gray-200">
                         <LoadingButton
                             loading={processing}
                             type="submit"

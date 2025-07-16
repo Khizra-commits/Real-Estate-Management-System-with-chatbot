@@ -4,10 +4,11 @@ import LoadingButton from '@/Components/Button/LoadingButton';
 import TextInput from '@/Components/Form/TextInput';
 import SelectInput from '@/Components/Form/SelectInput';
 import FieldGroup from '@/Components/Form/FieldGroup';
-import React, { useState, useEffect } from 'react';  // Make sure to import useState
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Plus } from "lucide-react";
 import { toWords } from 'number-to-words';
+import { CheckboxInput } from '@/Components/Form/CheckboxInput';
 
 // Your component code here...
 interface Project {
@@ -175,26 +176,24 @@ const Create = () => {
       });
     };
 
-
-
     return (
         <div>
             <div>
                 <h1 className="mb-6 text-xl font-bold">
                     <Link
                         href={route('bookings')}
-                        className="text-[#00648E] hover:text-[#0076A8]"
+                        className="text-[#0082BE] hover:text-[#0076A8]"
                     >
                         Bookings
                     </Link>
                     <span className="font-medium text-indigo-600"> /</span> Create
                 </h1>
             </div>
-            <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
+            <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
                 <form onSubmit={submit}>
-                    <div className="grid gap-6 p-6 lg:grid-cols-3">
+                    <div className="grid gap-2 p-6 lg:grid-cols-3">
                         <div className="col-span-3">
-                            <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Plot Information</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Plot Information</h2>
                         </div>
 
                         <FieldGroup label="Project *" name="project_id" error={errors.project_id}>
@@ -258,7 +257,7 @@ const Create = () => {
                         </FieldGroup>
 
                         <div className="col-span-3">
-                            <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Customer Information</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE] pt-2">Customer Information</h2>
                         </div>
 
                         <FieldGroup label="CNIC *" name="cnic" error={errors.cnic}>
@@ -282,40 +281,28 @@ const Create = () => {
                           )}
                         </FieldGroup>
 
+                        <div className="flex items-center gap-2">
+                          <FieldGroup label="Customer Name *" name="customer_name" error={errors.customer_id}>
+                              <TextInput
+                                name="customer_name"
+                                value={customer?.name || ''}
+                                disabled
+                                className="bg-gray-100 text-gray-700 flex-1"
+                                required
+                              />
 
-                        {/* <FieldGroup label="Customer Name *" name="customer_name">
-                          <TextInput
-                            name="customer_name"
-                            value={customer?.name || ''}
-                            disabled
-                            className="bg-gray-100 text-gray-700"
-                            required
-                          />
-                        </FieldGroup> */}
-
-                        <FieldGroup label="Customer Name *" name="customer_name" error={errors.customer_id}>
-                          <div className="flex items-center gap-2">
-                            <TextInput
-                              name="customer_name"
-                              value={customer?.name || ''}
-                              disabled
-                              className="bg-gray-100 text-gray-700 flex-1"
-                              required
-                            />
-
-                            <Link
-                              href={route('customers.create')}
-                              className="text-white bg-[#00648E] hover:bg-[#005377] rounded-full p-2 transition"
-                              title="Add New Customer"
-                            >
-                              <Plus size={18} />
-                            </Link>
-                          </div>
-                        </FieldGroup>
-
+                          </FieldGroup>
+                          <Link
+                            href={route('customers.create')}
+                            className="mt-3 text-white bg-[#0082BE] hover:bg-[#005377] rounded-full p-2 transition"
+                            title="Add New Customer"
+                          >
+                            <Plus size={15} />
+                          </Link>
+                        </div>
 
                         <div className="col-span-3">
-                            <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Booking Information</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE] pt-2">Booking Information</h2>
                         </div>
 
                         <FieldGroup
@@ -333,17 +320,38 @@ const Create = () => {
                             />
                         </FieldGroup>
 
-                        <div className="mb-4">
-                          <label className="block font-medium">Select Features</label>
-                            {plotFeatures.map(feature => (
-                              <label key={feature.id} className="flex items-center space-x-2">
-                                  <input
-                                      type="checkbox"
-                                      onChange={e => handleFeatureChange(feature,e.target.checked)}
+                        <FieldGroup
+                            label="Payment Type *"
+                            name="payment_type"
+                            error={errors.payment_type}
+                        >
+                            <SelectInput
+                                name="payment_type"
+                                value={data.payment_type}
+                                onChange={e => setData('payment_type', e.target.value)}
+                                error={errors.payment_type}
+                                required
+                                options={[
+                                    { value: '', label: 'Select payment type' },
+                                    { value: 'full_payment', label: 'Full Payment' },
+                                    { value: 'installments', label: 'Installments' }
+                                ]}
+                            />
+                        </FieldGroup>
+
+                        <div className="col-span-3 mb-5 mt-2">
+                            <FieldGroup label="Select Features" name="features">
+                              <div className="flex">
+                                {plotFeatures.map(feature => (
+                                  <CheckboxInput
+                                    key={feature.id}
+                                    name={`features[${feature.id}]`}
+                                    label={`${feature.name} (${feature.price_increase_percentage}%)`}
+                                    onChange={e => handleFeatureChange(feature, e.target.checked)}
                                   />
-                                  <span>{feature.name} ({feature.price_increase_percentage}%)</span>
-                              </label>
-                            ))}
+                                ))}
+                              </div>
+                            </FieldGroup>
                         </div>
 
                         {/* <FieldGroup label="Feature Charges" name="feature_charges" error={errors.feature_charges}>
@@ -406,42 +414,21 @@ const Create = () => {
                         </FieldGroup>
 
                         <FieldGroup
-                            label="Payment Type *"
-                            name="payment_type"
-                            error={errors.payment_type}
+                            label="Remarks"
+                            name="remarks"
+                            error={errors.remarks}
                         >
-                            <SelectInput
-                                name="payment_type"
-                                value={data.payment_type}
-                                onChange={e => setData('payment_type', e.target.value)}
-                                error={errors.payment_type}
-                                required
-                                options={[
-                                    { value: '', label: 'Select payment type' },
-                                    { value: 'full_payment', label: 'Full Payment' },
-                                    { value: 'installments', label: 'Installments' }
-                                ]}
+                            <textarea
+                                name="remarks"
+                                value={data.remarks}
+                                onChange={e => setData('remarks', e.target.value)}
+                                className="mt-1 block w-full border-gray-300 focus:border-[#0082BE] focus:ring-[#0082BE] rounded-md shadow-sm"
+                                rows={3}
                             />
                         </FieldGroup>
 
                         <div className="col-span-3">
-                            <FieldGroup
-                                label="Remarks"
-                                name="remarks"
-                                error={errors.remarks}
-                            >
-                                <textarea
-                                    name="remarks"
-                                    value={data.remarks}
-                                    onChange={e => setData('remarks', e.target.value)}
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
-                                    rows={3}
-                                />
-                            </FieldGroup>
-                        </div>
-
-                        <div className="col-span-3">
-                            <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Commissions</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE] pt-1">Commissions</h2>
                         </div>
 
                         <FieldGroup
@@ -473,7 +460,7 @@ const Create = () => {
                         </FieldGroup>
                     </div>
 
-                    <div className="flex items-center justify-end px-6 py-4 bg-gray-50 border-t border-gray-200">
+                    <div className="flex items-center justify-end px-6 py-2 bg-gray-50 border-t border-gray-200">
                         <LoadingButton
                             loading={processing}
                             type="submit"

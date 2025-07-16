@@ -44,12 +44,12 @@ const Create = () => {
                 </h1>
             </div>
 
-            <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
+            <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
                 <form onSubmit={submit}>
-                    <div className="grid gap-6 p-6 lg:grid-cols-3">
+                    <div className="grid gap-2 p-6 lg:grid-cols-3">
 
                       <div className="col-span-3">
-                          <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Add Bank</h2>
+                          <h2 className="mb-4 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Add Bank</h2>
                       </div>
 
                         <FieldGroup label="Title *" name="title">
@@ -105,7 +105,7 @@ const Create = () => {
 
                     </div>
 
-                    <div className="flex items-center justify-end px-6 py-4 bg-gray-50 border-t border-gray-200">
+                    <div className="flex items-center justify-end px-6 py-2 bg-gray-50 border-t border-gray-200">
                         <LoadingButton
                             loading={processing}
                             type="submit"
