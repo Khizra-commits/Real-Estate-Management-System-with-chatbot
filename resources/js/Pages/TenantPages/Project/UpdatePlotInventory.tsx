@@ -170,7 +170,7 @@ const UpdatePlotInventory = ({
                   id="project"
                   value={data.project}
                   onChange={(e) => setData('project', e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 >
                   <option value="">Select Project</option>
@@ -191,7 +191,7 @@ const UpdatePlotInventory = ({
                   id="block"
                   value={data.block}
                   onChange={(e) => setData('block', e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 >
                   <option value="">Select Block</option>
@@ -237,12 +237,12 @@ const UpdatePlotInventory = ({
                     value={sizeInput}
                     onChange={(e) => setSizeInput(e.target.value)}
                     placeholder="Enter size"
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   />
                   <select
                     value={sizeUnit}
                     onChange={(e) => setSizeUnit(e.target.value)}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
@@ -250,7 +250,7 @@ const UpdatePlotInventory = ({
                   <button
                     type="button"
                     onClick={handleAddSize}
-                    className="ml-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                    className="ml-2 px-4 py-2 bg-[#0082BE] text-white rounded-md hover:bg-indigo-700"
                   >
                     Add
                   </button>
@@ -283,12 +283,12 @@ const UpdatePlotInventory = ({
                     value={dimensionInput}
                     onChange={(e) => setDimensionInput(e.target.value)}
                     placeholder="Enter dimension"
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   />
                   <select
                     value={dimensionUnit}
                     onChange={(e) => setDimensionUnit(e.target.value)}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
@@ -296,7 +296,7 @@ const UpdatePlotInventory = ({
                   <button
                     type="button"
                     onClick={handleAddDimension}
-                    className="ml-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                    className="ml-2 px-4 py-2 bg-[#0082BE] text-white rounded-md hover:bg-indigo-700"
                   >
                     Add
                   </button>
@@ -333,7 +333,7 @@ const UpdatePlotInventory = ({
                   value={data.streetNo}
                   onChange={(e) => setData('streetNo', e.target.value)}
                   placeholder="Enter Street No"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.streetNo && <p className="text-sm text-red-500">{errors.streetNo}</p>}
@@ -349,7 +349,7 @@ const UpdatePlotInventory = ({
                   value={data.plotNo}
                   onChange={(e) => setData('plotNo', e.target.value)}
                   placeholder="Enter Plot No"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.plotNo && <p className="text-sm text-red-500">{errors.plotNo}</p>}
@@ -367,7 +367,7 @@ const UpdatePlotInventory = ({
                   value={data.regNo}
                   onChange={(e) => setData('regNo', e.target.value)}
                   placeholder="Enter Registration Number"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.regNo && <p className="text-sm text-red-500">{errors.regNo}</p>}
@@ -381,12 +381,12 @@ const UpdatePlotInventory = ({
                     value={priceInput}
                     onChange={(e) => setPriceInput(e.target.value)}
                     placeholder="Enter price"
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   />
                   <select
                     value={priceUnit}
                     onChange={(e) => setPriceUnit(e.target.value)}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
@@ -394,7 +394,7 @@ const UpdatePlotInventory = ({
                   <button
                     type="button"
                     onClick={handleAddPrice}
-                    className="ml-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                    className="ml-2 px-4 py-2 bg-[#0082BE] text-white rounded-md hover:bg-indigo-700"
                   >
                     Add
                   </button>
@@ -424,7 +424,7 @@ const UpdatePlotInventory = ({
               <button
                 type="submit"
                 disabled={processing}
-                className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#0082BE] hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0082BE]"
               >
                 {processing ? 'Updating...' : 'Update Plot'}
               </button>

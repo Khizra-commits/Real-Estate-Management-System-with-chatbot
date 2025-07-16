@@ -1,5 +1,5 @@
 import MainLayout from '@/Layouts/TenantLayout';
-import { useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import React from 'react';
 import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
 import LoadingButton from '@/Components/Button/LoadingButton';
@@ -45,10 +45,18 @@ const Create: React.FC<CreateProps> & { layout: (page: React.ReactNode) => React
 
   return (
     <div>
-      <h1 className="mb-8 text-xl font-bold">Create Block / Sector</h1>
-      <LinkButton href={route('block.list')} className="mb-4">
-        View All Blocks
-      </LinkButton>
+      <div>
+        <h1 className="mb-6 text-xl font-bold">
+          <Link
+            href={route('block.list')}
+            className="text-[#0082BE] hover:text-[#0076A8]"
+          >
+            Blocks
+          </Link>
+          <span className="font-medium text-[#0082BE]"> /</span> Create
+        </h1>
+      </div>
+
       <div className="flex justify-left items-center">
         <div className="w-full max-w-2xl p-8 bg-white rounded-lg shadow-lg">
           <form onSubmit={handleSubmit} noValidate>
