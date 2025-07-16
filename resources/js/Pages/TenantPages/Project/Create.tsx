@@ -1,5 +1,5 @@
 import MainLayout from '@/Layouts/TenantLayout';
-import { useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import React from 'react';
 import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
 import LoadingButton from '@/Components/Button/LoadingButton';
@@ -29,10 +29,17 @@ const Create = () => {
 
   return (
     <div>
-    <h1 className="mb-8 text-xl font-bold">Create Project</h1>
-    <LinkButton href={route('project.list')} className='mb-4'>
-      View All Projects
-    </LinkButton>
+      <div>
+        <h1 className="mb-6 text-xl font-bold">
+          <Link
+            href={route('project.list')}
+            className="text-[#0082BE] hover:text-[#0076A8]"
+          >
+            Projects
+          </Link>
+          <span className="font-medium text-[#0082BE]"> /</span> Create
+        </h1>
+      </div>
     <div className="flex justify-left items-center">
     <div className="w-full max-w-2xl p-8 bg-white rounded-lg shadow-lg">
     {recentlySuccessful && (
@@ -53,7 +60,7 @@ const Create = () => {
                 value={data.name}
                 onChange={(e) => setData('name', e.target.value)}
                 placeholder="Enter Name"
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-indigo-500 sm:text-sm"
                 required
               />
               {errors.name && <p className="text-sm text-red-500">{errors.name}</p>}

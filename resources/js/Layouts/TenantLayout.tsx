@@ -35,10 +35,8 @@ export default function TenantLayout({ title, children }: MainLayoutProps) {
               className="w-full px-4 py-8 overflow-hidden bg-white overflow-y-auto md:p-2"
               scroll-region="true"
             >
-              <FlashMessages />
-              <div className="p-6">
-                {children}
-              </div>
+              <div className="ml-6"><FlashMessages /></div>
+              <div className="ml-6 mt-4">{children}</div>
             </div>
           </div>
         </div>

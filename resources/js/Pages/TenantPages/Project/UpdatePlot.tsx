@@ -1,5 +1,5 @@
 import MainLayout from '@/Layouts/TenantLayout';
-import { useForm, router } from '@inertiajs/react';
+import { useForm, router, Link } from '@inertiajs/react';
 import React, { useState, useEffect } from 'react';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
@@ -99,8 +99,17 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
 
   return (
     <div>
-      <h1 className="mb-8 text-xl font-bold">Update Plot</h1>
-      <LinkButton href={route('plot.list')} className="mb-4">View Plots</LinkButton>
+      <div>
+        <h1 className="mb-6 text-xl font-bold">
+          <Link
+            href={route('plot.list')}
+            className="text-[#0082BE] hover:text-[#0076A8]"
+          >
+            Plots
+          </Link>
+          <span className="font-medium text-[#0082BE]"> /</span> Edit
+        </h1>
+      </div>
 
       <div className="flex justify-left items-center">
         <div className="w-full p-8 bg-white rounded-lg shadow-lg">
@@ -113,7 +122,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                 <select
                   value={data.project_id.toString()}
                   onChange={handleProjectChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-[#0082BE] focus:border-[#0082BE] sm:text-sm"
                   required
                 >
                   <option value="" disabled>Select Project</option>
@@ -129,7 +138,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                 <select
                   value={data.block_id.toString()}
                   onChange={(e) => setData('block_id', e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-[#0082BE] focus:border-[#0082BE] sm:text-sm"
                   required
                   disabled={!isProjectSelected}
                 >
@@ -177,7 +186,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                       value={data.marla_quantity}
                       onChange={(e) => setData('marla_quantity', e.target.value)}
                       placeholder="e.g. 5 (marla)"
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                       required
                     />
                   ) : (
@@ -186,7 +195,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                       value={data.size}
                       onChange={(e) => setData('size', e.target.value)}
                       placeholder={`Enter size in ${data.unit}`}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                       required
                     />
                   )}
@@ -201,7 +210,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                         setData('marla_quantity', '');
                       }
                     }}
-                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
@@ -218,7 +227,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                     value={data.dimension}
                     onChange={(e) => setData('dimension', e.target.value)}
                     placeholder="e.g. 20x40"
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                     required
                   />
                   <select
@@ -244,7 +253,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                     value={data.price}
                     onChange={(e) => setData('price', e.target.value)}
                     placeholder="Enter price"
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                     required
                   />
                   <select
@@ -267,7 +276,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                   value={data.reg_number}
                   onChange={(e) => setData('reg_number', e.target.value)}
                   placeholder="Enter Registration Number"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.reg_number && <p className="text-sm text-red-500">{errors.reg_number}</p>}
@@ -283,7 +292,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                   value={data.street_number}
                   onChange={(e) => setData('street_number', e.target.value)}
                   placeholder="Enter Street No"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.street_number && <p className="text-sm text-red-500">{errors.street_number}</p>}
@@ -296,7 +305,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
                   value={data.plot_number}
                   onChange={(e) => setData('plot_number', e.target.value)}
                   placeholder="Enter Plot No"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.plot_number && <p className="text-sm text-red-500">{errors.plot_number}</p>}

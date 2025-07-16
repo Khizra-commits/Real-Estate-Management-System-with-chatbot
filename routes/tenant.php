@@ -119,9 +119,9 @@ Route::middleware([
         Route::delete('/delete_plot/{id}', [ProjectController::class, 'delete_plot'])->name('delete.plot')->middleware('permission:delete plot');
 
         Route::get('/plot_inventory/{id}', [ProjectController::class, 'view_plot_inventory'])->name('plot_inventory.view')->middleware('permission:read plot inventory');
-        Route::get('/update_plot_inventory/{id}', [ProjectController::class, 'update_plot_inventory'])->name('plot_inventory.update')->middleware('permission:update plot inventory');
-        Route::put('/update_plot_inventory/store/{id}', [ProjectController::class, 'plot_inventory_update_store'])->name('plot_inventory_update.store')->middleware('permission:update plot inventory');
-        Route::delete('/delete_plot_inventory/{id}', [ProjectController::class, 'delete_plot_inventory'])->name('plot_inventory.delete')->middleware('permission:delete plot inventory');
+        Route::get('/update_plot_inventory/{id}', [ProjectController::class, 'update_plot_inventory'])->name('plot_inventory.update')->middleware('permission:update plot');
+        Route::put('/update_plot_inventory/store/{id}', [ProjectController::class, 'plot_inventory_update_store'])->name('plot_inventory_update.store')->middleware('permission:update plot');
+        Route::delete('/delete_plot_inventory/{id}', [ProjectController::class, 'delete_plot_inventory'])->name('plot_inventory.delete')->middleware('permission:delete plot');
 
         // Booking routes
         Route::get('bookings', [BookingController::class, 'index'])->name('bookings')->middleware('permission:read plot booking');

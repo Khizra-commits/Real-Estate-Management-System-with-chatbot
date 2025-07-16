@@ -1,5 +1,5 @@
 import MainLayout from '@/Layouts/TenantLayout';
-import { useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import React, { useState } from 'react';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
@@ -135,10 +135,17 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-xl font-bold">Create Plot</h1>
-      <LinkButton href={route('plot.list')} className='mb-4'>
-        View Plots
-      </LinkButton>
+      <div>
+        <h1 className="mb-6 text-xl font-bold">
+          <Link
+            href={route('plot.list')}
+            className="text-[#0082BE] hover:text-[#0076A8]"
+          >
+            Plots
+          </Link>
+          <span className="font-medium text-[#0082BE]"> /</span> Create
+        </h1>
+      </div>
       <div className="flex justify-left items-center">
         <div className="w-full p-8 bg-white rounded-lg shadow-lg">
           <form onSubmit={handleSubmit} noValidate>
@@ -150,7 +157,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                   id="project"
                   value={data.project}
                   onChange={handleProjectChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 >
                   <option value="" disabled>Select Project</option>
@@ -167,7 +174,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                   id="type"
                   value={data.type}
                   onChange={(e) => setData('type', e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                   disabled={!isProjectSelected}
                 >
@@ -217,7 +224,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                       value={data.marla_quantity}
                       onChange={(e) => setData('marla_quantity', e.target.value)}
                       placeholder="e.g. 5 (marla)"
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                       required
                     />
                   ) : (
@@ -226,7 +233,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                       value={data.size}
                       onChange={(e) => setData('size', e.target.value)}
                       placeholder={`Enter size in ${data.unit}`}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                       required
                     />
                   )}
@@ -242,7 +249,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                         setData('marla_quantity', '');
                       }
                     }}
-                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yrd">sq yrd</option>
@@ -263,13 +270,13 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                     value={data.dimension}
                     onChange={(e) => setData('dimension', e.target.value)}
                     placeholder="e.g. 20x40"
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                     required
                   />
                   <select
                     value={data.unit}
                     onChange={(e) => setData('unit', e.target.value)}
-                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                     disabled
                   >
                     <option value="sq ft">sq ft</option>
@@ -299,13 +306,13 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                       }
                     }}
                     placeholder="Enter price"
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                     required
                   />
                   <select
                     value={data.unit}
                     onChange={(e) => setData('unit', e.target.value)}
-                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    className="mt-1 block w-28 rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                     disabled
                   >
                     <option value="sq ft">sq ft</option>
@@ -326,7 +333,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                   value={data.RegNo}
                   onChange={(e) => setData('RegNo', e.target.value)}
                   placeholder="Enter Registration Number"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.RegNo && <p className="text-sm text-red-500">{errors.RegNo}</p>}
@@ -343,7 +350,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                   value={data.streetNo}
                   onChange={(e) => setData('streetNo', e.target.value)}
                   placeholder="Enter Street No"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.streetNo && <p className="text-sm text-red-500">{errors.streetNo}</p>}
@@ -357,7 +364,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                   value={data.plotNo}
                   onChange={(e) => setData('plotNo', e.target.value)}
                   placeholder="Enter Plot No"
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#0082BE] focus:ring-[#0082BE] sm:text-sm"
                   required
                 />
                 {errors.plotNo && <p className="text-sm text-red-500">{errors.plotNo}</p>}
