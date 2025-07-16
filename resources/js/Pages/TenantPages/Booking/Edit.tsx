@@ -7,6 +7,7 @@ import FieldGroup from '@/Components/Form/FieldGroup';
 import React, { useState, useEffect } from 'react';  // Make sure to import useState
 import axios from 'axios';
 import { toWords } from 'number-to-words';
+import { CheckboxInput } from '@/Components/Form/CheckboxInput';
 
 // Your component code here...
 interface Project {
@@ -225,11 +226,11 @@ const Edit = () => {
                     <span className="font-medium text-indigo-600"> /</span> Edit
                 </h1>
             </div>
-            <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
+            <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
                 <form onSubmit={submit}>
-                    <div className="grid gap-6 p-6 lg:grid-cols-3">
+                    <div className="grid gap-2 p-6 lg:grid-cols-3">
                         <div className="col-span-3">
-                            <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Plot Information</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Plot Information</h2>
                         </div>
 
                         <FieldGroup label="Project *" name="project_id" error={errors.project_id}>
@@ -295,7 +296,7 @@ const Edit = () => {
                         </FieldGroup>
 
                         <div className="col-span-3">
-                            <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Customer Information</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Customer Information</h2>
                         </div>
 
                         <FieldGroup label="CNIC *" name="cnic" error={errors.cnic}>
@@ -321,10 +322,10 @@ const Edit = () => {
                         </FieldGroup>
 
                         <div className="col-span-3">
-                            <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Booking Information</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Booking Information</h2>
                         </div>
 
-                        <FieldGroup
+                        {/* <FieldGroup
                             label="Registry *"
                             name="registry"
                             error={errors.registry}
@@ -336,7 +337,7 @@ const Edit = () => {
                                 error={errors.registry}
                                 required
                             />
-                        </FieldGroup>
+                        </FieldGroup> */}
 
                         <FieldGroup
                             label="Booking Date *"
@@ -353,18 +354,42 @@ const Edit = () => {
                             />
                         </FieldGroup>
 
-                        <div className="mb-4">
-                          <label className="block font-medium">Select Features</label>
-                          {plotFeatures.map(feature => (
-                            <label key={feature.id} className="flex items-center space-x-2">
-                              <input
-                                type="checkbox"
-                                checked={selectedFeatureIds.includes(feature.id)}
-                                onChange={e => handleFeatureChange(feature.id, e.target.checked)}
-                              />
-                              <span>{feature.name} ({feature.price_increase_percentage}%)</span>
-                            </label>
-                          ))}
+                        <FieldGroup
+                            label="Payment Type *"
+                            name="payment_type"
+                            error={errors.payment_type}
+                        >
+                            <SelectInput
+                                name="payment_type"
+                                value={data.payment_type}
+                                onChange={e => setData('payment_type', e.target.value)}
+                                error={errors.payment_type}
+                                required
+                                options={[
+                                    { value: 'full_payment', label: 'Full Payment' },
+                                    { value: 'installments', label: 'Installments' }
+                                ]}
+                            >
+                                <option value="">Select payment type</option>
+                                <option value="full_payment">Full Payment</option>
+                                <option value="installments">Installments</option>
+                            </SelectInput>
+                        </FieldGroup>
+
+                         <div className="col-span-3 mb-5 mt-2">
+                            <FieldGroup label="Select Features" name="features">
+                              <div className="flex">
+                                {plotFeatures.map(feature => (
+                                  <CheckboxInput
+                                    key={feature.id}
+                                    name={`features[${feature.id}]`}
+                                    label={`${feature.name} (${feature.price_increase_percentage}%)`}
+                                    checked={selectedFeatureIds.includes(feature.id)}
+                                    onChange={e => handleFeatureChange(feature.id, e.target.checked)}
+                                  />
+                                ))}
+                              </div>
+                            </FieldGroup>
                         </div>
 
                         <FieldGroup
@@ -421,28 +446,6 @@ const Edit = () => {
                             </span>
                         </FieldGroup>
 
-                        <FieldGroup
-                            label="Payment Type *"
-                            name="payment_type"
-                            error={errors.payment_type}
-                        >
-                            <SelectInput
-                                name="payment_type"
-                                value={data.payment_type}
-                                onChange={e => setData('payment_type', e.target.value)}
-                                error={errors.payment_type}
-                                required
-                                options={[
-                                    { value: 'full_payment', label: 'Full Payment' },
-                                    { value: 'installments', label: 'Installments' }
-                                ]}
-                            >
-                                <option value="">Select payment type</option>
-                                <option value="full_payment">Full Payment</option>
-                                <option value="installments">Installments</option>
-                            </SelectInput>
-                        </FieldGroup>
-
                         <div className="col-span-3">
                             <FieldGroup
                                 label="Remarks"
@@ -460,7 +463,7 @@ const Edit = () => {
                         </div>
 
                         <div className="col-span-3">
-                            <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Commissions</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Commissions</h2>
                         </div>
 
                         <FieldGroup
@@ -492,7 +495,7 @@ const Edit = () => {
                         </FieldGroup>
                     </div>
 
-                    <div className="flex items-center justify-end px-6 py-4 bg-gray-50 border-t border-gray-200">
+                    <div className="flex items-center justify-end px-6 py-2 bg-gray-50 border-t border-gray-200">
                         <LoadingButton
                             loading={processing}
                             type="submit"

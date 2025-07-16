@@ -11,7 +11,7 @@ export function CheckboxInput({ label, name, ...props }: CheckboxInputProps) {
         id={name}
         name={name}
         type="checkbox"
-        className="mr-2 form-checkbox rounded text-[#00648E] focus:ring-[#00648E]"
+        className="mr-2 form-checkbox rounded text-[#0082BE] focus:ring-[#0082BE]"
         {...props}
       />
       <span className="text-sm">{label}</span>

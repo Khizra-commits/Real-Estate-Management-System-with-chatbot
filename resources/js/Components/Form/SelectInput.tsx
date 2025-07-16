@@ -17,7 +17,7 @@ export default function SelectInput({
       id={name}
       name={name}
       {...props}
-      className={`form-select w-full focus:outline-none focus:ring-1 focus:ring-indigo-400 focus:border-indigo-400 border-gray-300 rounded ${
+      className={`form-select w-full focus:outline-none focus:ring-1 focus:ring-[#0082BE] focus:border-[#0082BE] border-gray-300 rounded ${
         error ? 'border-red-400 focus:border-red-400 focus:ring-red-400' : ''
       }`}
     >

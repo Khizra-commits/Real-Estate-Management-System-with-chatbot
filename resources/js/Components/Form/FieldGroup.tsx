@@ -18,17 +18,19 @@ export default function FieldGroup({
 
 
   return (
-    <div className={className}>
+    <div className={`mb-3 space-y-1 ${className}`}>
       <label
         htmlFor={name}
-        className="block text-sm font-medium text-gray-700"
+        className="block text-sm font-sm text-gray-700"
       >
         {labelText}
         {isRequired && <span className="text-red-500 ml-1">*</span>}
       </label>
-      <div className="mt-1">{children}</div>
+      <div className="[&>*:not(span):not(label):not(div)]:text-xs [&>*:not(span):not(label):not(div)]:py-1 [&>*:not(span):not(label):not(div)]:h-8 [&>*:not(span):not(label):not(div)]:rounded-md [&>*:not(span):not(label):not(div)]:border [&>*:not(span):not(label):not(div)]:border-gray-300 [&>*:not(span):not(label):not(div)]:focus:ring-1 [&>*:not(span):not(label):not(div)]:focus:ring-blue-400">
+        {children}
+      </div>
       {error && (
-        <div className="mt-1 text-sm text-red-600">{error}</div>
+        <div className="text-sm text-red-600">{error}</div>
       )}
     </div>
   );

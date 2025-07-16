@@ -119,19 +119,19 @@ const Create = () => {
         <h1 className="mb-6 text-xl font-bold">
           <Link
             href={route('customers')}
-            className="text-indigo-600 hover:text-indigo-700"
+            className="text-[#0082BE] hover:text-[#0076A8]"
           >
             Customers
           </Link>
           <span className="font-medium text-indigo-600"> /</span> Create
         </h1>
       </div>
-      <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
+      <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
         <form onSubmit={handleSubmit} encType='multipart/form-data'>
-          <div className="grid gap-6 p-6 lg:grid-cols-3">
+          <div className="grid gap-2 p-6 lg:grid-cols-3">
             {/* Basic Information Section */}
             <div className="col-span-3">
-              <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Basic Information</h2>
+              <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Basic Information</h2>
             </div>
 
             <FieldGroup
@@ -213,7 +213,7 @@ const Create = () => {
 
             {/* Personal Details Section */}
             <div className="col-span-3">
-              <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Personal Details</h2>
+              <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Personal Details</h2>
             </div>
 
             <FieldGroup
@@ -405,7 +405,7 @@ const Create = () => {
               />
             </FieldGroup>
           </div>
-          <div className="flex items-center justify-end px-6 py-4 bg-gray-50 border-t border-gray-200">
+          <div className="flex items-center justify-end px-6 py-2 bg-gray-50 border-t border-gray-200">
             <LoadingButton
               loading={processing}
               type="submit"
