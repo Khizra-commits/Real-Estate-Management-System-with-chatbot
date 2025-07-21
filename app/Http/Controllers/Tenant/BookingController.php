@@ -98,7 +98,7 @@ class BookingController extends Controller
 
     public function application_form($id)
     {
-        $booking = Booking::with(['customer', 'plot'])->findOrFail($id);
+        $booking = Booking::with(['customer.details', 'plot'])->findOrFail($id);
         // return view('pdf.application_form', compact('booking'));
         $pdf = Pdf::loadView('pdf.application_form', compact('booking'));
         return $pdf->stream('application_form_' . $booking->id . '.pdf');
