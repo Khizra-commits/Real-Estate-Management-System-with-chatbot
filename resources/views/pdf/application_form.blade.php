@@ -284,7 +284,7 @@
 
     <div class="row clear margin">
         <div class="col margin" style="width: 50%; float:left">
-            <label>Serial No <input style="width: 50%" value="" type="text"></label>
+            <label>Serial No <input style="width: 50%" value="{{$booking->id}}" type="text"></label>
         </div>
 
         <div class="col margin" style="width: 50%; float:left">
@@ -300,28 +300,28 @@
 
     <div class="row clear margin">
       <div class="col margin" style="width: 100%">
-            <label>Father's/ Husband Name <input style="width:59%" value="{{ucwords($booking->customer->father_name)}}" type="text"></label>
+            <label>Father's/ Husband Name <input style="width:59%" value="{{ucwords($booking->customer->details->father_name)}}" type="text"></label>
         </div>
     </div>
 
     <div class="row clear margin">
       <div class="col margin" style="width: 60%">
-        <label>CNIC No. <input style="width: 82%" value="{{$booking->customer->cnic}}" type="text"></label>
+        <label>CNIC No. <input style="width: 82%" value="{{$booking->customer->details->cnic_no}}" type="text"></label>
       </div>
       <div class="col margin" style="width: 40%">
-        <label>Profession <input style="width: 60%" value="{{$booking->customer->occupation}}" type="text"></label>
+        <label>Profession <input style="width: 60%" value="{{$booking->customer->details->designation->title}}" type="text"></label>
       </div>
     </div>
 
     <div class="row clear margin">
        <div class="col margin" style="width: 100%">
-            <label>Present Postal Address: <input style="width: 78%" value="{{$booking->customer->temp_address}}" rows="2" type="text"></label>
+            <label>Present Postal Address: <input style="width: 78%" value="{{$booking->customer->details->temporary_address}}" rows="2" type="text"></label>
         </div>
     </div>
 
     <div class="row clear margin">
        <div class="col margin" style="width: 100%">
-            <label>Permanent Address: <input style="width: 82%" value="{{$booking->customer->permanent_address}}" rows="2" type="text"></label>
+            <label>Permanent Address: <input style="width: 82%" value="{{$booking->customer->details->permanent_address}}" rows="2" type="text"></label>
         </div>
     </div>
 
@@ -333,7 +333,7 @@
 
     <div class="row clear margin">
         <div class="col margin" style="width: 50%">
-            <label>Cell No. <input style="width: 77%" value="{{$booking->customer->contact}}" type="text"></label>
+            <label>Cell No. <input style="width: 77%" value="{{$booking->customer->details->contact_no}}" type="text"></label>
         </div>
        <div class="col margin" style="width: 70%;margin-left:-7%">
             <label>Email <input style="width: 64.5%" value="{{$booking->customer->email}}" type="text"></label>
@@ -423,16 +423,16 @@
            <label>Name of Bank: <input style="width: 70%" value="" type="text"></label>
         </div>
         <div class="col margin" style="width: 40%">
-            <label>Amount: <input style="width: 50%" value="{{$booking->customer->agreed_amount}}" type="text"></label>
+            <label>Amount: <input style="width: 50%" value="{{$booking->agreed_amount}}" type="text"></label>
         </div>
     </div>
 
     <div class="row clear margin">
         <div class="col " style="width: 65%">
-            <label> Pay Orders/Bank Draft # <input style="width: 65%" value="{{$booking->customer->contact}}" type="text"></label>
+            <label> Pay Orders/Bank Draft # <input style="width: 65%" value="{{$booking->customer->contact_no}}" type="text"></label>
         </div>
         <div class="col " style="width: 30%; margin: 0; padding: 0;">
-          <label>Dated: <input style="width: 40%" value="{{ \Carbon\Carbon::parse($booking->booking_date)->format('Y-m-d') }}" type="text"></label>
+          <label>Dated: <input style="width: 40%" value="{{ \Carbon\Carbon::parse($booking->created_at)->format('Y-m-d') }}" type="text"></label>
         </div>
     </div>
     <div class="row clear margin" style="font-size:13px; margin-top: 2%;margin-left: 8%; margin-right: 30%; margin-bottom: 2%;">

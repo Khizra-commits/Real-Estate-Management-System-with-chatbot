@@ -24,7 +24,9 @@ class UserDetail extends Model
         'nationality',
         'passport_no',
         'occupation',
-        'cnic'
+        'cnic',
+        'designation_id',
+        'department_id',
     ];
 
     protected $casts = [
@@ -34,5 +36,15 @@ class UserDetail extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function designation()
+    {
+        return $this->belongsTo(Designation::class);
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
     }
 }
