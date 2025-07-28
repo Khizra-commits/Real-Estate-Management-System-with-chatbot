@@ -183,6 +183,8 @@ Route::middleware([
 
         //Voucher routes
         Route::get('vouchers', [VoucherController::class, 'index'])->name('vouchers')->middleware('permission:read voucher');
+        Route::get('vouchers/create', [VoucherController::class, 'create'])->name('vouchers.create');
+        Route::post('vouchers', [VoucherController::class, 'store'])->name('vouchers.store');
         Route::post('vouchers/{voucher}/approve', [VoucherController::class, 'approve'])->name('vouchers.approve')->middleware('permission:approve voucher');
         Route::post('vouchers/{voucher}/deny', [VoucherController::class, 'deny'])->name('vouchers.deny')->middleware('permission:deny voucher');
         Route::get('vouchers/{voucher}', [VoucherController::class, 'show'])->name('vouchers.show')->middleware('permission:read voucher');

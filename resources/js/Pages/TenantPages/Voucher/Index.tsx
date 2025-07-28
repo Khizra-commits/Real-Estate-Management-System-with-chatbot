@@ -6,6 +6,7 @@ import Table from '@/Components/Table/Table';
 import { Eye, Pencil, Trash2, X, Check } from 'lucide-react';
 import ConfirmationDialog from '@/Components/Dialog/ConfirmationDialog';
 import { useState } from 'react';
+import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
 
 interface Props {
   vouchers: {
@@ -54,9 +55,9 @@ const Index = () => {
             <h1 className="mb-8 text-xl font-bold">Vouchers</h1>
             <div className="flex items-center justify-between mb-6">
                 <FilterBar />
-                {/* <LinkButton href={route('vouchers.create')} className="ml-4">
-                Create Voucher
-                </LinkButton> */}
+                <LinkButton href={route('vouchers.create')} className="ml-4">
+                  Create Voucher
+                </LinkButton>
             </div>
             <Table
                 columns={[
