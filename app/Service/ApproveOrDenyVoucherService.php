@@ -67,8 +67,6 @@ class ApproveOrDenyVoucherService
             $transaction->updated_at = now();
             $transaction->save();
 
-            // dd($transaction->payment);
-
             $journals = Journal::where('transaction_id', $transaction->id)->get();
             foreach ($journals as $journal) {
                 $journal->delete();
@@ -92,15 +90,14 @@ class ApproveOrDenyVoucherService
             }
 
             $installmentId = $payment->installment_id;
-            if (!$installmentId) {
-                throw new Exception('Installment ID not found in payment.');
-            }
-            $installment = PaymentInstallment::find($installmentId);
-            if ($installment) {
-                $installment->status = 'rejected';
-                $installment->save();
-            } else {
-                throw new Exception('Installment not found for this payment.');
+            if ($installmentId) {
+                $installment = PaymentInstallment::find($installmentId);
+                if ($installment) {
+                    $installment->status = 'rejected';
+                    $installment->save();
+                } else {
+                    throw new Exception('Installment not found for this payment.');
+                }
             }
         });
     }
