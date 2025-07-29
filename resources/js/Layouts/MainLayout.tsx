@@ -20,7 +20,7 @@ export default function MainLayout({ title, children }: MainLayoutProps) {
             <BottomHeader />
           </div>
           <div className="flex flex-grow overflow-hidden">
-            <MainMenu className="flex-shrink-0 hidden w-56 p-8 overflow-y-auto bg-white md:block shadow-lg border border-gray-200 " />
+            <MainMenu className="flex-shrink-0 hidden w-58 p-8 pr-10 overflow-y-auto bg-white md:block shadow-lg border border-gray-200 " />
             {/**
              * We need to scroll the content of the page, not the whole page.
              * So we need to add `scroll-region="true"` to the div below.
@@ -28,11 +28,11 @@ export default function MainLayout({ title, children }: MainLayoutProps) {
              * [Read more](https://inertiajs.com/pages#scroll-regions)
              */}
             <div
-              className="w-full px-4 py-8 overflow-hidden bg-white overflow-y-auto md:p-12"
+              className="w-full px-4 py-8 overflow-hidden bg-white overflow-y-auto md:p-2"
               scroll-region="true"
             >
-              <FlashMessages />
-              {children}
+              <div className="ml-6"><FlashMessages /></div>
+              <div className="ml-6 mt-4 mr-6">{children}</div>
             </div>
           </div>
         </div>

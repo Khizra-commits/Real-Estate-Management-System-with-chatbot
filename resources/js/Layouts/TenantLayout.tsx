@@ -36,7 +36,7 @@ export default function TenantLayout({ title, children }: MainLayoutProps) {
               scroll-region="true"
             >
               <div className="ml-6"><FlashMessages /></div>
-              <div className="ml-6 mt-4">{children}</div>
+              <div className="ml-6 mt-4 mr-6">{children}</div>
             </div>
           </div>
         </div>

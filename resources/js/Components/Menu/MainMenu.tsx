@@ -1,4 +1,4 @@
-import MainMenuItem from '@/Components/Menu/MainMenuItem';
+import MainMenuItem from '@/Components/TenantComponents/Manu/MainMenuItem';
 import { Building, CircleGauge, Printer, Users } from 'lucide-react';
 
 interface MainMenuProps {

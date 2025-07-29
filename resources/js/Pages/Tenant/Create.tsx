@@ -1,3 +1,7 @@
+import LoadingButton from '@/Components/Button/LoadingButton';
+import { CheckboxInput } from '@/Components/Form/CheckboxInput';
+import FieldGroup from '@/Components/Form/FieldGroup';
+import TextInput from '@/Components/Form/TextInput';
 import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
 import MainLayout from '@/Layouts/MainLayout';
 import { useForm, Link } from '@inertiajs/react';
@@ -35,26 +39,19 @@ const Create = ({ modules }: { modules: Module[] }) => {
     });
   };
 
-  const handleModuleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { value, checked } = e.target;
-    if (checked) {
-      setData('modules', [...data.modules, value]);
-    } else {
-      setData(
-        'modules',
-        data.modules.filter((module) => module !== value)
-      );
-    }
-    if (data.modules.length === 0) {
-      setClientErrors({ modules: 'Please select at least one module.' });
-      return;
-    }
+  const handleModuleChange = (module, checked) => {
+    const moduleId = module.id.toString();
+    const updatedModules = checked
+      ? [...data.modules, moduleId]
+      : data.modules.filter(id => id !== moduleId);
+
+    setData('modules', updatedModules);
   };
 
   return (
     <div>
       <div>
-          <h1 className="mb-6 text-2xl font-bold">
+          <h1 className="mb-6 text-xl font-bold">
               <Link
                   href={route('tenants')}
                   className="text-[#00648E] hover:text-[#0076A8]"
@@ -64,55 +61,55 @@ const Create = ({ modules }: { modules: Module[] }) => {
               <span className="font-medium text-indigo-600"> /</span> Create
           </h1>
       </div>
-      <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700">Name</label>
-            <input
-              type="text"
-              id="name"
-              value={data.name}
-              onChange={(e) => setData('name', e.target.value)}
-              placeholder="Enter Name"
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-              required
-            />
-            {errors.name && <p className="text-sm text-red-500">{errors.name}</p>}
-          </div>
+      <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
+        <form onSubmit={handleSubmit}>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700">Allow Modules</label>
-            <div className="mt-3 flex flex-wrap gap-4">
-              {modules.map((module) => (
-                <div key={module.id} className="flex items-center">
-                  <input
-                    type="checkbox"
-                    id={`module-${module.id}`}
-                    value={module.id.toString()}
-                    checked={data.modules.includes(module.id.toString())}
-                    onChange={handleModuleChange}
-                    className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
-                  />
-                  <label htmlFor={`module-${module.id}`} className="ml-2 text-sm text-gray-700">
-                    {module.name}
-                  </label>
-                </div>
-              ))}
+          <div className="grid gap-5 p-6 lg:grid-cols-2">
+            <div className="col-span-3">
+                <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Add Tenant</h2>
             </div>
-            {errors.modules && <p className="text-sm text-red-500">{errors.modules}</p>}
-          </div>
-        </div>
 
-        <div className="flex justify-start mt-6">
-          <button
-            type="submit"
-            disabled={processing}
-            className="btn-indigo"
-          >
-            {processing ? 'Creating...' : 'Create Tenant'}
-          </button>
-        </div>
-      </form>
+            <FieldGroup label="Name *" name="name">
+              <TextInput
+                name="name"
+                required
+                value={data.name}
+                onChange={(e) => setData('name', e.target.value)}
+                placeholder="Enter Name"
+              />
+              {errors.name && <p className="text-sm text-red-500">{errors.name}</p>}
+            </FieldGroup>
+
+
+            <FieldGroup label="Select Modules *" name="modules">
+              <div className="flex flex-wrap gap-2">
+                {modules.map((module) => (
+                  <CheckboxInput
+                    key={module.id}
+                    name={`modules[${module.id}]`}
+                    label={module.name}
+                    checked={data.modules.includes(module.id.toString())}
+                    onChange={(e) => handleModuleChange(module, e.target.checked)}
+                  />
+                ))}
+              </div>
+              {errors.modules && <p className="text-sm text-red-500">{errors.modules}</p>}
+            </FieldGroup>
+
+          </div>
+
+          <div className="flex items-center justify-end px-6 py-2 bg-gray-50 border-t border-gray-200">
+              <LoadingButton
+                  loading={processing}
+                  type="submit"
+                  className="btn-indigo"
+              >
+                  Create Tenant
+              </LoadingButton>
+          </div>
+
+        </form>
+      </div>
     </div>
   );
 };
