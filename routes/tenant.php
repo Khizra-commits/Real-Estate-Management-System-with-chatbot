@@ -201,7 +201,8 @@ Route::middleware([
         Route::get('trial-balance-report', [ReportController::class, 'trialBalanceReport'])->name('trial-balance-report')->middleware('permission:view trial balance report');
         Route::get('profit-loss-report', [ReportController::class, 'profitLossReport'])->name('profit-loss-report')->middleware('permission:view profit loss report');
         Route::get('accounts-report', [ReportController::class, 'accountsReport'])->name('accounts-report')->middleware('permission:view accounts report');
-
+        Route::get('booking-report', [ReportController::class, 'bookingReport'])->name('booking-report');
+        Route::get('inventory-report', [ReportController::class, 'inventoryReport'])->name('inventory-report');
     });
 
 });

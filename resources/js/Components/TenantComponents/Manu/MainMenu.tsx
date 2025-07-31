@@ -286,6 +286,18 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
                 extraClasses="opacity-70"
               />
               <MainMenuItem
+                text="Bookings"
+                link="booking-report"
+                icon={<Minus size={10} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
+                text="Inventory"
+                link="inventory-report"
+                icon={<Minus size={10} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
                 text="Trial Balance"
                 link="trial-balance-report"
                 icon={<Minus size={10} />}
