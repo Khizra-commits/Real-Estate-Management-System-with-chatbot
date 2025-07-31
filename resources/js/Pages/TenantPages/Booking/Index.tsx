@@ -147,6 +147,14 @@ const Index = () => {
                                 >
                                     <Download size={18} />
                                 </a>
+                                <a
+                                    href={route('bookings.customer-summary', row.id)}
+                                    className={`text-gray-400 hover:text-gray-500"
+                                        ${row.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
+                                    title="Customer Summary"
+                                >
+                                    <Download size={18} />
+                                </a>
                                 <button
                                     onClick={() => handleDelete(row.id)}
                                     disabled={row.status === 'confirmed'}

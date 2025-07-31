@@ -13,39 +13,18 @@
 }
 
    header {
-                position: fixed;
-                top: 10px;
-                left: 0px;
-                right: 0px;
-                /*height: 50px;*/
-
-                /** Extra personal styles **/
-                /*background-color: #03a9f4;
-                color: white;*/
-              /*  text-align: center;
-                line-height: 35px;*/
+            position: fixed;
+            top: 10px;
+            left: 0px;
+            right: 0px;
             }
-
             footer {
                 position: fixed;
                 bottom: 70px;
-
-              /*  height: 50px; */
-
-                /** Extra personal styles **/
-             /*   background-color: #03a9f4;
-                color: white;
-                text-align: center;
-                line-height: 35px;*/
             }
-
             .page{
-                /*border: 1px solid #000;*/
-                /*margin-top:10%; */
                 margin-left: 2.5%;
                 margin-right: 2.5%;
-
-
             }
 
    body{
