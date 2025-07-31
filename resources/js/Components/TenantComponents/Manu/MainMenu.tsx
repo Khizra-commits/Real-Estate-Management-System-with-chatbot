@@ -280,6 +280,12 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           {isReportsOpen && (
             <div className="">
               <MainMenuItem
+                text="Accounts"
+                link="accounts-report"
+                icon={<Minus size={10} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
                 text="Trial Balance"
                 link="trial-balance-report"
                 icon={<Minus size={10} />}
@@ -288,12 +294,6 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
               <MainMenuItem
                 text="Profit & Loss"
                 link="profit-loss-report"
-                icon={<Minus size={10} />}
-                extraClasses="opacity-70"
-              />
-              <MainMenuItem
-                text="Accounts"
-                link="accounts-report"
                 icon={<Minus size={10} />}
                 extraClasses="opacity-70"
               />

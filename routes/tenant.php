@@ -132,6 +132,7 @@ Route::middleware([
         Route::put('bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update')->middleware('permission:update plot booking');
         Route::delete('bookings/{booking}', [BookingController::class, 'destroy'])->name('bookings.destroy')->middleware('permission:delete plot booking');
         Route::get('bookings/{id}/application-form', [BookingController::class, 'application_form'])->name('bookings.application-form');
+        Route::get('bookings/{id}/customer-summary', [BookingController::class, 'customerSummary'])->name('bookings.customer-summary')->middleware('permission:read plot booking');
 
         Route::get('bookings/{booking}/cancel', [BookingController::class, 'cancelBookingForm'])->name('bookings.cancel');
         Route::post('bookings/{booking}/cancel', [BookingController::class, 'cancelBooking'])->name('bookings.cancel.submit');

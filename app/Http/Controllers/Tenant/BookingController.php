@@ -104,6 +104,13 @@ class BookingController extends Controller
         return $pdf->stream('application_form_' . $booking->id . '.pdf');
     }
 
+    public function customerSummary($id)
+    {
+        $booking = Booking::with(['customer.details', 'plot'])->findOrFail($id);
+        $pdf = Pdf::loadView('pdf.customer_summary', compact('booking'));
+        return $pdf->stream('customer_summary_' . $booking->id . '.pdf');
+    }
+
     public function cancelBookingForm(Booking $booking)
     {
         $paymentPlan = $booking->paymentPlan;

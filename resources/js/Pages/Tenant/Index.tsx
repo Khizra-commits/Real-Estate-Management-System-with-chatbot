@@ -3,6 +3,7 @@ import { Link, router } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import Table from '@/Components/Table/Table';
 import { Pencil, Trash2 } from 'lucide-react';
+import LinkButton from '@/Components/TenantComponents/Manu/LinkButton';
 
 interface Tenant {
   id: string;
@@ -111,7 +112,7 @@ const Index = ({ tenants }: IndexProps) => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Tenants</h1>
+      <h1 className="mb-8 text-xl font-bold">Tenants</h1>
       <div className="flex items-center justify-between mb-6">
         <div className="flex-1 flex">
           <input
@@ -122,13 +123,10 @@ const Index = ({ tenants }: IndexProps) => {
             className="w-64 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
-        <Link
-          className="btn-indigo focus:outline-none"
-          href={route('tenants.create')}
-        >
-          <span>Create</span>
-          <span className="hidden md:inline"> Tenant</span>
-        </Link>
+        <LinkButton href={route('tenants.create')} className="ml-4">
+            Create Tenant
+        </LinkButton>
+
       </div>
 
       <Table columns={columns} rows={filteredTenants} />

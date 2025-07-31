@@ -103,7 +103,7 @@ class PaymentPlanController extends Controller
         }
     }
 
-    public function downlaodPaymentPlan(PaymentPlan $paymentPlan)
+    public function downloadPaymentPlan(PaymentPlan $paymentPlan)
     {
         $paymentPlan->load(['booking.customer','booking.plot', 'installments']);
         $pdf = Pdf::loadView('pdf.payment_plan', [

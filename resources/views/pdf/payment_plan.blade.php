@@ -45,14 +45,14 @@
             font-size: 12px;
         }
         .summary-table {
-            margin-top: 90px;
-            width: 100%;
+            margin: 90px;
+            width: 80%;
             border-collapse: collapse;
         }
         .summary-table th, .summary-table td {
             border: 1px solid #ddd;
-            padding: 10px;
-            text-align: left;
+            padding: 5px;
+            font-size: 10px;
         }
         .summary-table th {
             background-color: #f4f4f4;
