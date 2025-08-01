@@ -138,23 +138,7 @@ const Index = () => {
                                 >
                                     <Pencil size={18} />
                                 </Link>
-                                <a
-                                    href={route('bookings.application-form', row.id)} // Backend route to generate and serve the PDF
-                                    className="text-green-600 hover:text-green-800"
-                                    title="Download Application Form"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <Download size={18} />
-                                </a>
-                                <a
-                                    href={route('bookings.customer-summary', row.id)}
-                                    className={`text-gray-400 hover:text-gray-500"
-                                        ${row.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
-                                    title="Customer Summary"
-                                >
-                                    <Download size={18} />
-                                </a>
+
                                 <button
                                     onClick={() => handleDelete(row.id)}
                                     disabled={row.status === 'confirmed'}
@@ -163,14 +147,7 @@ const Index = () => {
                                 >
                                     <Trash2 size={18} />
                                 </button>
-                                <Link
-                                    href={route('bookings.transfer', row.id)}
-                                    className={`text-gray-400 hover:text-gray-500"
-                                        ${row.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
-                                    title="Transfer Booking"
-                                >
-                                    <ArrowLeftRight size={18} />
-                                </Link>
+
                             </div>
                         )
                     }
