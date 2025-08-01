@@ -107,9 +107,9 @@ class PaymentPlanController extends Controller
     {
         $paymentPlan->load(['booking.customer','booking.plot', 'installments']);
         $pdf = Pdf::loadView('pdf.payment_plan', [
-            'payment_plan' => $paymentPlan
+            'paymentPlan' => $paymentPlan
         ]);
-        return $pdf->stream('payment_plan_' . $paymentPlan->id . '.pdf');
+        return $pdf->stream('paymentPlan' . $paymentPlan->id . '.pdf');
     }
 
    public function downloadInvoiceOrReceipt(Request $request, PaymentInstallment $installment)

@@ -2,6 +2,8 @@ import { Link, usePage, useForm } from '@inertiajs/react';
 import MainLayout from '@/Layouts/TenantLayout';
 import ConfirmationDialog from '@/Components/Dialog/ConfirmationDialog';
 import { useState } from 'react';
+import { ArrowLeftRight, Download, FileDown, XCircle } from 'lucide-react';
+import Cancel from './Cancel';
 
 interface Plot {
     id: number;
@@ -97,59 +99,99 @@ const Show = () => {
                     >
                         Bookings
                     </Link>
-                    <span className="font-medium text-indigo-600"> /</span> View {booking.registry}
+                    <span className="font-medium text-[#00648E]-600"> /</span> View {booking.registry}
                 </h1>
             </div>
 
-            <div className="max-w-5xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
-                <div className="grid gap-6 p-6 lg:grid-cols-3">
+            <div className="max-w-3xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
 
-                <div className="col-span-3">
-                        <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Plot Information</h2>
+                <div className="grid gap-2 p-4 lg:grid-cols-3">
+
+                <div className="col-span-3 py-2 flex items-center justify-between">
+                    <h2 className="text-sm font-semibold text-gray-800">Plot Information</h2>
+                    <div className="flex items-center justify-between gap-3 border-gray-200">
+                        <a
+                            href={route('bookings.application-form', booking.id)} // Backend route to generate and serve the PDF
+                            className="text-[#00648E] hover:text-[#00648E]"
+                            title="Download Application Form"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <Download size={15} />
+                        </a>
+                        <a
+                            href={route('bookings.customer-summary', booking.id)}
+                            className={`text-[#00648E] hover:text-[#00648E]"
+                                ${booking.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
+                            title="Customer Summary"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <FileDown size={15} />
+                        </a>
+                        <Link
+                            href={route('bookings.cancel', booking.id)}
+                            className={`text-[#00648E] hover:text-[#00648E]"
+                                ${booking.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
+                            title="Cancel Booking"
+                        >
+                            <XCircle size={15} />
+                        </Link>
+                        <Link
+                            href={route('bookings.transfer', booking.id)}
+                            className={`text-[#00648E] hover:text-[#00648E]"
+                                ${booking.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
+                            title="Transfer Booking"
+                        >
+                            <ArrowLeftRight size={15} />
+                        </Link>
+                      </div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Plot #</label>
-                        <div className="mt-1 text-gray-900">{booking.plot.plot_number}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Plot #</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.plot.plot_number}</div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Plot Price</label>
-                        <div className="ml-2 font-medium">Rs {Number(booking.plot.total_price).toFixed(2)}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Plot Price:</label>
+                        <div className="ml-2 text-xs font-medium">Rs {Number(booking.plot.total_price).toFixed(2)}</div>
                     </div>
+
+                    <div className='col-span-3 border-b border-indigo-100 pb-2'></div>
 
                     <div className="col-span-3">
-                        <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Booking Information</h2>
+                        <h2 className="text-sm font-semibold text-gray-800">Booking Information</h2>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Registry</label>
-                        <div className="mt-1 text-gray-900">{booking.registry}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Registry:</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.registry}</div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Total Price</label>
-                        <div className="ml-2 font-medium">Rs {Number(booking.total_price).toFixed(2)}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Total Price:</label>
+                        <div className="ml-2 text-xs font-medium">Rs {Number(booking.total_price).toFixed(2)}</div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Discount</label>
-                        <div className="mt-1 text-gray-900">{booking.discount}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Discount:</label>
+                        <div className="m-2 text-xs text-gray-900">{booking.discount}</div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Agreed Amount</label>
-                        <div className="mt-1 text-gray-900">{booking.agreed_amount}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Agreed Amount:</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.agreed_amount}</div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Booking Date</label>
-                        <div className="mt-1 text-gray-900">{booking.created_at}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Booking Date:</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.created_at}</div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Status</label>
-                        <div className="mt-1">
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Status:</label>
+                        <div>
                             <span className={`px-2 py-1 rounded-full text-xs ${
                                 booking.status === 'confirmed' ? 'bg-green-100 text-green-800' :
                                 booking.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
@@ -161,73 +203,68 @@ const Show = () => {
                         </div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Payment Type</label>
-                        <div className="mt-1 text-gray-900">{booking.payment_type}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Payment Type:</label>
+                        <div className="ml-2 text-gray-900 text-xs">{booking.payment_type}</div>
                     </div>
 
-                    <div className="col-span-3">
-                        <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Customer Information</h2>
+                    <div className='col-span-3 border-b border-indigo-100 pb-2'></div>
+
+                    <div className="col-span-3 flex items-center">
+                        <h2 className="text-sm font-semibold text-gray-800">Customer Information</h2>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Customer Name</label>
-                        <div className="mt-1 text-gray-900">{booking.customer.name}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Customer Name:</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.customer.name}</div>
                     </div>
 
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Customer Cnic</label>
-                        <div className="mt-1 text-gray-900">{booking.customer.details.cnic}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Customer Cnic:</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.customer.details.cnic}</div>
                     </div>
 
                     {booking.remarks && (
                         <div className="col-span-3">
-                            <label className="mb-4 text-sm font-medium text-gray-700">Remarks</label>
-                            <div className="mt-1 text-gray-900 whitespace-pre-wrap">{booking.remarks}</div>
+                            <label className="mb-4 text-xs font-medium text-gray-700">Remarks:</label>
+                            <div className="ml-2 text-xs text-gray-900 whitespace-pre-wrap">{booking.remarks}</div>
                         </div>
                     )}
 
+                    <div className='col-span-3 border-b border-indigo-100 pb-2'></div>
+
                     <div className="col-span-3">
-                        <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b border-indigo-100 pb-2">Commissions</h2>
+                        <h2 className="text-sm font-semibold text-gray-800">Commissions</h2>
                     </div>
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Dealer Commission</label>
-                        <div className="mt-1 text-gray-900">{booking.dealer_commission}</div>
-                    </div>
-
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Sales Person Commission</label>
-                        <div className="mt-1 text-gray-900">{booking.sales_person_commission}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Dealer Commission:</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.dealer_commission}</div>
                     </div>
 
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Sales Person Commission:</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.sales_person_commission}</div>
+                    </div>
                 </div>
 
-
-                <div className="flex items-center justify-between px-6 py-4 bg-gray-50 border-t border-gray-200">
+                <div className="flex items-center justify-between px-6 py-2 bg-gray-50 border-t border-gray-200">
                     <Link
                         href={route('bookings')}
-                        className="text-indigo-600 hover:text-indigo-800"
+                        className="text-[#00648E] text-sm hover:text-[#00648E]"
                     >
                         Back to Bookings
-                    </Link>
-                    {/* link for cancel booking */}
-                    <Link
-                        href={route('bookings.cancel', booking.id)}
-                        className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-                    >
-                        Cancel Booking
                     </Link>
                     { booking.payment_plan ? (
                         <a
                             href={route('payment-plans.installments', booking.payment_plan.id)}
-                            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                            className="px-3 py-1 bg-[#00648E] text-sm text-white rounded-md hover:bg-[#00648E]-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                         >
                             Show Installment Plan
                         </a>
                       ) : (
                         <Link
                             href={route('payment-plans.create')}
-                            className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                            className="px-3 py-2 bg-green-600 text-sm text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
                         >
                             Create Installment Plan
                         </Link>

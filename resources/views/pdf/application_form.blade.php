@@ -1,218 +1,60 @@
 <!DOCTYPE html>
 <html>
 <head>
+<style type="text/css">
 
-  <title>Application Form</title>
-
-
-  <style type="text/css">
-
-@font-face {
-   font-family: myFirstFont;
-   src: url(sharefonts.net.txt);
-}
-
-   header {
-            position: fixed;
-            top: 10px;
-            left: 0px;
-            right: 0px;
-            }
-            footer {
-                position: fixed;
-                bottom: 70px;
-            }
-            .page{
-                margin-left: 2.5%;
-                margin-right: 2.5%;
-            }
-
-   body{
-
-   font-family: myFirstFont;
-   font-size: 12pt;
-
-}
-
-    *{
-
-        margin: 0;
-        padding: 0;
-     }
-
-     /* GENERAL CSS APPLY ALL SECTIONS*/
-
-
-  .margin{
-    padding-top: 6px;
-  }
-
-  .title{
-
-    text-align: center;
-    font-weight: bold;
-  }
-
-
-  .container1{
-
-    margin-left: 7%;
-    margin-right: 5%;
-
-  }
-
-  .image-section1{
-
-    width: 100px;
-    height: 100px;
-
-
-    text-align: center;
-    position: absolute;
-    margin-left:  -5%;
-/*    top:  -500%;*/
-    bottom:  10%;
-
-
-  }
-
-  .title1{
-
-    text-align: center;
-    margin-top: 2%;
-    background: #a8a8a8;
-    color: #fff;
-    width: 30%;
-    height: 2%;
-    border-radius: 15px;
-    vertical-align: middle;
-    line-height: 29px;
-    margin-left: 34.5%;
-  }
-
-
-
+    @font-face {
+    font-family: myFirstFont;
+    src: url(sharefonts.net.txt);
+    }
+    body {
+      font-family: myFirstFont;
+      font-size: 5pt;
+      margin: 0;
+      padding: 20px;
+    }
   .clear{
-
     clear: both;
   }
-
-  .top-section{
-    margin-left: 4%;
-  }
-
   input[type=text]
   {
-
-
-
     border-top: 0;
     border-right: 0;
     border-left: 0;
     border-bottom: 1.5px solid black;
-    font-size: 14px;
+    font-size: 11px;
     text-align: center;
     background-color: transparent;
-
-
   }
-
-/*  #START=> APPARTMENT SECTION */
-
   .main-section .row .col{
-
-
     width: 25%;
     margin-right: 30px;
-    padding-right: 10px;
+    padding-right: 11px;
     float: left;
-    line-height: 1.5rem;
+    line-height: 1rem;
   }
-
-  .main-section .row{
-
-    /*margin-left: 4%;*/
-
-
-  }
-
   .main-section .col label{
-    font-size: 14px;
+    font-size: 11px;
     /*font-weight: bold;*/
   }
-
-
-
   .main-section .row .col .check{
     vertical-align: middle;
-    margin-top: 10px;
+    margin-top: 11px;
     margin-right:  90px;
   }
-
-/*  #END=> APPARTMENT SECTION */
-
-
-
-
-
-
-
-/*  #END=> OFFICE USE SECTION */
-
-/*  #START=>  IMAGE SECTION */
-
-.image-section{
-
-    width : 120px;
-    height: 98px;
-    border: 1px solid #000;
-    text-align: center;
-    position: absolute;
-    margin-left: 77%;
-    top:  17%;
-
-}
 .signature{
     text-align: center;
     position: absolute;
     margin-left: 76%;
     top:  66.5%;
-    font-size:12px;
-
-}
-.authorize{
-    text-align: center;
-    position: absolute;
-    margin-left: 81%;
-    top:  87.5%;
-    font-size:12px;
-    width:150px;
-
-}
-
-.box{
-  width: 130px;
-  border: 1px solid #000;
-  height: 80px;
-}
-
-/* .plotdetailbox {
-  padding:13px;
-  background-color:#C7D1BF;
-  width: 96%;
-  font-size: 13.5px;
-  border: 1px dotted #green;
-  height: 90px;
-  text-align:center;
-
-  /* margin-left: 3.5px; */
-} */
+    font-size:11px;
+ }
 .plotbox{
   vertical-align: middle;
   border-radius:0.5em  ;
   border:1px solid green;
   margin-top:2%;
-  margin-left:10px;
+  margin-left:11px;
   height:20px;
   padding:5px;
   color:green;
@@ -220,47 +62,45 @@
   font-weight:300;
   text-align:center;
 }
-  small{
-    font-size: 14px;
-    margin-left: 15;
-  }
-
-    .container{
-      text-align: justify;
-      text-justify:inter-word;
-      margin: 3% 7.5% 3% 7.5%;
-
-    }
-    .watermark{
-      position:absolute;
-      opacity:0.5;
-      background-image: url('/graphics/logo.png') !important;
-      background-repeat:no-repeat;
-      height:70%;
-      top:50%;
-    }
-
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+body {
+    font-family: myFirstFont;
+    font-size: 5pt;
+    margin: 0;
+    padding: 20px;
+}
   </style>
 </head>
-<body style="margin:0;" >
+<body>
 
-  <main class="page">
-    <header>
-        <div  class="header">
+  <table width="100%" class="header-table">
+    <tr>
+        <td align="left" style="width: 50%;">
+            <img src="{{ public_path('/estatech.png') }}" width="100">
+        </td>
+        <td align="right" style="width: 50%;">
+            {{ \Carbon\Carbon::now()}}
+        </td>
+    </tr>
+  </table>
+    <div class="title">Booking Form</div>
 
-          <center><h3>Application Form</h3></center>
-        </div>
-    </header>
-
-     <footer>
-           <!-- <center>  <img src="graphics/footer.png" width="100%" /> </center> -->
-    </footer>
-</main>
-
-<div class="container" style="margin-top:12%;">
+<div class="container">
 
     <div class="main-section">
-
     <div class="row clear margin">
         <div class="col margin" style="width: 50%; float:left">
             <label>Serial No <input style="width: 50%" value="{{$booking->id}}" type="text"></label>
@@ -324,8 +164,8 @@
     <!-- Plot Type Section -->
     <div class="row clear">
         <div class="col" style="width:20%; margin-top:2%;">
-            <b> Plot Type </b>
-            <p style="font-size:10px; color:green;;"> (Please Tick on Desired Type)</p>
+            <b style="font-size:11px;"> Plot Type </b>
+            <p style="font-size:11px; color:green;;"> (Please Tick on Desired Type)</p>
         </div>
         <div class="col" style="margin-top: 3%">
             <label>
@@ -345,20 +185,13 @@
                 Residential
             </label>
         </div>
-        {{-- <div class="col" style="margin-top: 3%">
-            <label>
-                <input type="checkbox" name="plot_type[]" value="Other">
-                Other
-                <input type="text" name="plot_type_other" placeholder="Specify" style="margin-left: 10px; width: 50%; border: none; border-bottom: 1px solid black;">
-            </label>
-        </div> --}}
     </div>
 
     <!-- Plot Size Section -->
     <div class="row clear">
         <div class="col" style="width:20%;margin-top:2%;">
-            <b style="padding:0; margin:0;"> Plot Size </b>
-            <p style="font-size:10px; color:green;padding:0; margin-top:-2%;"> (Please Tick on Desired Size)</p>
+            <b style="padding:0; margin:0; font-size:11px;"> Plot Size </b>
+            <p style="font-size:11px; color:green;padding:0; margin-top:-2%;"> (Please Tick on Desired Size)</p>
         </div>
         <div class="col" style="width:5%; margin-top: 3%">
             <label>
@@ -383,20 +216,17 @@
         <div class="col" style="width:20%;margin-top: 3%">
             <label>
                 Other
-                <input type="text" name="plot_size_other" placeholder="Specify" style="margin-left: 10px; width: 50%; border: none; border-bottom: 1px solid black;">
+                <input type="text" name="plot_size_other" placeholder="Specify" style="margin-left: 11px; width: 50%; border: none; border-bottom: 1px solid black;">
             </label>
         </div>
     </div>
 </div>
-<div class="row clear margin">
-    <!-- <hr style="border-top:1px dotted black"> -->
-.........................................................................................................................................................................
-</div>
+<br><br
     <div class="row clear margin">
     <br>
-      <h3> <center> Payment Details </center></h3>
+      <h2> <center> Payment Details </center></h2>
     </div>
-
+<br>
     <div class="row clear margin">
         <div class="col margin" style="width: 60%;">
            <label>Name of Bank: <input style="width: 70%" value="" type="text"></label>
@@ -414,10 +244,10 @@
           <label>Dated: <input style="width: 40%" value="{{ \Carbon\Carbon::parse($booking->created_at)->format('Y-m-d') }}" type="text"></label>
         </div>
     </div>
-    <div class="row clear margin" style="font-size:13px; margin-top: 2%;margin-left: 8%; margin-right: 30%; margin-bottom: 2%;">
+    <div class="row clear margin" style="font-size:11px; margin-top: 2%;margin-left: 8%; margin-right: 30%; margin-bottom: 2%;">
         <strong>Note:</strong> Registration Fee Rs 10,000 (non-refundable) per plot has to be paid along with the plot payment with each application.
     </div>
-     <div class="row clear margin" style="font-size:13px;">
+     <div class="row clear margin" style="font-size:11px;">
         I hereby declare that the above particulars are correct and I am desirous to become a member in accordance with the terms and conditions of Esta Tech.</p>
     </div>
     <div class="row clear margin" style="margin-top:6%;">
@@ -430,17 +260,16 @@
     </div>
     <div class="row clear margin">
         <!-- <hr style="border-top:1px dotted black"> -->
-    .........................................................................................................................................................................
     </div>
-
+<br><br>
     <div class="row clear margin">
         <div class="col" style="float:left;">
         <!-- <img src="graphics/logo/logo.jpg" width="50px" height="50px" /> -->
         </div>
         <div class="row clear">
-              <h5> <center> (For Office Use Only)</center></h5>
+              <h2> <center> (For Office Use Only)</center></h2>
         </div>
-        <br>
+        <br><br>
 
     </div>
     <div class="row clear margin">
@@ -461,29 +290,10 @@
             <label>Stamp:  <input style="width: 67%" value="" type="text"></label>
         </div>
     </div>
-
-    <div class="row clear margin authorize">
-     <table>
-        <tr>
-          <td> <hr></td>
-        </tr>
-        <tr>
-          <td style="word-spacing:2%; font-size:15px;"><center> <b> Authorized </b> </center></td>
-        </tr>
-        <tr>
-          <td> <center>(Sign & Seal) </center></td>
-        </tr>
-        <tr>
-          {{-- <td> <center>M/s {{EF::appSetting()['app_name']}} </center></td> --}}
-        </tr>
-     </table>
-    </div>
     </div>
 </div>
-
-
-
-
-
 </body>
 </html>
+
+
+{{-- TODO: Extra code cleanup --}}
