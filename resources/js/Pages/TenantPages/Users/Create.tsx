@@ -146,7 +146,7 @@ const Create = () => {
                 onChange={e => setData('name', e.target.value)}
                 required
                 placeholder="Enter full name"
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -163,7 +163,7 @@ const Create = () => {
                 onChange={e => setData('email', e.target.value)}
                 required
                 placeholder="Enter email address"
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -190,7 +190,7 @@ const Create = () => {
                 onChange={e => setData('password', e.target.value)}
                 required
                 placeholder="Enter password"
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -207,7 +207,7 @@ const Create = () => {
                 onChange={e => setData('password_confirmation', e.target.value)}
                 required
                 placeholder="Confirm password"
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -229,7 +229,7 @@ const Create = () => {
                 required
                 placeholder="XXXXX-XXXXXXX-X"
                 maxLength={15}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -245,7 +245,7 @@ const Create = () => {
                 onChange={e => setData('father_name', e.target.value)}
                 required
                 placeholder="Enter father's name"
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -264,7 +264,7 @@ const Create = () => {
                   { value: 'male', label: 'Male' },
                   { value: 'female', label: 'Female' }
                 ]}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -285,7 +285,7 @@ const Create = () => {
                   { value: 'divorced', label: 'Divorced' },
                   { value: 'widowed', label: 'Widowed' }
                 ]}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -300,7 +300,7 @@ const Create = () => {
                 error={errors.joining_date}
                 value={data.joining_date}
                 onChange={e => setData('joining_date', e.target.value)}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
             <FieldGroup
@@ -320,7 +320,7 @@ const Create = () => {
                     label: department.name
                   }))
                 ]}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
             <FieldGroup
@@ -340,7 +340,7 @@ const Create = () => {
                     label: designation.title
                   }))
                 ]}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
             <FieldGroup
@@ -364,7 +364,7 @@ const Create = () => {
                   { value: 'AB+', label: 'AB+' },
                   { value: 'AB-', label: 'AB-' }
                 ]}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
             <FieldGroup
@@ -384,7 +384,7 @@ const Create = () => {
                   { value: 'cheque', label: 'Cheque' },
                   { value: 'online', label: 'Online' }
                 ]}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -401,7 +401,7 @@ const Create = () => {
                 required
                 placeholder="+92 XXX XXXXXXX"
                 maxLength={15}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -417,7 +417,7 @@ const Create = () => {
                 onChange={e => handlePhoneChange(e, 'other_contact_no')}
                 placeholder="+92 XXX XXXXXXX"
                 maxLength={15}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -432,7 +432,7 @@ const Create = () => {
                 error={errors.date_of_birth}
                 value={data.date_of_birth}
                 onChange={e => setData('date_of_birth', e.target.value)}
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -447,7 +447,7 @@ const Create = () => {
                 value={data.nationality}
                 onChange={e => setData('nationality', e.target.value)}
                 placeholder="Enter nationality"
-                className="focus:ring-indigo-500 focus:border-indigo-500"
+                className="focus:ring-[#0082BE] focus:border-[#0082BE]"
               />
             </FieldGroup>
 
@@ -461,7 +461,7 @@ const Create = () => {
                 name="permanent_address"
                 value={data.permanent_address}
                 onChange={e => setData('permanent_address', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#0082BE] focus:border-[#0082BE]"
                 rows={3}
                 placeholder="Enter permanent address"
               />
@@ -477,7 +477,7 @@ const Create = () => {
                 name="temporary_address"
                 value={data.temporary_address}
                 onChange={e => setData('temporary_address', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#0082BE] focus:border-[#0082BE]"
                 rows={3}
                 placeholder="Enter temporary address"
               />
@@ -535,7 +535,7 @@ const Create = () => {
             <LoadingButton
               loading={processing}
               type="submit"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0082BE] focus:ring-offset-2"
             >
               Create User
             </LoadingButton>

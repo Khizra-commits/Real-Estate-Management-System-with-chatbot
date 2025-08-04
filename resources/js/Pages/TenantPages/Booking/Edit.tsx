@@ -223,7 +223,7 @@ const Edit = () => {
                     >
                         Bookings
                     </Link>
-                    <span className="font-medium text-indigo-600"> /</span> Edit
+                    <span className="font-medium text-[#0082BE]"> /</span> Edit
                 </h1>
             </div>
             <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
@@ -456,7 +456,7 @@ const Edit = () => {
                                     name="remarks"
                                     value={data.remarks}
                                     onChange={e => setData('remarks', e.target.value)}
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    className="mt-1 block w-full border-gray-300 focus:border-[#0082BE] focus:ring-[#0082BE] rounded-md shadow-sm"
                                     rows={3}
                                 />
                             </FieldGroup>
@@ -499,7 +499,7 @@ const Edit = () => {
                         <LoadingButton
                             loading={processing}
                             type="submit"
-                            className="btn-indigo"
+                            className="btn-[#0082BE]"
                         >
                             Update Booking
                         </LoadingButton>

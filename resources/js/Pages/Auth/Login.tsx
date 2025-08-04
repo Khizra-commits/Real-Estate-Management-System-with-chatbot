@@ -24,20 +24,20 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-screen p-6 bg-white">
       <Head title="Login" />
 
-      <div className="flex w-full max-w-4xl bg-white rounded-lg shadow-xl overflow-hidden">
+      <div className="flex w-full max-w-3xl bg-white rounded-lg shadow-xl overflow-hidden">
         {/* Left side: Logo or intro */}
-        <div className="w-1/2 flex items-center justify-center bg-white-100 p-2">
-          <Logo className="w-70 h-auto" />
+        <div className="w-1/2 flex items-center justify-center bg-white-100">
+          <Logo className="w-40 h-auto" />
         </div>
 
         {/* Right side: Form */}
         <form
           onSubmit={handleSubmit}
-          className="w-1/2 p-10"
+          className="w-1/2 p-6"
         >
-          <h1 className="text-3xl font-bold text-center">Welcome To EstaTech</h1>
+          <h1 className="text-xl font-bold text-center">Welcome To EstaTech</h1>
           <div className="w-24 mx-auto mt-6 border-b-2 border-indigo-500" />
-          <div className="grid gap-6 mt-6">
+          <div className="grid mt-4">
             <FieldGroup label="Email" name="email" error={errors.email}>
               <TextInput
                 name="email"
