@@ -85,7 +85,7 @@ const Create = () => {
                   >
                       Payments Plans
                   </Link>
-                  <span className="font-medium text-indigo-600"> /</span> Create
+                  <span className="font-medium text-[#0082BE]"> /</span> Create
                 </h1>
             </div>
 
@@ -210,7 +210,7 @@ const Create = () => {
                         <LoadingButton
                             loading={processing}
                             type="submit"
-                            className="btn-indigo"
+                            className="btn-[#0082BE]"
                         >
                             Create Payment Plan
                         </LoadingButton>

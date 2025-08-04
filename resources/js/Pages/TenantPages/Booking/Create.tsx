@@ -186,7 +186,7 @@ const Create = () => {
                     >
                         Bookings
                     </Link>
-                    <span className="font-medium text-indigo-600"> /</span> Create
+                    <span className="font-medium text-[#0082BE]"> /</span> Create
                 </h1>
             </div>
             <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
@@ -464,7 +464,7 @@ const Create = () => {
                         <LoadingButton
                             loading={processing}
                             type="submit"
-                            className="btn-indigo"
+                            className="btn-[#0082BE]"
                         >
                             Create Booking
                         </LoadingButton>

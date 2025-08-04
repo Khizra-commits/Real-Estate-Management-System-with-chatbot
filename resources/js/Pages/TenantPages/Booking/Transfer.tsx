@@ -94,29 +94,29 @@ const Transfer = () => {
                     >
                         Bookings
                     </Link>
-                    <span className="font-medium text-indigo-600"> /</span> Transfer {booking.registry}
+                    <span className="font-medium text-[#0082BE]"> /</span> Transfer {booking.registry}
                 </h1>
             </div>
 
             <div className="max-w-3xl p-6 bg-white rounded shadow border border-gray-200 mx-auto">
-                <h2 className="mb-4 text-lg font-semibold text-gray-800 border-b pb-2">Transfer Booking</h2>
+                <h2 className="mb-4 text-sm font-semibold text-gray-800 border-b pb-2">Transfer Booking</h2>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Reg No.</label>
-                        <div className="text-gray-900">{booking.registry}</div>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                    <div className='flex items-center'>
+                        <label className="block text-xs font-medium text-gray-700">Reg No.</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.registry}</div>
                     </div>
-                    <div className="col-span-1">
-                        <label className="block text-sm font-medium text-gray-700">Current Owner</label>
-                        <div className="mt-1 text-gray-900">{booking.customer.name}</div>
+                    <div className="col-span-1 flex items-center">
+                        <label className="block text-xs font-medium text-gray-700">Current Owner:</label>
+                        <div className="ml-2 text-xs mt-1 text-gray-900">{booking.customer.name}</div>
                     </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">File No.</label>
-                        <div className="text-gray-900">{booking.file_number ?? '-'}</div>
+                    <div className='flex items-center'>
+                        <label className="block text-xs font-medium text-gray-700">File No.</label>
+                        <div className="ml-2 text-xs text-gray-900">{booking.file_number ?? '-'}</div>
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700">Booking Date</label>
-                      <div className="text-gray-900">{booking.booking_date}</div>
+                    <div className='flex items-center'>
+                      <label className="block text-xs font-medium text-gray-700">Booking Date:</label>
+                      <div className="ml-2 text-xs text-gray-900">{booking.booking_date}</div>
                     </div>
 
                     <FieldGroup label="CNIC *" name="cnic">
@@ -128,7 +128,7 @@ const Transfer = () => {
                               const formatted = formatCNIC(e.target.value);
                               setCnic(formatted);
                             }}
-                            className="input-class"
+                            className="input-class ml-2 text-xs"
                             placeholder="XXXXX-XXXXXXX-X"
                             required
                             maxLength={15}
@@ -145,7 +145,7 @@ const Transfer = () => {
                             name="customer_name"
                             value={customer?.name || ''}
                             disabled
-                            className="bg-gray-100 text-gray-700 flex-1"
+                            className="bg-gray-100 ml-2 text-xs text-gray-700 flex-1"
                             required
                           />
 
@@ -175,9 +175,9 @@ const Transfer = () => {
                     </FieldGroup>
 
                     <div className="lg:col-span-2">
-                        <label className="block text-sm font-medium text-gray-700">Remarks</label>
+                        <label className="block text-xs font-medium text-gray-700">Remarks</label>
                         <textarea
-                            className="mt-1 block w-full border-gray-300 rounded"
+                            className="ml-2 text-xs mt-1 block w-full border-gray-300 rounded"
                             rows={2}
                             placeholder="Remarks"
                             name="remarks"
@@ -187,10 +187,10 @@ const Transfer = () => {
                     </div>
                 </div>
 
-                <div className="flex justify-end mt-6">
+                <div className="flex justify-end mt-0">
                     <LoadingButton
                         type="button"
-                        className="bg-red-600 text-white hover:bg-red-700"
+                        className="text-sm bg-red-600 text-white hover:bg-red-700"
                         onClick={() => setConfirmDialogOpen(true)}
                         loading={processing}
                     >
