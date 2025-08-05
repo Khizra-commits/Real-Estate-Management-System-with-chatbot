@@ -203,6 +203,7 @@ Route::middleware([
         Route::get('accounts-report', [ReportController::class, 'accountsReport'])->name('accounts-report')->middleware('permission:view accounts report');
         Route::get('booking-report', [ReportController::class, 'bookingReport'])->name('booking-report');
         Route::get('inventory-report', [ReportController::class, 'inventoryReport'])->name('inventory-report');
+        Route::get('collection-report', [ReportController::class, 'collectionReport'])->name('collection-report');
     });
 
 });

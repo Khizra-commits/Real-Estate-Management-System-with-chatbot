@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Tenant;
 use App\Http\Controllers\Controller;
 use App\Service\AccountsReportService;
 use App\Service\BookingReportService;
+use App\Service\CollectionReportService;
 use App\Service\InventoryReportService;
 use App\Service\ProfitLossService;
 use App\Service\TrialBalanceService;
@@ -88,6 +89,18 @@ class ReportController extends Controller
 
         return inertia('TenantPages/Reports/InventoryReport', [
             'inventoryReport' => $inventoryReport,
+        ]);
+    }
+
+    public function collectionReport(Request $request)
+    {
+        $from = $request->input('from');
+        $to = $request->input('to');
+
+        $collectionReport = (new CollectionReportService())->getCollectionReport($from, $to);
+
+        return inertia('TenantPages/Reports/CollectionReport', [
+            'collectionReport' => $collectionReport,
         ]);
     }
 }

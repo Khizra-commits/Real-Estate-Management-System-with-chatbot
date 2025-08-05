@@ -292,6 +292,12 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
                 extraClasses="opacity-70"
               />
               <MainMenuItem
+                text="Collection"
+                link="collection-report"
+                icon={<Minus size={10} />}
+                extraClasses="opacity-70"
+              />
+              <MainMenuItem
                 text="Inventory"
                 link="inventory-report"
                 icon={<Minus size={10} />}

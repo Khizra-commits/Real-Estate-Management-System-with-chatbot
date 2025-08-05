@@ -58,12 +58,12 @@ const Installments = ({ payment_plan }: Props) => {
                     <span className="font-medium text-indigo-600"> /</span> Installments
                 </h1>
             </div>
-            <div className="mb-6">
-                <h2 className="text-lg font-semibold">Payment Plan Details</h2>
+            <div>
+                <h2 className="text-sm font-semibold">Payment Plan Details</h2>
                 {payment_plan?.booking ? (
                     <>
-                        <p>Booking: {payment_plan.booking.registry}</p>
-                        <p>Customer: {payment_plan.booking.customer.name}</p>
+                        <p className='text-sm'>Booking: {payment_plan.booking.registry}</p>
+                        <p className='text-sm'>Customer: {payment_plan.booking.customer.name}</p>
                     </>
                 ) : (
                     <p>Loading booking details...</p>
