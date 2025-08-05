@@ -55,7 +55,7 @@ const Edit = () => {
                 <form onSubmit={submit}>
                     <div className="grid gap-2 p-6 lg:grid-cols-3">
                         <div className="col-span-3">
-                            <h2 className="mb-4 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">department Information</h2>
+                            <h2 className="mb-4 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Department Information</h2>
                         </div>
 
                         <FieldGroup label="Code *" name="code">
