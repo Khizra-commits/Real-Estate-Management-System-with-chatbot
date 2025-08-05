@@ -68,7 +68,8 @@
                     <img src="{{ public_path('/estatech.png') }}" width="100">
                 </td>
                 <td style="text-align: right;">
-                    <strong>{{ $isReceipt ? 'Receipt No:' : 'Invoice No:' }}</strong> INV<br>
+                    <strong>{{ $isReceipt ? 'Receipt No:' : 'Invoice No:' }}</strong>
+                    {{ $isReceipt ? 'RCPT#' : 'INV#' }}<br>
                     <strong>Date:</strong> {{ \Carbon\Carbon::now()->format('Y-m-d') }}
                 </td>
             </tr>
