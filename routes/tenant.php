@@ -21,7 +21,6 @@ use App\Http\Controllers\Tenant\Project\ProjectAjaxController;
 use App\Http\Controllers\Tenant\ReportController;
 use App\Http\Controllers\Tenant\TransferBookingController;
 use App\Http\Controllers\Tenant\VoucherController;
-use App\Models\Tenant\Booking\CancelBooking;
 
 /*
 |--------------------------------------------------------------------------
@@ -134,21 +133,21 @@ Route::middleware([
         Route::get('bookings/{id}/application-form', [BookingController::class, 'application_form'])->name('bookings.application-form');
         Route::get('bookings/{id}/customer-summary', [BookingController::class, 'customerSummary'])->name('bookings.customer-summary')->middleware('permission:read plot booking');
 
-        Route::get('bookings/{booking}/cancel', [BookingController::class, 'cancelBookingForm'])->name('bookings.cancel');
-        Route::post('bookings/{booking}/cancel', [BookingController::class, 'cancelBooking'])->name('bookings.cancel.submit');
+        Route::get('bookings/{booking}/cancel', [BookingController::class, 'cancelBookingForm'])->name('bookings.cancel')->middleware('permission:cancel plot booking');
+        Route::post('bookings/{booking}/cancel', [BookingController::class, 'cancelBooking'])->name('bookings.cancel.submit')->middleware('permission:cancel plot booking');
 
-        Route::get('bookings/{booking}/transfer', [BookingController::class, 'transferBookingForm'])->name('bookings.transfer');
-        Route::post('bookings/{booking}/transfer', [BookingController::class, 'transferBooking'])->name('bookings.transfer.submit');
+        Route::get('bookings/{booking}/transfer', [BookingController::class, 'transferBookingForm'])->name('bookings.transfer')->middleware('permission:transfer plot booking');
+        Route::post('bookings/{booking}/transfer', [BookingController::class, 'transferBooking'])->name('bookings.transfer.submit')->middleware('permission:transfer plot booking');
 
         //Cancel Booking routes
-        Route::get('cancel-bookings', [CancelBookingController::class, 'index'])->name('cancel-bookings');
-        Route::post('cancel-bookings/{cancelBooking}/approve', [CancelBookingController::class, 'approve'])->name('cancel-bookings.approve');
-        Route::get('cancel-bookings/{cancelBooking}', [CancelBookingController::class, 'show'])->name('cancel-bookings.show');
+        Route::get('cancel-bookings', [CancelBookingController::class, 'index'])->name('cancel-bookings')->middleware('permission:view cancelled bookings');
+        Route::post('cancel-bookings/{cancelBooking}/approve', [CancelBookingController::class, 'approve'])->name('cancel-bookings.approve')->middleware('permission:approve cancelled booking');
+        Route::get('cancel-bookings/{cancelBooking}', [CancelBookingController::class, 'show'])->name('cancel-bookings.show')->middleware('permission:read cancelled booking');
 
         //Transfer Booking routes
-        Route::get('transfer-bookings', [TransferBookingController::class, 'index'])->name('transfer-bookings');
-        Route::post('transfer-bookings/{transferBooking}/approve', [TransferBookingController::class, 'approve'])->name('transfer-bookings.approve');
-        Route::get('transfer-bookings/{transferBooking}', [TransferBookingController::class, 'show'])->name('transfer-bookings.show');
+        Route::get('transfer-bookings', [TransferBookingController::class, 'index'])->name('transfer-bookings')->middleware('permission:view transfers');
+        Route::post('transfer-bookings/{transferBooking}/approve', [TransferBookingController::class, 'approve'])->name('transfer-bookings.approve')->middleware('permission:approve transfer');
+        Route::get('transfer-bookings/{transferBooking}', [TransferBookingController::class, 'show'])->name('transfer-bookings.show')->middleware('permission:read transfer');
 
         // Payment plan routes
         Route::get('payment-plans', [PaymentPlanController::class, 'index'])->name('payment-plans')->middleware('permission:read payment plan');
@@ -201,9 +200,8 @@ Route::middleware([
         Route::get('trial-balance-report', [ReportController::class, 'trialBalanceReport'])->name('trial-balance-report')->middleware('permission:view trial balance report');
         Route::get('profit-loss-report', [ReportController::class, 'profitLossReport'])->name('profit-loss-report')->middleware('permission:view profit loss report');
         Route::get('accounts-report', [ReportController::class, 'accountsReport'])->name('accounts-report')->middleware('permission:view accounts report');
-        Route::get('booking-report', [ReportController::class, 'bookingReport'])->name('booking-report');
-        Route::get('inventory-report', [ReportController::class, 'inventoryReport'])->name('inventory-report');
-        Route::get('collection-report', [ReportController::class, 'collectionReport'])->name('collection-report');
+        Route::get('booking-report', [ReportController::class, 'bookingReport'])->name('booking-report')->middleware('permission:view booking report');
+        Route::get('inventory-report', [ReportController::class, 'inventoryReport'])->name('inventory-report')->middleware('permission:view inventory report');
+        Route::get('collection-report', [ReportController::class, 'collectionReport'])->name('collection-report')->middleware('permission:view collection report');
     });
-
 });
