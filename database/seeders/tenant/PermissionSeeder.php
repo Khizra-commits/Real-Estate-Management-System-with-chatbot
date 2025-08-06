@@ -1,7 +1,6 @@
 <?php
 namespace Database\Seeders\tenant;
 
-use App\Models\Tenant\User;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 
@@ -31,6 +30,17 @@ class PermissionSeeder extends Seeder
             ['name' => 'read plot booking',   'module' => 'Booking'],
             ['name' => 'update plot booking', 'module' => 'Booking'],
             ['name' => 'delete plot booking', 'module' => 'Booking'],
+            ['name' => 'approve plot booking', 'module' => 'Booking'],
+            ['name' => 'cancel plot booking', 'module' => 'Booking'],
+            ['name' => 'transfer plot booking', 'module' => 'Booking'],
+
+            ['name' => 'view cancelled bookings', 'module' => 'Booking'],
+            ['name' => 'approve cancelled booking', 'module' => 'Booking'],
+            ['name' => 'read cancelled booking', 'module' => 'Booking'],
+
+            ['name' => 'view transfers', 'module' => 'Booking'],
+            ['name' => 'approve transfer', 'module' => 'Booking'],
+            ['name' => 'read transfer', 'module' => 'Booking'],
 
             ['name' => 'create payment plan', 'module' => 'Booking'],
             ['name' => 'read payment plan',   'module' => 'Booking'],
@@ -56,6 +66,9 @@ class PermissionSeeder extends Seeder
             ['name' => 'view trial balance report',    'module' => 'Reports'],
             ['name' => 'view profit loss report',      'module' => 'Reports'],
             ['name' => 'view accounts report',    'module' => 'Reports'],
+            ['name' => 'view booking report',    'module' => 'Reports'],
+            ['name' => 'view inventory report',       'module' => 'Reports'],
+            ['name' => 'view collection report',    'module' => 'Reports'],
 
             // HR Module: CRUD for Department, Designation and Employees
             ['name' => 'create department',  'module' => 'HR'],

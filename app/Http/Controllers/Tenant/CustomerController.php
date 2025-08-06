@@ -75,7 +75,9 @@ class CustomerController extends Controller
         }
 
         // Create user
-        $user = User::create($userData);
+        $user = new User();
+        $user->fill($userData); // Triggers mutator
+        $user->save();
         $user->assignRole('Customer');
 
         // Create user details if any data is provided

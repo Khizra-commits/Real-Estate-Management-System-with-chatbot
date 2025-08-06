@@ -43,6 +43,16 @@ class LoginController extends Controller
 
         // Attempt authentication
         if (Auth::guard('tenant')->attempt($validated, $request->filled('remember'))) {
+            $user = Auth::guard('tenant')->user();
+
+            // Check if the user has the 'Customer' role
+            if ($user->hasRole('Customer')) {
+                Auth::guard('tenant')->logout(); // Log out immediately
+                return back()->withErrors([
+                    'email' => 'Customers are not allowed to login from this portal.',
+                ]);
+            }
+
             $request->session()->regenerate();
             return redirect()->route('tenant.dashboard');
         }
