@@ -108,7 +108,7 @@ const Show = () => {
                 <div className="grid gap-2 p-4 lg:grid-cols-3">
 
                 <div className="col-span-3 py-2 flex items-center justify-between">
-                    <h2 className="text-sm font-semibold text-gray-800">Plot Information</h2>
+                    <h2 className="text-sm font-semibold text-gray-800">Article Information</h2>
                     <div className="flex items-center justify-between gap-3 border-gray-200">
                       <a
                         href={route('bookings.application-form', booking.id)}
@@ -165,12 +165,12 @@ const Show = () => {
                   </div>
 
                     <div className="col-span-1 flex items-center">
-                        <label className="block text-xs font-medium text-gray-700">Plot #</label>
+                        <label className="block text-xs font-medium text-gray-700">Article #</label>
                         <div className="ml-2 text-xs text-gray-900">{booking.plot.plot_number}</div>
                     </div>
 
                     <div className="col-span-1 flex items-center">
-                        <label className="block text-xs font-medium text-gray-700">Plot Price:</label>
+                        <label className="block text-xs font-medium text-gray-700">Article Price:</label>
                         <div className="ml-2 text-xs font-medium">Rs {Number(booking.plot.total_price).toFixed(2)}</div>
                     </div>
 

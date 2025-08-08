@@ -43,8 +43,8 @@ const Inventory = () => {
              columns={[
                 { label: 'Sr.', name: 'sr', renderCell: row => row.id },
                 { label: 'Project', name: 'project', renderCell: row => row.project.name },
-                { label: 'Plot #', name: 'plotNo', renderCell: row => row.plot_number },
-                { label: 'Block', name: 'block', renderCell: row => row.block?.name },
+                { label: 'Article #', name: 'plotNo', renderCell: row => row.plot_number },
+                { label: 'Block', name: 'block', renderCell: row => row.block_type + ' ' + row.block?.name },
                 { label: 'Size', name: 'size', renderCell: row => row.size },
                 { label: 'Rate', name: 'rate', renderCell: row => row.total_price },
                 { label: 'Status', name: 'status', renderCell: row => row.status ? 'Sold' : 'Available' },

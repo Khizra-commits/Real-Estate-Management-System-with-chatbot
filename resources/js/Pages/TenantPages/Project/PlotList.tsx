@@ -36,9 +36,10 @@ interface Plot {
 
 interface PlotListProps {
   plots: Plot[];
+  blockType?: string; // Optional prop for block type
 }
 
-const PlotList = ({ plots }: PlotListProps) => {
+const PlotList = ({ plots, blockType }: PlotListProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [deleteDialog, setDeleteDialog] = useState<{
     isOpen: boolean;
@@ -75,14 +76,14 @@ const PlotList = ({ plots }: PlotListProps) => {
 
   const columns = [
     {
-      label: 'Plot Number',
+      label: 'Plot/Apartment#',
       name: 'plot_number',
       renderCell: (row: Plot) => <span className="font-medium">{row.plot_number}</span>,
     },
     { label: 'Reg Number', name: 'reg_number', renderCell: (row: Plot) => row.reg_number },
     { label: 'Street', name: 'street_number', renderCell: (row: Plot) => row.street_number },
     { label: 'Project', name: 'project', renderCell: (row: Plot) => row.project?.name ?? 'N/A' },
-    { label: 'Block', name: 'block', renderCell: (row: Plot) => row.block?.name ?? 'N/A' },
+    { label: 'Block', name: 'block', renderCell: (row: Plot) => row.block_type_name + ' ' + (row.block?.name ?? 'N/A') },
     { label: 'Category', name: 'plot_category', renderCell: (row: Plot) => row.plot_category?.name ?? 'N/A' },
     {
       label: 'Size',
@@ -128,7 +129,7 @@ const PlotList = ({ plots }: PlotListProps) => {
 
   return (
     <div>
-      <h1 className="mb-6 text-xl font-bold">Plots' Inventory</h1>
+      <h1 className="mb-6 text-xl font-bold">Articles' Inventory</h1>
 
       <div className="flex items-center justify-between mb-6">
         <div className="relative flex bg-white rounded shadow">
@@ -143,7 +144,7 @@ const PlotList = ({ plots }: PlotListProps) => {
         </div>
 
         <LinkButton href={route('create.plot')} className="ml-4">
-          Create Plot
+          Create Article
         </LinkButton>
       </div>
 

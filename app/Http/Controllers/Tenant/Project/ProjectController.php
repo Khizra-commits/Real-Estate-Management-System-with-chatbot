@@ -29,10 +29,11 @@ class ProjectController extends Controller
 
     public function index()
     {
-        $project_inventory = Plot::with(['project:id,name', 'block:id,name,project_id', 'plot_category:id,name'])->get();
-
-        $projects = Project::with('blocks:id,project_id,name')->get(['id', 'name']);
-
+        $project_inventory = Plot::with(['project:id,name', 'block:id,name,project_id,block_type_id', 'block.blockType', 'plot_category:id,name'])->get();
+        $project_inventory->each(function ($plot) {
+                $plot->block_type_name = $plot->block->blockType->name ?? 'N/A';
+            });
+        $projects = Project::with('blocks:id,project_id,name',)->get(['id', 'name']);
         return Inertia::render('TenantPages/Project/Index', [
             'project_inventory' => $project_inventory,
             'projects' => $projects,

@@ -25,17 +25,29 @@ class ProjectService
         return $projects;
     }
 
-    public function fetch_blocks()
+   public function fetch_blocks()
     {
-        $blocks = Block::with('project:id,name', 'blockType:id,name')->select('id','name', 'project_id', 'block_type_id')->get()->toArray();
-        return $blocks;
+        $blocks = Block::with('project:id,name', 'blockType:id,name')
+            ->select('id', 'name', 'project_id', 'block_type_id')
+            ->get();
+
+        return $blocks->map(function ($block) {
+            $block->block_type_name = $block->blockType->name ?? 'N/A';
+            $block->project_name = $block->project->name ?? 'N/A';
+            return $block;
+        });
     }
 
     public function fetch_plots()
     {
-        $plots = Plot::with('project:id,name', 'block:id,name', 'plot_category:id,name')->get();
-        return $plots;
+        $plots = Plot::with('project:id,name', 'block:id,name,block_type_id', 'block.blockType', 'plot_category:id,name')->get();
+
+        return $plots->map(function ($plot) {
+            $plot->block_type_name = $plot->block->blockType->name ?? 'N/A';
+            return $plot;
+        });
     }
+
 
     public function fetch_single_plot($id)
     {

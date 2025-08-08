@@ -20,9 +20,10 @@ function DashboardPage() {
       soldPlots: number;
       unsoldPlots: number;
       totalBookings: number;
-      approvedBookings: number;
-      unapprovedBookings: number;
+      confirmedBookings: number;
+      pendingBookings: number;
       cancelledBookings: number;
+      transferredBookings: number;
       plotBookings: number;
       pendingVouchers: number;
     };
@@ -35,11 +36,11 @@ function DashboardPage() {
 
       {/* === Plot Stats Section === */}
       <div className="mb-5">
-        <h2 className="text-sm font-semibold mb-2 text-gray-700">🧱 Plot Overview</h2>
+        <h2 className="text-sm font-semibold mb-2 text-gray-700">🧱 Articles Overview</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
           {[
             {
-              label: "Total Plots",
+              label: "Total Articles",
               count: stats.totalPlots,
               icon: <Map className="w-6 h-6 text-gray-600" />,
             },
@@ -49,12 +50,12 @@ function DashboardPage() {
               icon: <Layers className="w-6 h-6 text-gray-600" />,
             },
             {
-              label: "Sold Plots",
+              label: "Sold Articles",
               count: stats.soldPlots,
               icon: <CheckCircle className="w-6 h-6 text-green-600" />,
             },
             {
-              label: "Unsold Plots",
+              label: "Unsold Artciles",
               count: stats.unsoldPlots,
               icon: <BadgeX className="w-6 h-6 text-red-600" />,
             },
@@ -84,13 +85,13 @@ function DashboardPage() {
               icon: <CalendarCheck2 className="w-6 h-6 text-blue-600" />,
             },
             {
-              label: "Approved Bookings",
-              count: stats.approvedBookings,
+              label: "Confirmed Bookings",
+              count: stats.confirmedBookings,
               icon: <BadgeCheck className="w-6 h-6 text-green-600" />,
             },
             {
-              label: "Unapproved Bookings",
-              count: stats.unapprovedBookings,
+              label: "Pending Bookings",
+              count: stats.pendingBookings,
               icon: <BadgeX className="w-6 h-6 text-yellow-600" />,
             },
             {
@@ -99,8 +100,8 @@ function DashboardPage() {
               icon: <CalendarX2 className="w-6 h-6 text-red-600" />,
             },
             {
-              label: "Plot Bookings",
-              count: stats.plotBookings,
+              label: "Transferred Bookings",
+              count: stats.transferredBookings,
               icon: <FileCheck className="w-6 h-6 text-indigo-600" />,
             },
             {

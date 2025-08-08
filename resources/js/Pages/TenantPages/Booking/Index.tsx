@@ -68,7 +68,7 @@ const Index = () => {
 
     return (
         <div>
-            <h1 className="mb-8 text-xl font-bold">Plot Bookings</h1>
+            <h1 className="mb-8 text-xl font-bold">Article Bookings</h1>
             <div className="flex items-center justify-between mb-6">
                 <FilterBar />
                 <LinkButton href={route('bookings.create')} className="ml-4">
@@ -79,7 +79,7 @@ const Index = () => {
                 columns={[
                     { label: 'Registry', name: 'registry' },
                     {
-                        label: 'Plot',
+                        label: 'Article',
                         name: 'plot',
                         renderCell: row => row.plot.plot_number
                     },
