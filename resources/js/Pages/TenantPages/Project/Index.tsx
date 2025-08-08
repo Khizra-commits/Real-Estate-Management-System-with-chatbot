@@ -56,7 +56,7 @@ const Index = ({ project_inventory, projects }: IndexProps) => {
     {
       label: 'Block',
       name: 'block',
-      renderCell: (row: Inventory) => <>{row.block?.name ?? 'N/A'}</>,
+      renderCell: (row: Inventory) => <>{row.block_type_name + ' ' + (row.block?.name ?? 'N/A')}</>,
     },
     {
       label: 'Category',
@@ -64,7 +64,7 @@ const Index = ({ project_inventory, projects }: IndexProps) => {
       renderCell: (row: Inventory) => <>{row.plot_category?.name ?? 'N/A'}</>,
     },
     {
-      label: 'Plot#',
+      label: 'Plot/Apartment#',
       name: 'plot_number',
       renderCell: (row: Inventory) => <>{row.plot_number}</>,
     },

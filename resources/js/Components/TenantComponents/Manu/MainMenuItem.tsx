@@ -29,7 +29,7 @@ export default function MainMenuItem({
   );
 
   const buttonClasses = classNames(
-    'flex items-center py-0.5 px-1 space-x-3 w-full transition-all duration-300 cursor-pointer',
+    'flex items-center py-0.5 px-1 space-x-3 w-medium transition-all duration-300 cursor-pointer',
     {
       'bg-[#E0F2F8] text-[#00648E] rounded-lg shadow-sm': isActive,
       'hover:bg-blue-50 text-gray-700 hover:text-[#00648E]': !isActive,

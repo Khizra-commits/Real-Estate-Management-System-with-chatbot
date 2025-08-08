@@ -101,8 +101,8 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
             <div>
               <MainMenuItem text="Projects" link="project.list" icon={<Minus size={10} />} extraClasses="opacity-70" />
               <MainMenuItem text="Blocks" link="block.list" icon={<Minus size={10} />} extraClasses="opacity-70" />
+              <MainMenuItem text="Articles" link="plot.list" icon={<Minus size={10} />} extraClasses="opacity-70" />
               <MainMenuItem text="Inventory" link="view.project" icon={<Minus size={10} />} extraClasses="opacity-70" />
-              <MainMenuItem text="Plots" link="plot.list" icon={<Minus size={10} />} extraClasses="opacity-70" />
             </div>
           )}
         </>
@@ -126,7 +126,7 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           />
           {openMenu === 'booking' && (
             <div>
-              <MainMenuItem text="Plot Bookings" link="bookings" icon={<Minus size={10} />} extraClasses="opacity-70" />
+              <MainMenuItem text="Bookings" link="bookings" icon={<Minus size={10} />} extraClasses="opacity-70" />
               <MainMenuItem text="Plans" link="payment-plans" icon={<Minus size={10} />} extraClasses="opacity-70" />
               <MainMenuItem text="Customers" link="customers" icon={<Minus size={10} />} extraClasses="opacity-70" />
               <MainMenuItem text="Cancelled" link="cancel-bookings" icon={<Minus size={10} />} extraClasses="opacity-70" />

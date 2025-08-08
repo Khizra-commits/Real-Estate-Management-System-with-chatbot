@@ -141,7 +141,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
             href={route('plot.list')}
             className="text-[#0082BE] hover:text-[#0076A8]"
           >
-            Plots
+            Articles
           </Link>
           <span className="font-medium text-[#0082BE]"> /</span> Create
         </h1>
@@ -180,7 +180,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                 >
                   <option value="" disabled>Select Block</option>
                   {filteredBlocks.map((block) => (
-                    <option key={block.id} value={block.id}>{block.name}</option>
+                    <option key={block.id} value={block.id}>{block.block_type_name} {block.name}</option>
                   ))}
                 </select>
                 {errors.type && <p className="text-sm text-red-500">{errors.type}</p>}
@@ -215,7 +215,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700">
-                  {data.unit === 'marla' ? 'Marla Quantity' : 'Plot Size'}
+                  {data.unit === 'marla' ? 'Marla Quantity' : 'Size'}
                 </label>
                 <div className="flex space-x-2">
                   {data.unit === 'marla' ? (
@@ -377,7 +377,7 @@ const Create = ({ projects, blocks, plot_categories }: CreateProps) => {
                 loading={processing}
                 type="submit"
               >
-                Create Plot
+                Create Article
               </LoadingButton>
             </div>
           </form>

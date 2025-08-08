@@ -193,7 +193,7 @@ const Create = () => {
                 <form onSubmit={submit}>
                     <div className="grid gap-2 p-6 lg:grid-cols-3">
                         <div className="col-span-3">
-                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Plot Information</h2>
+                            <h2 className="mb-2 text-sm font-semibold text-gray-800 border-b border-[#0082BE]">Article Information</h2>
                         </div>
 
                         <FieldGroup label="Project *" name="project_id" error={errors.project_id}>
@@ -222,13 +222,13 @@ const Create = () => {
                           />
                         </FieldGroup>
 
-                        <FieldGroup label="Plot *" name="plot_id" error={errors.plot_id}>
+                        <FieldGroup label="Article *" name="plot_id" error={errors.plot_id}>
                           <SelectInput
                             name="plot_id"
                             value={data.plot_id}
                             onChange={(e) => fetchPlotDetails(e.target.value)}
                             options={[
-                              { value: '', label: 'Select a plot' },
+                              { value: '', label: 'Select an article' },
                               ...plots.map(p => ({ value: p.id, label: p.plot_number }))
                             ]}
                             disabled={!data.block_id} required
@@ -252,7 +252,7 @@ const Create = () => {
                           <TextInput name="registry" value={data.registry} disabled className="bg-gray-100 text-gray-700" required/>
                         </FieldGroup>
 
-                        <FieldGroup label="Plot Price *" name="plot_price">
+                        <FieldGroup label="Article Price *" name="plot_price">
                           <TextInput name="plot_price" value={`Rs ${Number(data.plot_price).toLocaleString()}`} disabled className="bg-gray-100 text-gray-700" required/>
                         </FieldGroup>
 

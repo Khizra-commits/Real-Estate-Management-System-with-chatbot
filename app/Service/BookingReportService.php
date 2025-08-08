@@ -11,7 +11,7 @@ class BookingReportService
     {
         $query = Booking::with([
             'plot.project',
-            'plot.block',
+            'plot.block.blockType',
             'paymentPlan.installments',
         ])
             ->when($from, fn($q) => $q->whereDate('created_at', '>=', $from))
@@ -30,6 +30,8 @@ class BookingReportService
 
             $booking->total_paid = $total_paid;
             $booking->balance = $balance;
+
+            $booking->block_type = $booking->plot->block->blockType->name ?? null;
 
             return $booking;
         });

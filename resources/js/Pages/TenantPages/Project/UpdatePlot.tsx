@@ -105,7 +105,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
             href={route('plot.list')}
             className="text-[#0082BE] hover:text-[#0076A8]"
           >
-            Plots
+            Articles
           </Link>
           <span className="font-medium text-[#0082BE]"> /</span> Edit
         </h1>
@@ -314,7 +314,7 @@ const UpdatePlot = ({ singlePlot = null, projects = [], blocks = [], plot_catego
 
             <div className="flex justify-start mt-6">
               <LoadingButton loading={processing} type="submit">
-                Update Plot
+                Update Article
               </LoadingButton>
             </div>
           </form>
