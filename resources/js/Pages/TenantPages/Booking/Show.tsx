@@ -110,43 +110,59 @@ const Show = () => {
                 <div className="col-span-3 py-2 flex items-center justify-between">
                     <h2 className="text-sm font-semibold text-gray-800">Plot Information</h2>
                     <div className="flex items-center justify-between gap-3 border-gray-200">
-                        <a
-                            href={route('bookings.application-form', booking.id)} // Backend route to generate and serve the PDF
-                            className="text-[#00648E] hover:text-[#00648E]"
-                            title="Download Application Form"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <Download size={15} />
-                        </a>
-                        <a
-                            href={route('bookings.customer-summary', booking.id)}
-                            className={`text-[#00648E] hover:text-[#00648E]"
-                                ${booking.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
-                            title="Customer Summary"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <FileDown size={15} />
-                        </a>
-                        <Link
-                            href={route('bookings.cancel', booking.id)}
-                            className={`text-[#00648E] hover:text-[#00648E]"
-                                ${booking.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
-                            title="Cancel Booking"
-                        >
-                            <XCircle size={15} />
-                        </Link>
-                        <Link
-                            href={route('bookings.transfer', booking.id)}
-                            className={`text-[#00648E] hover:text-[#00648E]"
-                                ${booking.status === 'confirmed' ? 'cursor-not-allowed text-indigo-300 hover:text-gray-00 opacity-90' : ''}`}
-                            title="Transfer Booking"
-                        >
-                            <ArrowLeftRight size={15} />
-                        </Link>
-                      </div>
+                      <a
+                        href={route('bookings.application-form', booking.id)}
+                        className="flex flex-col items-center text-[#00648E] hover:text-[#004f6d] text-xs"
+                        title="Download Application Form"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Download size={15} />
+                        <span>App Form</span>
+                      </a>
+
+                      <a
+                        href={route('bookings.customer-summary', booking.id)}
+                        className={`flex flex-col items-center text-xs ${
+                          booking.status === 'confirmed'
+                            ? 'cursor-not-allowed text-indigo-300 opacity-90'
+                            : 'text-[#00648E] hover:text-[#004f6d]'
+                        }`}
+                        title="Customer Summary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <FileDown size={15} />
+                        <span>Summary</span>
+                      </a>
+
+                      <Link
+                        href={route('bookings.cancel', booking.id)}
+                        className={`flex flex-col items-center text-xs ${
+                          booking.status === 'confirmed'
+                            ? 'cursor-not-allowed text-indigo-300 opacity-90'
+                            : 'text-[#00648E] hover:text-[#004f6d]'
+                        }`}
+                        title="Cancel Booking"
+                      >
+                        <XCircle size={15} />
+                        <span>Cancel</span>
+                      </Link>
+
+                      <Link
+                        href={route('bookings.transfer', booking.id)}
+                        className={`flex flex-col items-center text-xs ${
+                          booking.status === 'confirmed'
+                            ? 'cursor-not-allowed text-indigo-300 opacity-90'
+                            : 'text-[#00648E] hover:text-[#004f6d]'
+                        }`}
+                        title="Transfer Booking"
+                      >
+                        <ArrowLeftRight size={15} />
+                        <span>Transfer</span>
+                      </Link>
                     </div>
+                  </div>
 
                     <div className="col-span-1 flex items-center">
                         <label className="block text-xs font-medium text-gray-700">Plot #</label>

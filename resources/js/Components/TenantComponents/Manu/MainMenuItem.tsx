@@ -19,37 +19,50 @@ export default function MainMenuItem({
   rightIcon,
 }: MainMenuItemProps) {
   const isNavigable = link !== '#' && !onClick;
-  const isActive = !isNavigable ? false : route().current(link + '*');
-
-  const iconClasses = classNames({
-    'text-blue': isActive,
-    'text-black-400 group-hover:text-blue': !isActive,
-  });
-
-  const textClasses = classNames({
-    'text-blue': isActive,
-    'text-black-200 group-hover:text-blue': !isActive,
-    'text-sm': true,
-  });
+  const isActive = isNavigable ? route().current(link + '*') : false;
 
   const wrapperClasses = classNames(
-    'flex items-center py-0.5 group space-x-2 cursor-pointer hover:text-[#00648E]',
+    'relative group mb-2',
     {
-      'bg-gray-100 text-[#00648E] rounded shadow': isActive,
+      'before:absolute before:-left-2 before:top-0 before:h-full before:w-1 before:bg-[#00648E] before:rounded-r-md': isActive,
+    }
+  );
+
+  const buttonClasses = classNames(
+    'flex items-center py-0.5 px-1 space-x-3 w-full transition-all duration-300 cursor-pointer',
+    {
+      'bg-[#E0F2F8] text-[#00648E] rounded-lg shadow-sm': isActive,
+      'hover:bg-blue-50 text-gray-700 hover:text-[#00648E]': !isActive,
     },
     extraClasses
   );
 
+  const iconClasses = classNames(
+    'transition-colors duration-200 text-base',
+    {
+      'text-[#00648E]': isActive,
+      'text-gray-500 group-hover:text-[#00648E]': !isActive,
+    }
+  );
+
+  const textClasses = classNames(
+    'text-sm transition-colors duration-200',
+    {
+      'text-[#00648E] font-medium': isActive,
+      'text-gray-600 group-hover:text-[#00648E]': !isActive,
+    }
+  );
+
   return (
-    <div className="mb-2">
+    <div className={wrapperClasses}>
       {isNavigable ? (
-        <Link href={route(link)} className={wrapperClasses}>
+        <Link href={route(link)} className={buttonClasses}>
           <div className={iconClasses}>{icon}</div>
           <div className={textClasses}>{text}</div>
           {rightIcon && <div className="ml-auto">{rightIcon}</div>}
         </Link>
       ) : (
-        <div onClick={onClick} className={wrapperClasses}>
+        <div onClick={onClick} className={buttonClasses}>
           <div className={iconClasses}>{icon}</div>
           <div className={textClasses}>{text}</div>
           {rightIcon && <div className="ml-auto">{rightIcon}</div>}

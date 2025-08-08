@@ -42,6 +42,17 @@ const AssignPermission: React.FC<AssignPermissionProps> = ({ permissions, user, 
         groupedPermissions[perm.module].push(perm);
     });
 
+    const handleSelectAll = (module: string) => {
+      const modulePermissions = groupedPermissions[module].map(p => p.name);
+      const allSelected = modulePermissions.every(name => selectedPermissions.includes(name));
+
+      setSelectedPermissions(prev =>
+          allSelected
+              ? prev.filter(name => !modulePermissions.includes(name)) // Uncheck all
+              : [...new Set([...prev, ...modulePermissions])] // Check all (avoid duplicates)
+      );
+    };
+
     return (
         <div className="p-4">
             <div>
@@ -80,24 +91,37 @@ const AssignPermission: React.FC<AssignPermissionProps> = ({ permissions, user, 
                                   />
                                 </button>
                                 {openModules[module] && (
-                                    <div className="px-4 py-2 space-y-1">
-                                        {groupedPermissions[module].map((permission) => (
-                                            <div key={permission.name} className="flex items-center">
-                                                <input
-                                                    type="checkbox"
-                                                    id={permission.name}
-                                                    name="permissions"
-                                                    value={permission.name}
-                                                    checked={selectedPermissions.includes(permission.name)}
-                                                    onChange={() => handleCheckboxChange(permission.name)}
-                                                    className="mr-2 text-xs"
-                                                />
-                                                <label className="text-xs" htmlFor={permission.name}>
-                                                    {permission.name}
-                                                </label>
-                                            </div>
-                                        ))}
+                                  <div className="px-4 py-2 space-y-1">
+                                    <div className="flex items-center mb-2">
+                                      <input
+                                        type="checkbox"
+                                        id={`select-all-${module}`}
+                                        checked={groupedPermissions[module].every(p => selectedPermissions.includes(p.name))}
+                                        onChange={() => handleSelectAll(module)}
+                                        className="mr-2"
+                                      />
+                                      <label htmlFor={`select-all-${module}`} className="text-xs font-semibold">
+                                        Select All
+                                      </label>
                                     </div>
+
+                                    {groupedPermissions[module].map((permission) => (
+                                      <div key={permission.name} className="flex items-center">
+                                        <input
+                                          type="checkbox"
+                                          id={permission.name}
+                                          name="permissions"
+                                          value={permission.name}
+                                          checked={selectedPermissions.includes(permission.name)}
+                                          onChange={() => handleCheckboxChange(permission.name)}
+                                          className="mr-2 text-xs"
+                                        />
+                                        <label className="text-xs" htmlFor={permission.name}>
+                                          {permission.name}
+                                        </label>
+                                      </div>
+                                    ))}
+                                  </div>
                                 )}
                             </div>
                         ))}

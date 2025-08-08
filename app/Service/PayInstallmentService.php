@@ -113,8 +113,6 @@ class PayInstallmentService
                     $paymentPlan->update(['status' => 'completed']);
 
                     if ($paymentPlan->booking) {
-                        $paymentPlan->booking()->update(['status' => 'confirmed']);
-
                         $plot = $paymentPlan->booking->plot;
                         if ($plot && $plot->project) {
                             $plot->update(['status' => true]);
@@ -122,6 +120,9 @@ class PayInstallmentService
                     }
                 } elseif ($paidInstallments > 0) {
                     $paymentPlan->update(['status' => 'active']);
+                    if ($paymentPlan->booking) {
+                        $paymentPlan->booking()->update(['status' => 'confirmed']);
+                    }
                 }
             }
         });
