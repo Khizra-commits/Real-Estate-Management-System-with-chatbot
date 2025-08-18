@@ -1,90 +1,99 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useForm } from '@inertiajs/react';
 import MainLayout from '@/Layouts/TenantLayout';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import FieldGroup from '@/Components/Form/FieldGroup';
+import Table from '@/Components/Table/Table';
+import { Bot } from 'lucide-react';
 
-const LLMQuery = () => {
+interface QueryProps {
+  response?: {
+    ok: boolean;
+    model: string;
+    sql: string;
+    results: any[];
+    error?: string;
+  };
+}
+
+const LLMQuery = ({ response }: QueryProps) => {
   const { data, setData, post, processing, reset } = useForm({
     prompt: '',
   });
 
-  const [sql, setSql] = useState<string | null>(null);
-  const [results, setResults] = useState<any[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    post(route('llm.query.run'), {
+      onSuccess: () => reset(),
+    });
+  };
 
- const submit = (e: React.FormEvent) => {
-       e.preventDefault();
-       post(route('llm.query.run'), {
-         onSuccess: () => reset(),
-       });
-     };
+  // Build columns dynamically from results
+  const columns =
+    response?.results && response.results.length > 0
+      ? Object.keys(response.results[0]).map((key) => ({
+          label: key,
+          name: key,
+        }))
+      : [];
 
   return (
     <div>
       <div>
-        <h1 className="mb-6 text-xl font-bold text-[#00648E]">
-          Ask EstaTech
+        <h1 className="mb-6 flex items-center text-sm text-gray-600">
+          Ask EstaTech Bot &nbsp;
+          <Bot size={30} className='text-[#00648E]' />
         </h1>
       </div>
 
-      <div className="max-w-4xl mx-auto overflow-hidden bg-white rounded-lg shadow-lg border border-gray-100">
-        <form onSubmit={submit}>
-          <div className="grid gap-4 p-6 lg:grid-cols-1">
-            <FieldGroup label="Your Question *" name="prompt">
-              <textarea
-                name="prompt"
-                required
-                value={data.prompt}
-                onChange={(e) => setData('prompt', e.target.value)}
-                className="w-full p-3 border rounded"
-                rows={3}
-                placeholder="e.g. Show me top 5 customers by revenue in 2024"
-              />
-            </FieldGroup>
-
-            {error && (
-              <div className="text-red-600 text-sm">{error}</div>
-            )}
-
-            {results.length > 0 && (
-              <div className="lg:col-span-1">
-                <h3 className="font-semibold mb-2">Results ({results.length})</h3>
-                <div className="overflow-auto border rounded">
-                  <table className="min-w-full bg-white">
-                    <thead>
-                      <tr>
-                        {Object.keys(results[0]).map((k) => (
-                          <th key={k} className="px-4 py-2 text-left border">{k}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {results.map((row, idx) => (
-                        <tr key={idx}>
-                          {Object.values(row).map((v, i) => (
-                            <td key={i} className="px-4 py-2 border">{String(v)}</td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {!sql && !error && results.length === 0 && (
-              <div className="text-gray-500 text-sm">Ask me anything.</div>
-            )}
-          </div>
-
-          <div className="flex items-center justify-end px-6 py-2 bg-gray-50 border-t border-gray-200">
-            <LoadingButton loading={processing} type="submit" className="btn-indigo">
+      <form onSubmit={submit}>
+        <div className="w-full max-w-2xl mx-auto">
+        <div className="relative">
+          <FieldGroup
+            name="prompt"
+            label="Ask your question"
+          >
+            <input
+              type="text"
+              name="prompt"
+              value={data.prompt}
+              onChange={(e) => setData('prompt', e.target.value)}
+              placeholder="here..."
+              className="w-full pl-4 pr-24 py-3 rounded-xl shadow-sm border border-gray-300 focus:border-[#0082BE] focus:ring-[#0082BE] outline-none"
+            />
+          </FieldGroup>
+          <div className="absolute right-0 top-5">
+            <LoadingButton loading={processing} type="submit" className="bg-[#0082BE] text-white py-2 px-4 rounded-lg">
               Ask
             </LoadingButton>
           </div>
-        </form>
+        </div>
       </div>
+      </form>
+
+      {/* Results Table */}
+      {response?.results && response.results.length > 0 && (
+        <div className="mt-6">
+          <h3 className="font-semibold text-[#00648E] mb-2">
+            Results ({response.results.length})
+          </h3>
+          <Table columns={columns} rows={response.results} />
+        </div>
+      )}
+
+      {/* Error */}
+      {response?.error && (
+        <div className="mt-4 text-red-600 text-sm">{response.error}</div>
+      )}
+
+       {/* SQL Display */}
+      {/* {response?.sql && (
+        <div className="mt-6 p-4 bg-gray-50 rounded-lg shadow border">
+          <h3 className="font-semibold text-[#00648E] mb-2">Generated SQL</h3>
+          <pre className="text-sm">{response.sql}</pre>
+        </div>
+      )} */}
+
     </div>
   );
 };

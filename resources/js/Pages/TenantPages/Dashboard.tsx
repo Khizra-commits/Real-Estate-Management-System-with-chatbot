@@ -126,7 +126,7 @@ function DashboardPage() {
       </div>
 
       {/* EstaTech Bot icon that click will open chat */}
-      <div className="fixed bottom-8 right-10 group">
+      <div className="fixed bottom-8 right-10 group border-b backdrop-blur-md bg-white/20 border-white/30 shadow-lg rounded-t-2xl">
         {/* Bot Button */}
         <Link href={route('llm.query')}>
           <button className="bg-white/60 text-[#0082BE] p-2 border border-grey rounded-full shadow-lg animate-bounce hover:animate-none">

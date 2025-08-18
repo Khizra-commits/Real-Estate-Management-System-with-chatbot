@@ -77,12 +77,14 @@ class LLMQueryController extends Controller
         }
 
         // Step 6: Return for frontend
-        return response()->json([
-            'ok' => true,
-            'model' => $model,
-            'prompt' => $prompt,
-            'sql' => $sql,
-            'results' => $result
+        return Inertia::render('TenantPages/LLM/Query', [
+            'response' => [
+                'ok' => true,
+                'model' => $model,
+                'prompt' => $prompt,
+                'sql' => $sql,
+                'results' => $result
+            ]
         ]);
     }
 
