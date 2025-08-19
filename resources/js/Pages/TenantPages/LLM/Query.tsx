@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from '@inertiajs/react';
 import MainLayout from '@/Layouts/TenantLayout';
 import LoadingButton from '@/Components/Button/LoadingButton';
@@ -13,12 +13,15 @@ interface QueryProps {
     sql: string;
     results: any[];
     error?: string;
+    count?: number;
+    message?: string;
+    prompt?: string;
   };
 }
 
 const LLMQuery = ({ response }: QueryProps) => {
   const { data, setData, post, processing, reset } = useForm({
-    prompt: '',
+    prompt: response?.prompt || '',
   });
 
   const submit = (e: React.FormEvent) => {
@@ -28,7 +31,7 @@ const LLMQuery = ({ response }: QueryProps) => {
     });
   };
 
-  // Build columns dynamically from results
+  // Build table columns dynamically
   const columns =
     response?.results && response.results.length > 0
       ? Object.keys(response.results[0]).map((key) => ({
@@ -36,47 +39,67 @@ const LLMQuery = ({ response }: QueryProps) => {
           name: key,
         }))
       : [];
+  const [prompt, setPrompt] = useState(route().params.search || "");
+
+  // Infer user intent from prompt
+  const intent = response?.prompt
+    ? (() => {
+        const p = response.prompt.toLowerCase();
+        if (p.startsWith("how many") || p.includes("count")) return "count";
+        if (p.startsWith("show") || p.startsWith("list") || p.startsWith("give me")) return "show";
+        return "other";
+      })()
+    : "other";
 
   return (
     <div>
-      <div>
-        <h1 className="mb-6 flex items-center text-sm text-gray-600">
-          Ask EstaTech Bot &nbsp;
-          <Bot size={30} className='text-[#00648E]' />
+      <div className='flex'>
+        <h1 className="mb-6 text-lg text-gray-600">
+          EstaTech Bot here...&nbsp;
         </h1>
+        <Bot size={30} className="text-[#00648E]" />
       </div>
 
+      {/* Form */}
       <form onSubmit={submit}>
         <div className="w-full max-w-2xl mx-auto">
-        <div className="relative">
-          <FieldGroup
-            name="prompt"
-            label="Ask your question"
-          >
-            <input
-              type="text"
-              name="prompt"
-              value={data.prompt}
-              onChange={(e) => setData('prompt', e.target.value)}
-              placeholder="here..."
-              className="w-full pl-4 pr-24 py-3 rounded-xl shadow-sm border border-gray-300 focus:border-[#0082BE] focus:ring-[#0082BE] outline-none"
-            />
-          </FieldGroup>
-          <div className="absolute right-0 top-5">
-            <LoadingButton loading={processing} type="submit" className="bg-[#0082BE] text-white py-2 px-4 rounded-lg">
-              Ask
-            </LoadingButton>
+          <div className="relative">
+            <FieldGroup name="prompt" label="Ask your question">
+              <input
+                type="text"
+                name="prompt"
+                value={data.prompt}
+                onChange={(e) => setData('prompt', e.target.value)}
+                placeholder="here..."
+                className="w-full pl-4 pr-24 py-3 rounded-xl shadow-sm border border-gray-300 focus:border-[#0082BE] focus:ring-[#0082BE] outline-none"
+              />
+            </FieldGroup>
+            <div className="absolute right-0 top-5">
+              <LoadingButton
+                loading={processing}
+                type="submit"
+                className="bg-[#0082BE] text-white py-2 px-4 rounded-lg"
+              >
+                Ask
+              </LoadingButton>
+            </div>
           </div>
         </div>
-      </div>
       </form>
+
+      {/* Response Summary */}
+      <div className="mt-6">
+        <h3 className="font-semibold text-[#00648E] mb-2">Response</h3>
+        {response?.message ? (
+          <p>{response.message}</p>
+        ) : (
+          <p>No response yet. Try asking a question.</p>
+        )}
+      </div>
 
       {/* Results Table */}
       {response?.results && response.results.length > 0 && (
         <div className="mt-6">
-          <h3 className="font-semibold text-[#00648E] mb-2">
-            Results ({response.results.length})
-          </h3>
           <Table columns={columns} rows={response.results} />
         </div>
       )}
@@ -85,15 +108,6 @@ const LLMQuery = ({ response }: QueryProps) => {
       {response?.error && (
         <div className="mt-4 text-red-600 text-sm">{response.error}</div>
       )}
-
-       {/* SQL Display */}
-      {/* {response?.sql && (
-        <div className="mt-6 p-4 bg-gray-50 rounded-lg shadow border">
-          <h3 className="font-semibold text-[#00648E] mb-2">Generated SQL</h3>
-          <pre className="text-sm">{response.sql}</pre>
-        </div>
-      )} */}
-
     </div>
   );
 };
