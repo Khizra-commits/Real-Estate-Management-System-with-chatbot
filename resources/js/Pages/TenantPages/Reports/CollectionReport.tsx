@@ -51,8 +51,8 @@ const Collection = () => {
                 { label: 'Amount', name: 'amount', renderCell: row => row.amount },
              ]}
             rows={reportRows}
+            pagination={{ links }}
           />
-          <Pagination links={links} />
     </div>
   );
 };

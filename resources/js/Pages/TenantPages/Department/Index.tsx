@@ -108,15 +108,15 @@ const Index = () => {
                     }
                 ]}
                 rows={departments.data}
+                pagination={departments}
             />
-            <Pagination links={departments.links} />
 
             <ConfirmationDialog
                 isOpen={deleteDialog.isOpen}
                 onClose={handleCloseDelete}
                 onConfirm={handleConfirmDelete}
-                title="Delete Account"
-                message="Are you sure you want to delete this account? This action cannot be undone."
+                title="Delete Department"
+                message="Are you sure you want to delete this department? This action cannot be undone."
                 confirmText="Delete"
                 type="danger"
             />

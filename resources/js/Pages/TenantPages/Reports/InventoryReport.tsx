@@ -50,8 +50,8 @@ const Inventory = () => {
                 { label: 'Status', name: 'status', renderCell: row => row.status ? 'Sold' : 'Available' },
              ]}
             rows={reportRows}
+            pagination={{ links }}
           />
-          <Pagination links={links} />
     </div>
   );
 };

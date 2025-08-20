@@ -136,6 +136,7 @@ const Installments = ({ payment_plan }: Props) => {
                   }
                 ]}
                 rows={payment_plan?.installments || []}
+                pagination={payment_plan?.installments || []}
             />
             {/* Pay Confirmation Dialog */}
             <ConfirmationDialog

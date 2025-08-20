@@ -12,7 +12,7 @@ class DesignationController extends Controller
     {
         $designations = Designation::select('id', 'title')
             ->orderBy('title')
-            ->paginate(10)
+            ->paginate(8)
             ->toArray();
 
         return inertia('TenantPages/Designation/Index', [

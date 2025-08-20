@@ -142,8 +142,8 @@ const Index = () => {
                     }
                 ]}
                 rows={accounts.data}
+                pagination={accounts}
             />
-            <Pagination links={accounts.links} />
 
             <ConfirmationDialog
                 isOpen={deleteDialog.isOpen}

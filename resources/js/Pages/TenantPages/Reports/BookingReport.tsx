@@ -55,8 +55,8 @@ const Booking = () => {
                 { label: 'Balance', name: 'balance', renderCell: row => row.balance },
              ]}
             rows={reportRows}
+            pagination={{ links }}
           />
-          <Pagination links={links} />
     </div>
   );
 };

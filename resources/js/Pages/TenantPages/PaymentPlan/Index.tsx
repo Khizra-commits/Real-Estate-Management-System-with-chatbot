@@ -41,6 +41,7 @@ interface Props {
 
 const Index = () => {
     const { payment_plans } = usePage<{ payment_plans: Props['payment_plans'] }>().props;
+    console.log(payment_plans.data);
     const [deleteDialog, setDeleteDialog] = useState<{
         isOpen: boolean;
         paymentPlanId: number | null;
@@ -146,8 +147,8 @@ const Index = () => {
                     }
                 ]}
                 rows={payment_plans.data}
+                pagination={payment_plans}
             />
-            <Pagination links={payment_plans.links} />
 
             <ConfirmationDialog
                 isOpen={deleteDialog.isOpen}

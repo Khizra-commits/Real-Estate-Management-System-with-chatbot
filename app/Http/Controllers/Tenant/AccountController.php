@@ -16,7 +16,7 @@ class AccountController extends Controller
 {
     public function index(): Response
     {
-        $accounts = Account::paginate(10);
+        $accounts = Account::paginate(8);
         $accounts->load('bank');
 
         // Transform accounts collection to add computed closing balance for each account

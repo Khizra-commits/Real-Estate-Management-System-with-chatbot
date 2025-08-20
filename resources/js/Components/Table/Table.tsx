@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { router } from '@inertiajs/react';
 import get from 'lodash/get';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface TableProps<T> {
   columns: {
@@ -9,17 +8,21 @@ interface TableProps<T> {
     renderCell?: (row: T) => React.ReactNode;
   }[];
   rows: T[];
+  pagination: {
+    current_page: number;
+    last_page: number;
+    total: number;
+    from: number;
+    to: number;
+    links: { url: string | null; label: string; active: boolean }[];
+  };
 }
 
-export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
-  const [currentPage, setCurrentPage] = useState(1);
-  const recordsPerPage = 8;
-
-  const indexOfLastRecord = currentPage * recordsPerPage;
-  const indexOfFirstRecord = indexOfLastRecord - recordsPerPage;
-  const currentRecords = rows.slice(indexOfFirstRecord, indexOfLastRecord);
-
-  const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
+export default function Table<T>({ columns = [], rows = [], pagination }: TableProps<T>) {
+  const handlePageChange = (url: string | null) => {
+    if (!url) return;
+    router.get(url, {}, { preserveState: true, preserveScroll: true });
+  };
 
   return (
     <div className="p-4">
@@ -42,7 +45,7 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
               </tr>
             </thead>
             <tbody>
-              {currentRecords.length === 0 ? (
+              {rows.length === 0 ? (
                 <tr>
                   <td
                     className="px-4 py-4 text-center text-gray-500 border-t"
@@ -52,7 +55,7 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
                   </td>
                 </tr>
               ) : (
-                currentRecords.map((row, rowIndex) => (
+                rows.map((row, rowIndex) => (
                   <tr
                     key={rowIndex}
                     className={`border-b hover:bg-blue-50 ${
@@ -79,25 +82,22 @@ export default function Table<T>({ columns = [], rows = [] }: TableProps<T>) {
         {/* Pagination */}
         <div className="flex flex-col sm:flex-row justify-between items-center px-2 py-1.5 border-t bg-[#F9FBFC] text-sm text-gray-600 rounded-b-xl">
           <div className="mb-2 sm:mb-0">
-            Showing {indexOfFirstRecord + 1} to{' '}
-            {Math.min(indexOfLastRecord, rows.length)} of {rows.length} entries
+            Showing {pagination.from} to {pagination.to} of {pagination.total} entries
           </div>
           <div className="flex space-x-2">
-            <button
-              onClick={() => paginate(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="px-1 py-1 bg-[#0082BE] text-white rounded hover:bg-[#006A9C] disabled:opacity-50 text-sm"
-            >
-              <ChevronLeft />
-            </button>
-            <span className="self-center">{currentPage}</span>
-            <button
-              onClick={() => paginate(currentPage + 1)}
-              disabled={currentPage === Math.ceil(rows.length / recordsPerPage)}
-              className="px-1 py-1 bg-[#0082BE] text-white rounded hover:bg-[#006A9C] disabled:opacity-50 text-sm"
-            >
-              <ChevronRight />
-            </button>
+            {pagination.links.map((link, idx) => (
+              <button
+                key={idx}
+                onClick={() => handlePageChange(link.url)}
+                disabled={!link.url}
+                className={`px-2 py-1 rounded ${
+                  link.active
+                    ? 'bg-[#0082BE] text-white'
+                    : 'bg-white border text-gray-700 hover:bg-gray-100'
+                } ${!link.url ? 'opacity-50 cursor-not-allowed' : ''}`}
+                dangerouslySetInnerHTML={{ __html: link.label }}
+              />
+            ))}
           </div>
         </div>
       </div>

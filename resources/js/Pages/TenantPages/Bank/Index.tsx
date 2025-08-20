@@ -95,6 +95,7 @@ const Index = () => {
                     }
                 ]}
                 rows={banks.data}
+                pagination={banks}
             />
 
             <ConfirmationDialog

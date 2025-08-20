@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\LLMQueryController;
+use App\Http\Controllers\LogController;
 use App\Http\Controllers\Tenant\AccountController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Tenant\DashboardController;
@@ -204,8 +205,13 @@ Route::middleware([
         Route::get('booking-report', [ReportController::class, 'bookingReport'])->name('booking-report')->middleware('permission:view booking report');
         Route::get('inventory-report', [ReportController::class, 'inventoryReport'])->name('inventory-report')->middleware('permission:view inventory report');
         Route::get('collection-report', [ReportController::class, 'collectionReport'])->name('collection-report')->middleware('permission:view collection report');
+
+        //LLM Query routes
         Route::get('/llm-query', [LLMQueryController::class, 'index'])->name('llm.query');
         Route::post('/llm-query', [LLMQueryController::class, 'run'])->name('llm.query.run');
         Route::get('/llm-query/test', [LLMQueryController::class, 'groqTest'])->name('llm.query.test');
+
+        //Logs routes
+        Route::get('logs', [LogController::class, 'index'])->name('logs');
     });
 });

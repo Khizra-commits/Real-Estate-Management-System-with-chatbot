@@ -12,7 +12,7 @@ class DepartmentController extends Controller
 {
     public function index(Request $request)
     {
-        $departments = Department::paginate(10);
+        $departments = Department::paginate(8);
 
         return Inertia::render('TenantPages/Department/Index', [
             'departments' => $departments->toArray(),

@@ -70,6 +70,7 @@ const profitLoss = () => {
             { label: 'Amount', name: 'debit', renderCell: row => row.debit }
           ]}
           rows={expenseRows}
+          pagination={{ links }}
         />
 
       {/* Profit or Loss */}

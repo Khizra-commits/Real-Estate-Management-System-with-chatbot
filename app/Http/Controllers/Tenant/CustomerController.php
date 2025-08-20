@@ -29,7 +29,7 @@ class CustomerController extends Controller
             'users' => new UserCollection(
                  User::role('Customer')
                 ->with('details')
-                ->paginate(50)
+                ->paginate(8)
             ),
         ]);
     }

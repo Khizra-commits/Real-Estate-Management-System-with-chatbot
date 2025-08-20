@@ -21,7 +21,7 @@ class PaymentPlanController extends Controller
     {
         $paymentPlans = PaymentPlan::with(['booking.customer'])
             ->latest()
-            ->paginate(10);
+            ->paginate(8);
 
         return Inertia::render('TenantPages/PaymentPlan/Index', [
             'payment_plans' => $paymentPlans->toArray()
@@ -51,9 +51,11 @@ class PaymentPlanController extends Controller
 
     public function showInstallments(PaymentPlan $paymentPlan)
     {
-        $paymentPlan->load(['booking.customer', 'installments']);
+        $paymentPlans = PaymentPlan::with(['booking.customer', 'installments'])
+            ->paginate(8);
+            dd($paymentPlans);
         return Inertia::render('TenantPages/PaymentPlan/Installments', [
-            'payment_plan' => $paymentPlan->toArray(),
+            'payment_plan' => $paymentPlans,
         ]);
     }
 

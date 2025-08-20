@@ -16,7 +16,7 @@ class CancelBookingController extends Controller
         return Inertia::render('TenantPages/CancelBooking/Index', [
             'cancelBookings' => CancelBooking::with(['booking.plot', 'booking.customer'])
                 ->latest()
-                ->paginate(10)
+                ->paginate(8)
                 ->toArray(),
         ]);
     }

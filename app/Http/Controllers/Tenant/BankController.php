@@ -10,7 +10,7 @@ class BankController extends Controller
 {
     public function index()
     {
-        $banks = Bank::paginate(50);
+        $banks = Bank::paginate(8);
         return inertia('TenantPages/Bank/Index',
             [
                 'banks' => $banks->toArray(),

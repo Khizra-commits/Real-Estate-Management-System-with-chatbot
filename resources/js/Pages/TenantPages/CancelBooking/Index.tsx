@@ -128,8 +128,8 @@ const Index = () => {
                     }
                 ]}
                 rows={cancelBookings.data}
+                pagination={cancelBookings}
             />
-            <Pagination links={cancelBookings.links} />
 
             <ConfirmationDialog
                 isOpen={deleteDialog.isOpen}

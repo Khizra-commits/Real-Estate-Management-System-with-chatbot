@@ -79,8 +79,8 @@ const TrialBalance = () => {
           },
         ]}
         rows={reportRows}
+        pagination={{ links }}
       />
-      <Pagination links={links} />
     </div>
   );
 };
