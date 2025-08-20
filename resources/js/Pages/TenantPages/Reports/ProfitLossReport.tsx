@@ -24,7 +24,7 @@ const profitLoss = () => {
   });
 
   const reportRows: User[] = profitLoss?.data ?? [];
-  const links = profitLoss?.meta?.links ?? [];
+  const links = profitLoss?.links ?? [];
 
   const incomeRows = reportRows.filter(item => item.nature === 'Income');
   const expenseRows = reportRows.filter(item => item.nature === 'Expense');
@@ -60,6 +60,7 @@ const profitLoss = () => {
             { label: 'Amount', name: 'credit', renderCell: row => row.credit }
           ]}
           rows={incomeRows}
+          pagination={{ links }}
         />
 
       {/* Expense Table */}

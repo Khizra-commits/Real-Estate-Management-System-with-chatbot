@@ -10,7 +10,7 @@ const Accounts = () => {
     accountsReport: PaginatedData<User>;
     filters: { from?: string; to?: string };
   };
-  const links = accountsReport?.meta?.links ?? [];
+  const links = accountsReport?.links ?? [];
 
   const { data: filterData, setData, get, reset } = useForm({
     from: initialFilters?.from || '',

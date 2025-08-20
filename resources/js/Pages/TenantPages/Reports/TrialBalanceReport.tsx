@@ -22,7 +22,7 @@ const TrialBalance = () => {
     }>().props;
 
   // const data = trialBalance?.data ?? [];
-  const links = trialBalance?.meta?.links ?? [];
+  const links = trialBalance?.links ?? [];
 
   const { data: filterData, setData, get, reset } = useForm({
       from: initialFilters?.from || '',

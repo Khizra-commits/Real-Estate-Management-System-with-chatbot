@@ -16,9 +16,9 @@ class CollectionReportService
             $query->whereBetween('created_at', [$from, $to]);
         }
 
-        $payments = $query->get();
+        $payments = $query->paginate(8);
 
-        $data = $payments->map(function ($payment) {
+        $data = $payments->transform(function ($payment) {
             $booking = $payment->installment->paymentPlan->booking ?? null;
             return [
                 'sr' => $payment->id,

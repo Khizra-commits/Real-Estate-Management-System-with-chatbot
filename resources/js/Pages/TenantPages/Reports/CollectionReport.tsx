@@ -10,7 +10,7 @@ const Collection = () => {
     collectionReport: PaginatedData<User>;
     filters: { from?: string; to?: string };
   };
-  const links = collectionReport?.meta?.links ?? [];
+  const links = collectionReport?.links ?? [];
 
   const { data: filterData, setData, get, reset } = useForm({
     from: initialFilters?.from || '',
