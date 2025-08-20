@@ -136,8 +136,8 @@ const Index = () => {
                     }
                 ]}
                 rows={transferBookings.data}
+                pagination={transferBookings}
             />
-            <Pagination links={transferBookings.links} />
 
             <ConfirmationDialog
                 isOpen={deleteDialog.isOpen}

@@ -99,6 +99,7 @@ const Index = () => {
           }
         ]}
         rows={data}
+        pagination={{ links }}
       />
 
       <ConfirmationDialog

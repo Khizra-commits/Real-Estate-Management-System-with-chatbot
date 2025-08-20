@@ -18,7 +18,7 @@ class BookingReportService
             ->when($to, fn($q) => $q->whereDate('created_at', '<=', $to))
             ->latest();
 
-        $bookings = $query->paginate(10);
+        $bookings = $query->paginate(8);
 
         // Append totals
         $bookings->getCollection()->transform(function ($booking) {

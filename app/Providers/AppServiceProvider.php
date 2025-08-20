@@ -2,12 +2,21 @@
 
 namespace App\Providers;
 
+use App\Models\Tenant\Booking\Booking;
+use App\Models\Tenant\Booking\PaymentInstallment;
+use App\Models\Tenant\Booking\PaymentPlan;
+use App\Models\Tenant\Finance\Payment;
+use App\Models\tenant\project_module\Block;
+use App\Models\tenant\project_module\Plot;
+use App\Models\tenant\project_module\Project;
+use App\Models\Tenant\User;
+use App\Models\Tenant\Finance\Transaction;
+use App\Observers\GenericObserver;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,8 +44,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         JsonResource::withoutWrapping();
-
         $this->bootRoute();
+
+        Project::observe(GenericObserver::class);
+        Block::observe(GenericObserver::class);
+        Plot::observe(GenericObserver::class);
+        Booking::observe(GenericObserver::class);
+        PaymentPlan::observe(GenericObserver::class);
+        PaymentInstallment::observe(GenericObserver::class);
+        Transaction::observe(GenericObserver::class);
+        Payment::observe(GenericObserver::class);
+        User::observe(GenericObserver::class);
     }
 
     public function bootRoute(): void

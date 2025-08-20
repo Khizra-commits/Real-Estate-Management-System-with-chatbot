@@ -25,7 +25,7 @@ class BookingController extends Controller
             'bookings' => Booking::with(['plot', 'customer'])
                 ->where('status', '!=', 'cancelled')
                 ->latest()
-                ->paginate(10)
+                ->paginate(8)
                 ->toArray(),
         ]);
     }

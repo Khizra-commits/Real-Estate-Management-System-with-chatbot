@@ -171,8 +171,8 @@ const Index = () => {
                     }
                 ]}
                 rows={vouchers.data}
+                pagination={vouchers}
             />
-            <Pagination links={vouchers.links} />
 
             <ConfirmationDialog
                 isOpen={deleteDialog.isOpen}

@@ -9,6 +9,7 @@ import {
   CreditCard,
   Minus,
   FileText,
+  LucideGhost,
 } from 'lucide-react';
 
 interface MainMenuProps {
@@ -216,6 +217,7 @@ export default function MainMenu({ className, modules }: MainMenuProps) {
           )}
         </>
       )}
+      <MainMenuItem text="Logs" link="logs" icon={<LucideGhost size={16} />} />
     </div>
   );
 }

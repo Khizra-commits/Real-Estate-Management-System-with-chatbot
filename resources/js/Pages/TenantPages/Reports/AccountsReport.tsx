@@ -58,8 +58,8 @@ const Accounts = () => {
                 { label: 'Status', name: 'status', renderCell: row => row.transactionStatus }
              ]}
             rows={reportRows}
+            pagination={{ links }}
           />
-          <Pagination links={links} />
     </div>
   );
 };

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 class AccountsReportService
 {
-    public static function getAccountsReport(?string $from = null, ?string $to = null, int $perPage = 50): LengthAwarePaginator
+    public static function getAccountsReport(?string $from = null, ?string $to = null, int $perPage = 8): LengthAwarePaginator
     {
         $query = DB::table('accounts')
             ->join('journals', 'accounts.id', '=', 'journals.account_id')

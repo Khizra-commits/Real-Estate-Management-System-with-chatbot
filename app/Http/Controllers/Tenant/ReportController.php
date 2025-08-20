@@ -20,7 +20,7 @@ class ReportController extends Controller
 
         $query = TrialBalanceService::getTrialBalanceQuery($from, $to);
 
-        $paginated = $query->paginate(50)->through(function ($row) {
+        $paginated = $query->paginate(8)->through(function ($row) {
             $row->closing_balance = $row->debit - $row->credit;
             return $row;
         });
@@ -38,7 +38,7 @@ class ReportController extends Controller
         $service = new ProfitLossService($from, $to);
         $report = $service->report()->map->toArray();
 
-        $perPage = 50;
+        $perPage = 8;
         $page = $request->input('page', 1);
         $items = collect($report);
 

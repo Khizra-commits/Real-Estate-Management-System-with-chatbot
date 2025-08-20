@@ -16,7 +16,7 @@ class TransferBookingController extends Controller
         return Inertia::render('TenantPages/TransferBooking/Index', [
             'transferBookings' => TransferBooking::with(['booking.plot', 'booking.customer'])
                 ->latest()
-                ->paginate(10)
+                ->paginate(8)
                 ->toArray()
         ]);
     }

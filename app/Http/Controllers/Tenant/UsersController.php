@@ -31,7 +31,7 @@ class UsersController extends Controller
                     ->whereDoesntHave('roles', function ($query) {
                         $query->where('name', 'Customer');
                     })
-                    ->paginate(50)
+                    ->paginate(8)
             ),
         ]);
     }

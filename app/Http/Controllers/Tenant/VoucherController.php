@@ -17,7 +17,7 @@ class VoucherController extends Controller
 {
     public function index()
     {
-        $vouchers = Transaction::with('journals')->paginate(10);
+        $vouchers = Transaction::with('journals')->paginate(5);
 
         return Inertia::render('TenantPages/Voucher/Index', [
             'vouchers' => $vouchers->toArray(),
