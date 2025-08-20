@@ -10,7 +10,7 @@ const Inventory = () => {
     inventoryReport: PaginatedData<User>;
     filters: { from?: string; to?: string };
   };
-  const links = inventoryReport?.meta?.links ?? [];
+  const links = inventoryReport?.links ?? [];
 
   const { data: filterData, setData, get, reset } = useForm({
     from: initialFilters?.from || '',

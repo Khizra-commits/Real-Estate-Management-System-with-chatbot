@@ -10,7 +10,7 @@ const Booking = () => {
     bookingReport: PaginatedData<User>;
     filters: { from?: string; to?: string };
   };
-  const links = bookingReport?.meta?.links ?? [];
+  const links = bookingReport?.links ?? [];
 
   const { data: filterData, setData, get, reset } = useForm({
     from: initialFilters?.from || '',

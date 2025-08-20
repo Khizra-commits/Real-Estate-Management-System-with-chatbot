@@ -26,7 +26,7 @@ class ReportController extends Controller
         });
 
         return inertia('TenantPages/Reports/TrialBalanceReport', [
-            'trialBalance' => $paginated,
+            'trialBalance' => $paginated->toArray(),
         ]);
     }
 
@@ -51,7 +51,7 @@ class ReportController extends Controller
         );
 
         return inertia('TenantPages/Reports/ProfitLossReport', [
-            'profitLoss' => $paginated,
+            'profitLoss' => $paginated->toArray(),
             'summary' => $service->summary(),
         ]);
     }
@@ -64,7 +64,7 @@ class ReportController extends Controller
         $accountsReport = AccountsReportService::getAccountsReport($from, $to);
 
         return inertia('TenantPages/Reports/AccountsReport', [
-            'accountsReport' => $accountsReport,
+            'accountsReport' => $accountsReport->toArray(),
         ]);
     }
 
@@ -76,7 +76,7 @@ class ReportController extends Controller
         $bookingReport = (new BookingReportService())->getBookingReport($from, $to);
 
         return inertia('TenantPages/Reports/BookingReport', [
-            'bookingReport' => $bookingReport,
+            'bookingReport' => $bookingReport->toArray(),
         ]);
     }
 

@@ -51,13 +51,15 @@ class PaymentPlanController extends Controller
 
     public function showInstallments(PaymentPlan $paymentPlan)
     {
-        $paymentPlans = PaymentPlan::with(['booking.customer', 'installments'])
-            ->paginate(8);
-            dd($paymentPlans);
+        $paymentPlan->load(['booking.customer']);
+        $installments = $paymentPlan->installments()->paginate(8);
+
         return Inertia::render('TenantPages/PaymentPlan/Installments', [
-            'payment_plan' => $paymentPlans,
+            'payment_plan' => $paymentPlan,
+            'installments' => $installments,
         ]);
     }
+
 
     public function destroy(PaymentPlan $paymentPlan)
     {

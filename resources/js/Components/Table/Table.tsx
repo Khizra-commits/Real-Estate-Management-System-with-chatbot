@@ -97,7 +97,7 @@ export default function Table<T>({ columns = [], rows = [], pagination }: TableP
                 } ${!link.url ? 'opacity-50 cursor-not-allowed' : ''}`}
                 dangerouslySetInnerHTML={{ __html: link.label }}
               />
-            ))}
+            )) || null}
           </div>
         </div>
       </div>
