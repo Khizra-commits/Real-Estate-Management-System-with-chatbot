@@ -78,7 +78,28 @@ const Index = () => {
                         renderCell: row => row.entity_type
                     },
                     {
-                        label: 'Message',
+                      label: 'Date',
+                      name: 'created_at',
+                      renderCell: row =>
+                        new Date(row.created_at).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                        }),
+                    },
+                    {
+                      label: 'Time',
+                      name: 'created_at',
+                      renderCell: row =>
+                        new Date(row.created_at).toLocaleTimeString('en-US', {
+                          hour12: false,   // 24-hour format
+                          hour: '2-digit',
+                          minute: '2-digit',
+                          second: '2-digit',
+                        }),
+                    },
+                    {
+                        label: 'Details',
                         name: 'message',
                         renderCell: row => row.message
                     },
