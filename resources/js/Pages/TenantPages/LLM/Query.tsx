@@ -97,12 +97,51 @@ const LLMQuery = ({ response }: QueryProps) => {
         )}
       </div>
 
-      {/* Results Table */}
-      {response?.results && response.results.length > 0 && (
-        <div className="mt-6">
-          <Table columns={columns} rows={response.results} />
-        </div>
-      )}
+{/* Results Table */}
+{response?.results && response.results.length > 0 && (
+  <div className="mt-6 overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+    <table className="min-w-full text-sm">
+      <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+        <tr>
+          {Object.keys(response.results[0]).map((key) => (
+            <th key={key} className="px-4 py-2 text-left font-medium">{key}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-gray-100">
+        {response.results.map((row, i) => (
+          <tr key={i} className="hover:bg-gray-50">
+            {Object.keys(row).map((col) => {
+              const value = row[col];
+              return (
+                <td key={col} className="px-4 py-2 text-gray-700">
+                  {typeof value === "boolean" ? (
+                    <span
+                      className={`px-2 py-0.5 text-xs rounded-full font-medium ${
+                        value
+                          ? "bg-green-100 text-green-700"
+                          : "bg-red-100 text-red-700"
+                      }`}
+                    >
+                      {value ? "Yes" : "No"}
+                    </span>
+                  ) : typeof value === "number" ? (
+                    <span className="text-blue-700 font-semibold">{value}</span>
+                  ) : (
+                    <span className="truncate max-w-[200px] inline-block" title={String(value)}>
+                      {String(value)}
+                    </span>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
 
       {/* Error */}
       {response?.error && (
