@@ -25,7 +25,7 @@ export default function Table<T>({ columns = [], rows = [], pagination }: TableP
   };
 
   return (
-    <div className="p-4">
+    <div className="pr-10 pl-10 pt-5 pb-5">
       <div className="bg-white rounded-xl shadow border max-w mx-auto text-sm">
         <div className="overflow-x-auto rounded-t-xl">
           <table className="w-full text-left table-auto">
