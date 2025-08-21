@@ -12,7 +12,7 @@ class InventoryReportService
         $query->whereBetween('created_at', [$from, $to]);
     }
 
-    $plots = $query->get();
+    $plots = $query->paginate(8);
     $plots->transform(function ($plot) {
         $plot->block_type = $plot->block->blockType->name ?? null;
         return $plot;

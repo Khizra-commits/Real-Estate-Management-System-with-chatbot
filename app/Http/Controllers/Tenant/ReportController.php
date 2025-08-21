@@ -99,6 +99,7 @@ class ReportController extends Controller
 
         $collectionReport = (new CollectionReportService())->getCollectionReport($from, $to);
 
+
         return inertia('TenantPages/Reports/CollectionReport', [
             'collectionReport' => $collectionReport,
         ]);
